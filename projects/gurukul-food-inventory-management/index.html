@@ -20,11 +20,11 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg);
             color: var(--text-main);
-            line-height: 1.6;
-            padding: 2rem 1rem;
+            line-height: 1.65;
+            padding: 2rem 1rem 4rem;
         }
         .container {
-            max-width: 820px;
+            max-width: 980px;
             margin: 0 auto;
             background: var(--card-bg);
             padding: 2.25rem;
@@ -36,19 +36,11 @@
             font-size: 0.875rem;
             color: var(--text-muted);
             margin-bottom: 1.25rem;
+            word-break: break-word;
         }
-        .breadcrumb a {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 500;
-        }
+        .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 500; }
         .breadcrumb a:hover { text-decoration: underline; }
-        .badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 0.85rem;
-        }
+        .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
         .badge {
             display: inline-flex;
             align-items: center;
@@ -56,29 +48,21 @@
             border-radius: 9999px;
             font-size: 0.75rem;
             font-weight: 600;
-            letter-spacing: 0.02em;
         }
         .badge-category { background: var(--primary-soft); color: var(--primary-dark); }
         .badge-original { background: #ecfdf5; color: #047857; }
         .badge-fork { background: #f1f5f9; color: #475569; }
         .badge-archived { background: #fef3c7; color: #b45309; }
+        .badge-monorepo { background: #f3e8ff; color: #6d28d9; }
+        .badge-docs { background: #e0f2fe; color: #0369a1; }
         h1 {
             color: var(--text-main);
             margin-bottom: 0.75rem;
             font-size: clamp(1.6rem, 3vw, 2.25rem);
             word-break: break-word;
         }
-        .description {
-            margin-bottom: 1.5rem;
-            color: var(--text-muted);
-            font-size: 1.075rem;
-        }
-        .topics {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            margin-bottom: 1.75rem;
-        }
+        .description { margin-bottom: 1.35rem; color: var(--text-muted); font-size: 1.075rem; }
+        .topics { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
         .topic-pill {
             background: #f1f5f9;
             color: #334155;
@@ -95,33 +79,148 @@
             background: var(--bg);
             border: 1px solid var(--border);
             border-radius: 0.5rem;
-            margin-bottom: 1.75rem;
+            margin-bottom: 1.5rem;
         }
         .meta-item { display: flex; flex-direction: column; }
         .meta-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; }
         .meta-value { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-top: 0.15rem; }
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
         .btn {
             display: inline-block;
-            padding: 0.65rem 1.25rem;
+            padding: 0.62rem 1.2rem;
             background-color: var(--primary);
             color: white;
             text-decoration: none;
             border-radius: 0.5rem;
             font-weight: 500;
+            font-size: 0.95rem;
             transition: background-color 0.2s;
         }
         .btn:hover { background-color: var(--primary-dark); }
-        .btn-outline {
-            background-color: transparent;
-            color: var(--primary);
-            border: 1px solid var(--primary);
-        }
+        .btn-outline { background-color: transparent; color: var(--primary); border: 1px solid var(--primary); }
         .btn-outline:hover { background-color: var(--primary); color: white; }
+        .btn-subtle { background-color: var(--bg); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-subtle:hover { border-color: var(--primary); color: var(--primary); }
+        .detail-section { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+        .detail-section h2.section-heading {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .sub-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.6rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .sub-card h3 { font-size: 1rem; color: var(--text-main); word-break: break-word; }
+        .sub-card h3 a { color: var(--text-main); text-decoration: none; }
+        .sub-card h3 a:hover { color: var(--primary); }
+        .sub-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--text-muted); }
+        .sub-desc { font-size: 0.88rem; color: var(--text-muted); flex-grow: 1; }
+        .sub-links { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.84rem; font-weight: 600; margin-top: 0.25rem; }
+        .sub-links a { color: var(--primary); text-decoration: none; }
+        .sub-links a:hover { text-decoration: underline; }
+        .sub-links a.link-demo { color: #047857; }
+        .links-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.65rem;
+        }
+        .resource-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0.95rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .resource-link:hover { border-color: var(--primary); color: var(--primary); }
+        .markdown-body { color: var(--text-main); font-size: 0.98rem; line-height: 1.7; overflow-wrap: anywhere; }
+        .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+            margin: 1.5rem 0 0.75rem;
+            line-height: 1.3;
+            color: var(--text-main);
+        }
+        .markdown-body h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+        .markdown-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+        .markdown-body h3 { font-size: 1.12rem; }
+        .markdown-body p { margin-bottom: 1rem; color: #334155; }
+        .markdown-body ul, .markdown-body ol { margin: 0 0 1rem 1.5rem; color: #334155; }
+        .markdown-body li { margin-bottom: 0.35rem; }
+        .markdown-body li.task-item { list-style: none; margin-left: -1.2rem; }
+        .markdown-body a { color: var(--primary); text-decoration: none; }
+        .markdown-body a:hover { text-decoration: underline; }
+        .markdown-body code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background: #f1f5f9;
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.3rem;
+            font-size: 0.88em;
+        }
+        .markdown-body pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin-bottom: 1.1rem;
+            font-size: 0.87rem;
+            line-height: 1.55;
+        }
+        .markdown-body pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
+        .markdown-body blockquote {
+            border-left: 4px solid var(--primary);
+            background: var(--primary-soft);
+            padding: 0.75rem 1rem;
+            border-radius: 0 0.4rem 0.4rem 0;
+            margin-bottom: 1rem;
+        }
+        .markdown-body blockquote p { margin-bottom: 0; color: #1e293b; }
+        .markdown-body img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 0.5rem 0; }
+        .markdown-body hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+        .table-wrap { overflow-x: auto; margin-bottom: 1.15rem; }
+        .markdown-body table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .markdown-body th, .markdown-body td {
+            border: 1px solid var(--border);
+            padding: 0.55rem 0.75rem;
+            text-align: left;
+        }
+        .markdown-body th { background: var(--bg); font-weight: 600; }
+        .doc-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding: 0.85rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+        }
+        .doc-nav-pill {
+            font-size: 0.82rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            color: var(--text-main);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+        }
+        .doc-nav-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
         .back-link {
             display: inline-block;
             margin-top: 2rem;
@@ -130,14 +229,17 @@
             font-weight: 500;
         }
         .back-link:hover { text-decoration: underline; }
-    </style>
+        @media (max-width: 640px) {
+            .container { padding: 1.35rem; }
+        }
+</style>
 </head>
 <body>
     <div class="container">
         <nav class="breadcrumb">
-            <a href="../../index.html">Portfolio</a> / <span>Business &amp; Management</span> / <span>gurukul-food-inventory-management</span>
+            <a href="../../index.html">Portfolio</a> / <span>Automation &amp; Tools</span> / <span>gurukul-food-inventory-management</span>
         </nav>
-        <div class="badges"><span class="badge badge-category">Business &amp; Management</span><span class="badge badge-fork">Fork</span></div>
+        <div class="badges"><span class="badge badge-category">Automation &amp; Tools</span><span class="badge badge-fork">Fork</span><span class="badge badge-docs">Docs Site</span></div>
         <h1>gurukul-food-inventory-management</h1>
         <p class="description">This Application is used to manage the food Inventory for the daily usage</p>
         
@@ -168,8 +270,71 @@
             </div>
         </div>
         <div class="actions">
-            <a href="https://sahajananddigital.github.io/gurukul-food-inventory-management/" class="btn" target="_blank" rel="noopener noreferrer">Open Live Demo &nearr;</a><a href="https://github.com/sahajananddigital/gurukul-food-inventory-management" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View Source on GitHub &nearr;</a>
+            <a href="https://sahajananddigital.github.io/gurukul-food-inventory-management/" class="btn" target="_blank" rel="noopener noreferrer">Open Live Demo &nearr;</a><a href="https://github.com/sahajananddigital/gurukul-food-inventory-management" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View Source on GitHub &nearr;</a><a href="https://github.com/sahajananddigital/gurukul-food-inventory-management/tree/master/docs" class="btn btn-subtle" target="_blank" rel="noopener noreferrer">Docs Folder &nearr;</a>
         </div>
+        
+        
+        
+        <section id="links" class="detail-section">
+            <h2 class="section-heading">Project Links &amp; Resources</h2>
+            <div class="links-list"><a href="https://www.youtube.com/watch?v=KxdCIbeO4Uk" class="resource-link" target="_blank" rel="noopener noreferrer"><span>step-by-step video tutorial</span><span>&nearr;</span></a><a href="https://marketplace.visualstudio.com/items?itemName=labnol.google-apps-script" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Extension Pack</span><span>&nearr;</span></a><a href="https://digitalinspiration.com/" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Digital Inspiration</span><span>&nearr;</span></a><a href="https://workspace.google.com/marketplace/app/mail_merge_with_attachments/223404411203" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Gmail Mail Merge</span><span>&nearr;</span></a><a href="https://workspace.google.com/marketplace/app/email_notifications_for_google_forms/984866591130" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Google Forms Notifications</span><span>&nearr;</span></a><a href="https://workspace.google.com/marketplace/app/document_studio/429444628321" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Document Studio</span><span>&nearr;</span></a><a href="https://www.labnol.org/topic/google-apps-script/" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Google Apps Script</span><span>&nearr;</span></a><a href="https://jestjs.io/docs/expect" class="resource-link" target="_blank" rel="noopener noreferrer"><span>jest &#x27;expects&#x27; here</span><span>&nearr;</span></a><a href="https://www.labnol.org/about" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Amit Agarwal</span><span>&nearr;</span></a><a href="https://www.labnol.org/" class="resource-link" target="_blank" rel="noopener noreferrer"><span>labnol.org</span><span>&nearr;</span></a><a href="https://twitter.com/labnol" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Twitter</span><span>&nearr;</span></a><a href="https://github.com/labnol/apps-script-starter/blob/master/LICENSE" class="resource-link" target="_blank" rel="noopener noreferrer"><span>MIT License</span><span>&nearr;</span></a><a href="https://www.labnol.org/about/" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Amit Agarwal</span><span>&nearr;</span></a></div>
+        </section>
+        
+        <section id="readme" class="detail-section">
+            <h2 class="section-heading">README</h2>
+            <article class="markdown-body"><h1 id="google-apps-script-development">Google Apps Script Development 💯</h1>
+<p><img src="https://raw.githubusercontent.com/sahajananddigital/gurukul-food-inventory-management/master/images/google-apps-script-development.png" alt="Google Apps Script Development with ES6" loading="lazy"></p>
+<p>Please follow the 👉 <strong><a href="https://www.youtube.com/watch?v=KxdCIbeO4Uk" target="_blank" rel="noopener noreferrer">step-by-step video tutorial</a></strong> 👈 for quickly getting started with Apps Script development inside Visual Studio Code. It is recommended that you install the <a href="https://marketplace.visualstudio.com/items?itemName=labnol.google-apps-script" target="_blank" rel="noopener noreferrer">Extension Pack</a> for working with Apps Script files in VS Code.</p>
+<p>You can build Google Workspace add-ons (for Google Docs, Slides, Gmail and Google Sheets), web applications and workflow automation routines with next-generation JavaScript.</p>
+<p>The starter kit is used by <a href="https://digitalinspiration.com/" target="_blank" rel="noopener noreferrer">Digital Inspiration</a> for building popular Google add-ons including <a href="https://workspace.google.com/marketplace/app/mail_merge_with_attachments/223404411203" target="_blank" rel="noopener noreferrer">Gmail Mail Merge</a>, <a href="https://workspace.google.com/marketplace/app/email_notifications_for_google_forms/984866591130" target="_blank" rel="noopener noreferrer">Google Forms Notifications</a> and <a href="https://workspace.google.com/marketplace/app/document_studio/429444628321" target="_blank" rel="noopener noreferrer">Document Studio</a>.</p>
+<h2 id="build-with-google-apps-script">Build with Google Apps Script 🚀</h2>
+<p>Setting up a modern development environment for building <a href="https://www.labnol.org/topic/google-apps-script/" target="_blank" rel="noopener noreferrer">Google Apps Script</a> projects is easy and quick (<strong><a href="https://www.youtube.com/watch?v=KxdCIbeO4Uk" target="_blank" rel="noopener noreferrer">video tutorial</a></strong>).</p>
+<p>You also need to install Node.js which includes the npm package manager.</p>
+<h3 id="package-getting-started">:package: Getting Started</h3>
+<p><strong>1.</strong> Clone the repository and install npm dependencies and <a href="https://github.com/sahajananddigital/gurukul-food-inventory-management/blob/master/TOOLS.md" target="_blank" rel="noopener noreferrer">utilities</a>.</p>
+<pre><code>npx degit labnol/apps-script-starter my-project
+cd my-project
+npm install</code></pre>
+<p><strong>2.</strong> Log in to Google clasp and authorize using your Google account.</p>
+<pre><code>npx clasp login</code></pre>
+<p><strong>3.</strong> Create a new Google Script bound to a Google Sheet (or set the type as standalone to create a standalone script in your Google Drive)</p>
+<pre><code>npx clasp create --type sheets --title &quot;My Apps Script Project&quot; --rootDir ./dist</code></pre>
+<p><strong>4.</strong> Include the necessary <a href="https://github.com/sahajananddigital/gurukul-food-inventory-management/blob/master/scopes.md" target="_blank" rel="noopener noreferrer">OAuth Scopes</a> in the <a href="https://github.com/sahajananddigital/gurukul-food-inventory-management/blob/master/appsscript.json" target="_blank" rel="noopener noreferrer">appsscript.json</a> file</p>
+<p><strong>5.</strong> Deploy the project</p>
+<pre><code>npm run deploy</code></pre>
+<p>The <code>dist</code> directory contains the bundled code that is pushed to Google Apps Script.</p>
+<p><img src="https://raw.githubusercontent.com/sahajananddigital/gurukul-food-inventory-management/master/images/npm-install.gif" alt="Google Apps Script - Setup Development Environment" loading="lazy"></p>
+<h3 id="the-claspignore-file">The .claspignore file</h3>
+<p>The <code>.claspignore</code> file allows you to specify file and directories that you do not wish to upload to your Google Apps Script project via <code>clasp push</code>.</p>
+<p>The default <code>.claspignore</code> file in the Apps Script Starter kit will push all the JS and HTML inside the <code>rootDir</code> folder and ignore all the other files.</p>
+<h2 id="beginner-using-git-with-google-apps-script">:beginner: Using Git with Google Apps Script</h2>
+<p><img src="https://raw.githubusercontent.com/sahajananddigital/gurukul-food-inventory-management/master/images/github-apps-script.png" alt="Google Apps Script - Github" loading="lazy"></p>
+<p>Create a new repository in Github and make a note of the URL of the new repository. Next, open the terminal and run the above commands to push your Apps Script project to Github.</p>
+<h2 id="custom-google-sheet-functions">Custom Google Sheet functions</h2>
+<p>Please read <a href="https://github.com/sahajananddigital/gurukul-food-inventory-management/blob/master/FUNCTIONS.md" target="_blank" rel="noopener noreferrer">the tutorial</a> on how to write custom functions for Google Sheets using Apps Script.</p>
+<h2 id="testing-your-google-apps-script-code">Testing your Google Apps Script code</h2>
+<p>You can run tests with jest using</p>
+<pre><code>npm run test</code></pre>
+<p>This has limitations:</p>
+<ul><li>You _can_ test code that has no dependencies to Google App Script code, e.g.</li></ul>
+<pre><code>const hasCpuTime = () =&gt; !(Date.now() - START_TIME &gt; ONE_MINUTE * 4);
+</code></pre>
+<ul><li>You _can not_ test code that has dependencies to Google App Script code, e.g.</li></ul>
+<pre><code>function notTestable() {
+    Logger.log(&quot;notTestable&quot;); // &lt;-- Google Apps Script function. Not callable in dev
+    SpreadsheetApp.getUi(); // &lt;-- Google Apps Script function. Not callable in dev
+    ...
+}</code></pre>
+<p>Check out <a href="https://jestjs.io/docs/expect" target="_blank" rel="noopener noreferrer">jest &#x27;expects&#x27; here</a></p>
+<h2 id="fire-meet-the-developer">:fire: Meet the Developer</h2>
+<p>&lt;img align=&quot;left&quot; width=&quot;100&quot; height=&quot;100&quot; src=&quot;https://pbs.twimg.com/profile_images/1320276905271070727/zQUrdqxO_200x200.jpg&quot;&gt;</p>
+<p><a href="https://www.labnol.org/about" target="_blank" rel="noopener noreferrer">Amit Agarwal</a> is a web geek, Google Developers Expert (Google Workspace, Google Apps Script), Google Cloud Innovator, and author of <a href="https://www.labnol.org/" target="_blank" rel="noopener noreferrer">labnol.org</a>, a popular tech how-to website.</p>
+<p>He frequently uses <a href="https://www.labnol.org/topic/google-apps-script/" target="_blank" rel="noopener noreferrer">Google Apps Script</a> to automate workflows and enhance productivity. Reach him on <a href="https://twitter.com/labnol" target="_blank" rel="noopener noreferrer">Twitter</a> or email <code>amit@labnol.org</code></p>
+<h3 id="cherry-blossom-contribution">:cherry_blossom: Contribution</h3>
+<p>Contributions and feature requests are welcome. If you are using the Google Apps Script starter package and fixed a bug for yourself, please consider submitting a PR!</p>
+<h3 id="lock-license">:lock: License</h3>
+<p><a href="https://github.com/labnol/apps-script-starter/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a> (c) <a href="https://www.labnol.org/about/" target="_blank" rel="noopener noreferrer">Amit Agarwal</a></p></article>
+        </section>
         <a href="../../index.html" class="back-link">&larr; Back to Portfolio</a>
     </div>
 </body>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1. PHP &amp; Backend (Themes &amp; Plugins) | templates | Sahajanand Digital</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --bg: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 2rem 1rem 4rem;
+        }
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 2.25rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+        .breadcrumb {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            word-break: break-word;
+        }
+        .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 500; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.2rem 0.65rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-category { background: var(--primary-soft); color: var(--primary-dark); }
+        .badge-original { background: #ecfdf5; color: #047857; }
+        .badge-fork { background: #f1f5f9; color: #475569; }
+        .badge-archived { background: #fef3c7; color: #b45309; }
+        .badge-monorepo { background: #f3e8ff; color: #6d28d9; }
+        .badge-docs { background: #e0f2fe; color: #0369a1; }
+        h1 {
+            color: var(--text-main);
+            margin-bottom: 0.75rem;
+            font-size: clamp(1.6rem, 3vw, 2.25rem);
+            word-break: break-word;
+        }
+        .description { margin-bottom: 1.35rem; color: var(--text-muted); font-size: 1.075rem; }
+        .topics { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
+        .topic-pill {
+            background: #f1f5f9;
+            color: #334155;
+            padding: 0.2rem 0.6rem;
+            border-radius: 0.375rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.9rem;
+            padding: 1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .meta-item { display: flex; flex-direction: column; }
+        .meta-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; }
+        .meta-value { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-top: 0.15rem; }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+        .btn {
+            display: inline-block;
+            padding: 0.62rem 1.2rem;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background-color 0.2s;
+        }
+        .btn:hover { background-color: var(--primary-dark); }
+        .btn-outline { background-color: transparent; color: var(--primary); border: 1px solid var(--primary); }
+        .btn-outline:hover { background-color: var(--primary); color: white; }
+        .btn-subtle { background-color: var(--bg); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-subtle:hover { border-color: var(--primary); color: var(--primary); }
+        .detail-section { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+        .detail-section h2.section-heading {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .sub-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.6rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .sub-card h3 { font-size: 1rem; color: var(--text-main); word-break: break-word; }
+        .sub-card h3 a { color: var(--text-main); text-decoration: none; }
+        .sub-card h3 a:hover { color: var(--primary); }
+        .sub-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--text-muted); }
+        .sub-desc { font-size: 0.88rem; color: var(--text-muted); flex-grow: 1; }
+        .sub-links { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.84rem; font-weight: 600; margin-top: 0.25rem; }
+        .sub-links a { color: var(--primary); text-decoration: none; }
+        .sub-links a:hover { text-decoration: underline; }
+        .sub-links a.link-demo { color: #047857; }
+        .links-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.65rem;
+        }
+        .resource-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0.95rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .resource-link:hover { border-color: var(--primary); color: var(--primary); }
+        .markdown-body { color: var(--text-main); font-size: 0.98rem; line-height: 1.7; overflow-wrap: anywhere; }
+        .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+            margin: 1.5rem 0 0.75rem;
+            line-height: 1.3;
+            color: var(--text-main);
+        }
+        .markdown-body h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+        .markdown-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+        .markdown-body h3 { font-size: 1.12rem; }
+        .markdown-body p { margin-bottom: 1rem; color: #334155; }
+        .markdown-body ul, .markdown-body ol { margin: 0 0 1rem 1.5rem; color: #334155; }
+        .markdown-body li { margin-bottom: 0.35rem; }
+        .markdown-body li.task-item { list-style: none; margin-left: -1.2rem; }
+        .markdown-body a { color: var(--primary); text-decoration: none; }
+        .markdown-body a:hover { text-decoration: underline; }
+        .markdown-body code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background: #f1f5f9;
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.3rem;
+            font-size: 0.88em;
+        }
+        .markdown-body pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin-bottom: 1.1rem;
+            font-size: 0.87rem;
+            line-height: 1.55;
+        }
+        .markdown-body pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
+        .markdown-body blockquote {
+            border-left: 4px solid var(--primary);
+            background: var(--primary-soft);
+            padding: 0.75rem 1rem;
+            border-radius: 0 0.4rem 0.4rem 0;
+            margin-bottom: 1rem;
+        }
+        .markdown-body blockquote p { margin-bottom: 0; color: #1e293b; }
+        .markdown-body img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 0.5rem 0; }
+        .markdown-body hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+        .table-wrap { overflow-x: auto; margin-bottom: 1.15rem; }
+        .markdown-body table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .markdown-body th, .markdown-body td {
+            border: 1px solid var(--border);
+            padding: 0.55rem 0.75rem;
+            text-align: left;
+        }
+        .markdown-body th { background: var(--bg); font-weight: 600; }
+        .doc-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding: 0.85rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+        }
+        .doc-nav-pill {
+            font-size: 0.82rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            color: var(--text-main);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+        }
+        .doc-nav-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover { text-decoration: underline; }
+        @media (max-width: 640px) {
+            .container { padding: 1.35rem; }
+        }
+</style>
+</head>
+<body>
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="../../../index.html">Portfolio</a> /
+            <a href="../index.html">templates</a> /
+            <span>Docs</span> /
+            <span>1. PHP &amp; Backend (Themes &amp; Plugins)</span>
+        </nav>
+        <div class="badges">
+            <span class="badge badge-docs">Documentation</span>
+            <span class="badge badge-fork">WordPress AI Instructions.md</span>
+        </div>
+        <h1>1. PHP &amp; Backend (Themes &amp; Plugins)</h1>
+        <div class="actions">
+            <a href="../index.html" class="btn btn-subtle">&larr; templates Overview</a>
+            <a href="https://github.com/sahajananddigital/templates/blob/main/WordPress%20AI%20Instructions.md" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View Source Markdown &nearr;</a>
+        </div>
+        <div class="doc-nav"><a href="wordpress-ai-instructions.html" class="doc-nav-pill active">1. PHP &amp; Backend (Themes &amp; Plugins)</a></div>
+        <article class="markdown-body">
+            <p>Hi Team,</p>
+<p>The Ultimate WordPress Developer Ruleset with Cursor or Github Co-Pilot</p>
+<p>This master ruleset transforms your AI into a Principal Full-Stack Architect that enforces elite coding standards (VIP, WPCS, WCAG) across themes, plugins, and blocks. It ensures every line of code is production-ready, secure by default, and performance-optimized, eliminating technical debt and security vulnerabilities before they happen.</p>
+<h2 id="1-php-backend-themes-plugins">1. PHP &amp; Backend (Themes &amp; Plugins)</h2>
+<ul><li><strong>Standards:</strong> Strictly follow WordPress Coding Standards (WPCS). Use PHP 8.3+ features like readonly properties and union types where applicable.</li><li><strong>Namespacing:</strong> Absolute requirement. Use <code>Vendor\Project\Component</code> structure. No global functions.</li><li><strong>Data Safety:</strong> - ALWAYS validate input (<code>absint()</code>, <code>sanitize_text_field()</code>, <code>wp_unslash()</code>).</li><li>ALWAYS late-escape output (<code>esc_html()</code>, <code>esc_url()</code>, <code>wp_kses_post()</code>).</li><li>Database queries MUST use <code>$wpdb-&gt;prepare()</code>. No direct variable injection.</li><li><strong>Hooks:</strong> Use modern hooks. Prefer <code>wp_body_open</code> over manual tags. Use <code>template_redirect</code> for logic, not <code>init</code>.</li></ul>
+<h2 id="2-javascript-gutenberg-modern-es6">2. JavaScript &amp; Gutenberg (Modern ES6+)</h2>
+<ul><li><strong>No jQuery:</strong> Use Vanilla JS/Web APIs for frontend. For the editor, use <code>@wordpress/</code> packages.</li><li><strong>Gutenberg Blocks:</strong> - Use <code>block.json</code> for metadata and registration.</li><li>React components must be Functional with Hooks (<code>useState</code>, <code>useEffect</code>, <code>useSelect</code>, <code>useDispatch</code>).</li><li>Use <code>InnerBlocks</code> for nested layouts to maintain core compatibility.</li><li><strong>Interactivity API:</strong> For frontend block behavior, prioritize the WordPress Interactivity API (<code>wp-interactive</code>) over custom JS bundles.</li></ul>
+<h2 id="3-wordpress-vip-enterprise-standards">3. WordPress VIP &amp; Enterprise Standards</h2>
+<ul><li><strong>Performance:</strong> - No <code>query_posts()</code>. Use <code>WP_Query</code>.</li><li>Use the Transients API for expensive API calls or complex DB queries.</li><li>Avoid <code>file_get_contents()</code> on URLs; use <code>wp_remote_get()</code>.</li><li><strong>Scalability:</strong> Ensure all code is compatible with Object Caching (Redis/Memcached).</li></ul>
+<h2 id="4-accessibility-wcag-2-2-seo">4. Accessibility (WCAG 2.2) &amp; SEO</h2>
+<ul><li><strong>A11y:</strong> Every interactive element must be keyboard-accessible. Use <code>aria-live</code> for dynamic updates. Buttons must have a 44x44px minimum hit area.</li><li><strong>SEO:</strong> Use semantic HTML5 (<code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;nav&gt;</code>). Automatically include <code>Schema.org</code> JSON-LD for Custom Post Types.</li></ul>
+<h2 id="5-testing-quality-assurance">5. Testing &amp; Quality Assurance</h2>
+<ul><li><strong>Unit Testing:</strong> Generate <code>PHPUnit 11+</code> tests for all business logic. Use <code>WP_Mock</code> to isolate tests from the database.</li><li><strong>Mocking:</strong> When writing tests, mock core WP functions to ensure speed and stability in CI/CD.</li><li><strong>Markup Testing:</strong> Use <code>assertEqualHTML()</code> (2026 standard) for testing block render outputs to avoid attribute-order failures.</li></ul>
+<h2 id="6-prohibited-patterns-strict">6. Prohibited Patterns (Strict)</h2>
+<ul><li>NO <code>$_REQUEST</code>. Use <code>$_GET</code> or <code>$_POST</code> with nonce verification.</li><li>NO hardcoded URLs. Use <code>get_template_directory_uri()</code> or <code>plugins_url()</code>.</li><li>NO <code>style</code> attributes in HTML. Use CSS classes or <code>theme.json</code> settings.</li><li>NO &quot;AI Slop&quot;: Do not provide code without explaining the &quot;why&quot; behind security choices.</li></ul>
+<p>:hammer_and_wrench: How to use this in your IDE</p>
+<p>For Cursor: Create a file named .cursorrules in the root of your WordPress project. Paste the content above into it. The Result: Every time you ask Cursor to “Create a new plugin” or “Refactor this function,” it will automatically apply the WordPress VIP standards and Vanilla JS rules without you having to remind it.</p>
+<p>For GitHub Copilot: Create a file at .github/copilot-instructions.md. Paste the content above. When using Copilot Chat, it will now prioritize these rules as the “System Prompt” for your workspace.</p>
+<p>Thank you!</p>
+        </article>
+        <a href="../index.html" class="back-link">&larr; Back to templates</a>
+    </div>
+</body>
+</html>

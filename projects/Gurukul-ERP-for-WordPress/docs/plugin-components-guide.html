@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahajanand ERP - Gutenberg Components Style Guide | Gurukul-ERP-for-WordPress | Sahajanand Digital</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --bg: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 2rem 1rem 4rem;
+        }
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 2.25rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+        .breadcrumb {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            word-break: break-word;
+        }
+        .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 500; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.2rem 0.65rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-category { background: var(--primary-soft); color: var(--primary-dark); }
+        .badge-original { background: #ecfdf5; color: #047857; }
+        .badge-fork { background: #f1f5f9; color: #475569; }
+        .badge-archived { background: #fef3c7; color: #b45309; }
+        .badge-monorepo { background: #f3e8ff; color: #6d28d9; }
+        .badge-docs { background: #e0f2fe; color: #0369a1; }
+        h1 {
+            color: var(--text-main);
+            margin-bottom: 0.75rem;
+            font-size: clamp(1.6rem, 3vw, 2.25rem);
+            word-break: break-word;
+        }
+        .description { margin-bottom: 1.35rem; color: var(--text-muted); font-size: 1.075rem; }
+        .topics { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
+        .topic-pill {
+            background: #f1f5f9;
+            color: #334155;
+            padding: 0.2rem 0.6rem;
+            border-radius: 0.375rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.9rem;
+            padding: 1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .meta-item { display: flex; flex-direction: column; }
+        .meta-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; }
+        .meta-value { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-top: 0.15rem; }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+        .btn {
+            display: inline-block;
+            padding: 0.62rem 1.2rem;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background-color 0.2s;
+        }
+        .btn:hover { background-color: var(--primary-dark); }
+        .btn-outline { background-color: transparent; color: var(--primary); border: 1px solid var(--primary); }
+        .btn-outline:hover { background-color: var(--primary); color: white; }
+        .btn-subtle { background-color: var(--bg); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-subtle:hover { border-color: var(--primary); color: var(--primary); }
+        .detail-section { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+        .detail-section h2.section-heading {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .sub-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.6rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .sub-card h3 { font-size: 1rem; color: var(--text-main); word-break: break-word; }
+        .sub-card h3 a { color: var(--text-main); text-decoration: none; }
+        .sub-card h3 a:hover { color: var(--primary); }
+        .sub-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--text-muted); }
+        .sub-desc { font-size: 0.88rem; color: var(--text-muted); flex-grow: 1; }
+        .sub-links { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.84rem; font-weight: 600; margin-top: 0.25rem; }
+        .sub-links a { color: var(--primary); text-decoration: none; }
+        .sub-links a:hover { text-decoration: underline; }
+        .sub-links a.link-demo { color: #047857; }
+        .links-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.65rem;
+        }
+        .resource-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0.95rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .resource-link:hover { border-color: var(--primary); color: var(--primary); }
+        .markdown-body { color: var(--text-main); font-size: 0.98rem; line-height: 1.7; overflow-wrap: anywhere; }
+        .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+            margin: 1.5rem 0 0.75rem;
+            line-height: 1.3;
+            color: var(--text-main);
+        }
+        .markdown-body h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+        .markdown-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+        .markdown-body h3 { font-size: 1.12rem; }
+        .markdown-body p { margin-bottom: 1rem; color: #334155; }
+        .markdown-body ul, .markdown-body ol { margin: 0 0 1rem 1.5rem; color: #334155; }
+        .markdown-body li { margin-bottom: 0.35rem; }
+        .markdown-body li.task-item { list-style: none; margin-left: -1.2rem; }
+        .markdown-body a { color: var(--primary); text-decoration: none; }
+        .markdown-body a:hover { text-decoration: underline; }
+        .markdown-body code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background: #f1f5f9;
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.3rem;
+            font-size: 0.88em;
+        }
+        .markdown-body pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin-bottom: 1.1rem;
+            font-size: 0.87rem;
+            line-height: 1.55;
+        }
+        .markdown-body pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
+        .markdown-body blockquote {
+            border-left: 4px solid var(--primary);
+            background: var(--primary-soft);
+            padding: 0.75rem 1rem;
+            border-radius: 0 0.4rem 0.4rem 0;
+            margin-bottom: 1rem;
+        }
+        .markdown-body blockquote p { margin-bottom: 0; color: #1e293b; }
+        .markdown-body img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 0.5rem 0; }
+        .markdown-body hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+        .table-wrap { overflow-x: auto; margin-bottom: 1.15rem; }
+        .markdown-body table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .markdown-body th, .markdown-body td {
+            border: 1px solid var(--border);
+            padding: 0.55rem 0.75rem;
+            text-align: left;
+        }
+        .markdown-body th { background: var(--bg); font-weight: 600; }
+        .doc-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding: 0.85rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+        }
+        .doc-nav-pill {
+            font-size: 0.82rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            color: var(--text-main);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+        }
+        .doc-nav-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover { text-decoration: underline; }
+        @media (max-width: 640px) {
+            .container { padding: 1.35rem; }
+        }
+</style>
+</head>
+<body>
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="../../../index.html">Portfolio</a> /
+            <a href="../index.html">Gurukul-ERP-for-WordPress</a> /
+            <span>Docs</span> /
+            <span>Sahajanand ERP - Gutenberg Components Style Guide</span>
+        </nav>
+        <div class="badges">
+            <span class="badge badge-docs">Documentation</span>
+            <span class="badge badge-fork">plugin/COMPONENTS_GUIDE.md</span>
+        </div>
+        <h1>Sahajanand ERP - Gutenberg Components Style Guide</h1>
+        <div class="actions">
+            <a href="../index.html" class="btn btn-subtle">&larr; Gurukul-ERP-for-WordPress Overview</a>
+            <a href="https://github.com/sahajananddigital/Gurukul-ERP-for-WordPress/blob/main/plugin/COMPONENTS_GUIDE.md" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View Source Markdown &nearr;</a>
+        </div>
+        <div class="doc-nav"><a href="roadmap.html" class="doc-nav-pill">Sahajanand ERP - Future Roadmap</a><a href="plugin-components-guide.html" class="doc-nav-pill active">Sahajanand ERP - Gutenberg Components Style Guide</a><a href="plugin-erp-roadmap.html" class="doc-nav-pill">🗺️ Product Roadmap &amp; Implementation Plan</a><a href="plugin-extensibility-guide.html" class="doc-nav-pill">Advanced Concepts: Extensibility &amp; Interactivity</a><a href="plugin-packages-guide.html" class="doc-nav-pill">WordPress Packages Reference Guide</a></div>
+        <article class="markdown-body">
+            <h1 id="sahajanand-erp-gutenberg-components-style-guide">Sahajanand ERP - Gutenberg Components Style Guide</h1>
+<p>This document serves as a style guide and reference for the UI components available for developing the WordPress admin interface of this plugin. We strictly use the <code>@wordpress/components</code> library to ensure our plugin perfectly matches the native WordPress design system (Full Site Editing / Gutenberg style).</p>
+<p><strong>Reference:</strong> <a href="https://wordpress.github.io/gutenberg/?path=/docs/introduction--page" target="_blank" rel="noopener noreferrer">WordPress Storybook (Gutenberg Components)</a></p>
+<h2 id="how-to-import">📦 How to Import</h2>
+<p>All components listed below should be imported from the <code>@wordpress/components</code> package:</p>
+<pre><code class="language-javascript">import { Button, PanelBody, TextControl } from &#x27;@wordpress/components&#x27;;</code></pre>
+<hr>
+<h2 id="available-components-directory">🛠 Available Components Directory</h2>
+<h3 id="1-inputs-form-controls">1. Inputs &amp; Form Controls</h3>
+<p>Standard data-entry components.</p>
+<ul><li><strong><code>TextControl</code></strong>: Standard text input field.</li><li><strong><code>TextareaControl</code></strong>: Multi-line text input field.</li><li><strong><code>SelectControl</code></strong>: Standard dropdown select menu.</li><li><strong><code>CustomSelectControl</code></strong>: Highly customizable styled dropdown.</li><li><strong><code>CheckboxControl</code></strong>: Single checkbox input.</li><li><strong><code>RadioControl</code></strong>: Radio button group.</li><li><strong><code>ToggleControl</code></strong>: A switch/toggle input (often used for on/off settings).</li><li><strong><code>FormToggle</code></strong>: The visual switch without the label wrapper.</li><li><strong><code>RangeControl</code></strong>: A slider control for numeric values.</li><li><strong><code>NumberControl</code></strong>: An input specifically for numbers.</li><li><strong><code>FormTokenField</code></strong>: A tagging input field (e.g., adding multiple tags or categories).</li><li><strong><code>SearchControl</code></strong>: Input optimized for search queries with clear buttons.</li><li><strong><code>BaseControl</code></strong>: The wrapper used to provide labels and help text to custom inputs.</li></ul>
+<h3 id="2-buttons-actions">2. Buttons &amp; Actions</h3>
+<ul><li><strong><code>Button</code></strong>: The core interactive element. Supports variations: <code>isPrimary</code>, <code>isSecondary</code>, <code>isTertiary</code>, <code>isDestructive</code>, <code>isLink</code>.</li><li><strong><code>ButtonGroup</code></strong>: A wrapper to visually group related buttons together.</li><li><strong><code>ClipboardButton</code></strong>: A button that automatically copies a given text to the clipboard.</li></ul>
+<h3 id="3-layout-structure">3. Layout &amp; Structure</h3>
+<ul><li><strong><code>Panel</code> / <code>PanelBody</code> / <code>PanelRow</code></strong>: The standard collapsible boxes used in the WordPress sidebar and admin screens.</li><li><strong><code>Card</code> / <code>CardBody</code> / <code>CardHeader</code> / <code>CardFooter</code></strong>: A clean, white box with a border for grouping content.</li><li><strong><code>Flex</code> / <code>FlexItem</code></strong>: Flexbox utility components for layout.</li><li><strong><code>VStack</code> / <code>HStack</code></strong>: Vertical and horizontal stack layouts for consistent spacing between children.</li><li><strong><code>Grid</code></strong>: CSS Grid wrapper.</li><li><strong><code>Surface</code></strong>: The foundational component for backgrounds and borders.</li><li><strong><code>Divider</code></strong>: A horizontal line to separate content.</li><li><strong><code>Spacer</code></strong>: A component purely for adding consistent vertical or horizontal margins.</li></ul>
+<h3 id="4-overlays-dialogs">4. Overlays &amp; Dialogs</h3>
+<ul><li><strong><code>Modal</code></strong>: A dialog window that blocks interactions with the underlying page. Use for major tasks or warnings.</li><li><strong><code>ConfirmDialog</code></strong>: A pre-styled modal specifically for confirming destructive actions.</li><li><strong><code>Popover</code></strong>: A floating layer anchored to an element (like a tooltip with interactive content).</li><li><strong><code>Tooltip</code></strong>: A small floating text box showing on hover.</li><li><strong><code>Notice</code></strong>: A banner for alerts (success, error, warning, info).</li><li><strong><code>Snackbar</code></strong>: A lightweight notification that pops up from the bottom of the screen.</li></ul>
+<h3 id="5-pickers-advanced-inputs">5. Pickers &amp; Advanced Inputs</h3>
+<ul><li><strong><code>ColorPicker</code> / <code>ColorPalette</code></strong>: Standard UI for picking colors.</li><li><strong><code>DateTimePicker</code> / <code>DatePicker</code></strong>: Calendar and time inputs.</li><li><strong><code>FontSizePicker</code></strong>: A specialized control for selecting typography sizes.</li><li><strong><code>AnglePickerControl</code></strong>: A circular UI for selecting degrees/angles.</li><li><strong><code>GradientPicker</code> / <code>DuotonePicker</code></strong>: Specialized color pickers.</li></ul>
+<h3 id="6-navigation-menus">6. Navigation &amp; Menus</h3>
+<ul><li><strong><code>Tabs</code> / <code>TabPanel</code></strong>: Tabbed navigation for switching between views.</li><li><strong><code>Dropdown</code> / <code>DropdownMenu</code></strong>: A button that opens a Popover containing a list of actions.</li><li><strong><code>MenuGroup</code> / <code>MenuItem</code></strong>: The interactive list items to place inside Dropdowns.</li><li><strong><code>TreeSelect</code></strong>: A select control displaying hierarchical data (like categories).</li></ul>
+<h3 id="7-media-feedback">7. Media &amp; Feedback</h3>
+<ul><li><strong><code>Icon</code></strong>: The SVG wrapper component.</li><li><strong><code>Dashicon</code></strong>: Standard WordPress legacy icons.</li><li><strong><code>Spinner</code></strong>: The standard WordPress loading circle.</li><li><strong><code>ProgressBar</code></strong>: A horizontal loading indicator.</li><li><strong><code>FormFileUpload</code> / <code>DropZone</code></strong>: Components for handling drag-and-drop or file upload selection.</li></ul>
+<h3 id="8-typography">8. Typography</h3>
+<ul><li><strong><code>Text</code></strong>: A basic wrapper for text enforcing WordPress standard typography.</li><li><strong><code>Heading</code></strong>: For standard, consistent H1-H6 sizes.</li><li><strong><code>TextHighlight</code></strong>: Used for highlighting a search term within a block of text.</li></ul>
+<hr>
+<h2 id="best-practices-for-plugin-development">🎨 Best Practices for Plugin Development</h2>
+<ol><li><strong>Never use raw HTML inputs</strong>: Use <code>&lt;TextControl&gt;</code> instead of <code>&lt;input type=&quot;text&quot; /&gt;</code> to inherit WP styling, focus rings, and accessibility features.</li><li><strong>Icons</strong>: Use <code>@wordpress/icons</code> alongside the <code>&lt;Icon /&gt;</code> component rather than adding custom SVGs when a core equivalent exists.</li><li><strong>Data Fetching</strong>: Use <code>@wordpress/api-fetch</code> combined with <code>@wordpress/data</code> (or standard React state) to populate your components.</li><li><strong>Spacing</strong>: Rely on <code>VStack</code>, <code>HStack</code>, or <code>Flex</code> rather than writing custom margin/padding CSS classes.</li></ol>
+        </article>
+        <a href="../index.html" class="back-link">&larr; Back to Gurukul-ERP-for-WordPress</a>
+    </div>
+</body>
+</html>

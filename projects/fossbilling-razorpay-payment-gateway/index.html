@@ -20,11 +20,11 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg);
             color: var(--text-main);
-            line-height: 1.6;
-            padding: 2rem 1rem;
+            line-height: 1.65;
+            padding: 2rem 1rem 4rem;
         }
         .container {
-            max-width: 820px;
+            max-width: 980px;
             margin: 0 auto;
             background: var(--card-bg);
             padding: 2.25rem;
@@ -36,19 +36,11 @@
             font-size: 0.875rem;
             color: var(--text-muted);
             margin-bottom: 1.25rem;
+            word-break: break-word;
         }
-        .breadcrumb a {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 500;
-        }
+        .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 500; }
         .breadcrumb a:hover { text-decoration: underline; }
-        .badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 0.85rem;
-        }
+        .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
         .badge {
             display: inline-flex;
             align-items: center;
@@ -56,29 +48,21 @@
             border-radius: 9999px;
             font-size: 0.75rem;
             font-weight: 600;
-            letter-spacing: 0.02em;
         }
         .badge-category { background: var(--primary-soft); color: var(--primary-dark); }
         .badge-original { background: #ecfdf5; color: #047857; }
         .badge-fork { background: #f1f5f9; color: #475569; }
         .badge-archived { background: #fef3c7; color: #b45309; }
+        .badge-monorepo { background: #f3e8ff; color: #6d28d9; }
+        .badge-docs { background: #e0f2fe; color: #0369a1; }
         h1 {
             color: var(--text-main);
             margin-bottom: 0.75rem;
             font-size: clamp(1.6rem, 3vw, 2.25rem);
             word-break: break-word;
         }
-        .description {
-            margin-bottom: 1.5rem;
-            color: var(--text-muted);
-            font-size: 1.075rem;
-        }
-        .topics {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            margin-bottom: 1.75rem;
-        }
+        .description { margin-bottom: 1.35rem; color: var(--text-muted); font-size: 1.075rem; }
+        .topics { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
         .topic-pill {
             background: #f1f5f9;
             color: #334155;
@@ -95,33 +79,148 @@
             background: var(--bg);
             border: 1px solid var(--border);
             border-radius: 0.5rem;
-            margin-bottom: 1.75rem;
+            margin-bottom: 1.5rem;
         }
         .meta-item { display: flex; flex-direction: column; }
         .meta-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; }
         .meta-value { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-top: 0.15rem; }
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
         .btn {
             display: inline-block;
-            padding: 0.65rem 1.25rem;
+            padding: 0.62rem 1.2rem;
             background-color: var(--primary);
             color: white;
             text-decoration: none;
             border-radius: 0.5rem;
             font-weight: 500;
+            font-size: 0.95rem;
             transition: background-color 0.2s;
         }
         .btn:hover { background-color: var(--primary-dark); }
-        .btn-outline {
-            background-color: transparent;
-            color: var(--primary);
-            border: 1px solid var(--primary);
-        }
+        .btn-outline { background-color: transparent; color: var(--primary); border: 1px solid var(--primary); }
         .btn-outline:hover { background-color: var(--primary); color: white; }
+        .btn-subtle { background-color: var(--bg); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-subtle:hover { border-color: var(--primary); color: var(--primary); }
+        .detail-section { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+        .detail-section h2.section-heading {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .sub-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.6rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .sub-card h3 { font-size: 1rem; color: var(--text-main); word-break: break-word; }
+        .sub-card h3 a { color: var(--text-main); text-decoration: none; }
+        .sub-card h3 a:hover { color: var(--primary); }
+        .sub-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--text-muted); }
+        .sub-desc { font-size: 0.88rem; color: var(--text-muted); flex-grow: 1; }
+        .sub-links { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.84rem; font-weight: 600; margin-top: 0.25rem; }
+        .sub-links a { color: var(--primary); text-decoration: none; }
+        .sub-links a:hover { text-decoration: underline; }
+        .sub-links a.link-demo { color: #047857; }
+        .links-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.65rem;
+        }
+        .resource-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0.95rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .resource-link:hover { border-color: var(--primary); color: var(--primary); }
+        .markdown-body { color: var(--text-main); font-size: 0.98rem; line-height: 1.7; overflow-wrap: anywhere; }
+        .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+            margin: 1.5rem 0 0.75rem;
+            line-height: 1.3;
+            color: var(--text-main);
+        }
+        .markdown-body h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+        .markdown-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+        .markdown-body h3 { font-size: 1.12rem; }
+        .markdown-body p { margin-bottom: 1rem; color: #334155; }
+        .markdown-body ul, .markdown-body ol { margin: 0 0 1rem 1.5rem; color: #334155; }
+        .markdown-body li { margin-bottom: 0.35rem; }
+        .markdown-body li.task-item { list-style: none; margin-left: -1.2rem; }
+        .markdown-body a { color: var(--primary); text-decoration: none; }
+        .markdown-body a:hover { text-decoration: underline; }
+        .markdown-body code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background: #f1f5f9;
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.3rem;
+            font-size: 0.88em;
+        }
+        .markdown-body pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin-bottom: 1.1rem;
+            font-size: 0.87rem;
+            line-height: 1.55;
+        }
+        .markdown-body pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
+        .markdown-body blockquote {
+            border-left: 4px solid var(--primary);
+            background: var(--primary-soft);
+            padding: 0.75rem 1rem;
+            border-radius: 0 0.4rem 0.4rem 0;
+            margin-bottom: 1rem;
+        }
+        .markdown-body blockquote p { margin-bottom: 0; color: #1e293b; }
+        .markdown-body img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 0.5rem 0; }
+        .markdown-body hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+        .table-wrap { overflow-x: auto; margin-bottom: 1.15rem; }
+        .markdown-body table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .markdown-body th, .markdown-body td {
+            border: 1px solid var(--border);
+            padding: 0.55rem 0.75rem;
+            text-align: left;
+        }
+        .markdown-body th { background: var(--bg); font-weight: 600; }
+        .doc-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding: 0.85rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+        }
+        .doc-nav-pill {
+            font-size: 0.82rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            color: var(--text-main);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+        }
+        .doc-nav-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
         .back-link {
             display: inline-block;
             margin-top: 2rem;
@@ -130,7 +229,10 @@
             font-weight: 500;
         }
         .back-link:hover { text-decoration: underline; }
-    </style>
+        @media (max-width: 640px) {
+            .container { padding: 1.35rem; }
+        }
+</style>
 </head>
 <body>
     <div class="container">
@@ -170,6 +272,43 @@
         <div class="actions">
             <a href="https://github.com/sahajananddigital/fossbilling-razorpay-payment-gateway" class="btn" target="_blank" rel="noopener noreferrer">View Source on GitHub &nearr;</a>
         </div>
+        
+        
+        
+        <section id="links" class="detail-section">
+            <h2 class="section-heading">Project Links &amp; Resources</h2>
+            <div class="links-list"><a href="https://razorpay.com" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Razorpay</span><span>&nearr;</span></a><a href="https://fossbilling.org" class="resource-link" target="_blank" rel="noopener noreferrer"><span>FOSSBilling</span><span>&nearr;</span></a><a href="https://dashboard.razorpay.com/#/app/keys" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Razorpay Dashboard</span><span>&nearr;</span></a><a href="https://github.com/albinvar/Razorpay-FOSSBilling" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Credit:</span><span>&nearr;</span></a></div>
+        </section>
+        
+        <section id="readme" class="detail-section">
+            <h2 class="section-heading">README</h2>
+            <article class="markdown-body"><p>&lt;div align=&quot;center&quot;&gt; &lt;img src=&quot;&quot; alt=&quot;Razorpay for FOSSBilling&quot;&gt; &lt;h1&gt;Razorpay Integration for FOSSBilling&lt;/h1&gt; &lt;p&gt;An open-source payment gateway to accept payments with Razorpay on your FOSSBilling installation.&lt;/p&gt;</p>
+<p>&lt;p&gt; &lt;a href=&quot;https://github.com/sahajananddigital/fossbilling-razorpay-payment-gateway/releases/latest&quot;&gt;&lt;img src=&quot;https://img.shields.io/github/v/release/sahajananddigital/fossbilling-razorpay-payment-gateway&quot; alt=&quot;GitHub release (latest by date)&quot;&gt;&lt;/a&gt; &lt;img src=&quot;https://img.shields.io/github/downloads/sahajananddigital/fossbilling-razorpay-payment-gateway/total&quot; alt=&quot;GitHub all releases&quot;&gt; &lt;img src=&quot;https://img.shields.io/github/repo-size/sahajananddigital/fossbilling-razorpay-payment-gateway&quot; alt=&quot;GitHub repo size&quot;&gt; &lt;a href=&quot;https://github.com/sahajananddigital/fossbilling-razorpay-payment-gateway/blob/main/LICENSE&quot;&gt;&lt;img alt=&quot;License&quot; src=&quot;&quot;&gt;&lt;/a&gt; &lt;/p&gt; &lt;/div&gt;</p>
+<hr>
+<h2 id="overview">Overview</h2>
+<p>This extension allows you to integrate the popular <a href="https://razorpay.com" target="_blank" rel="noopener noreferrer">Razorpay</a> payment gateway with your <a href="https://fossbilling.org" target="_blank" rel="noopener noreferrer">FOSSBilling</a> installation. Provide your customers with a variety of payment options, including Credit/Debit cards, Netbanking, UPI, Wallets, and more.</p>
+<blockquote><p><strong>Warning</strong> This extension, like FOSSBilling itself, is under active development and should be considered beta software. It may have stability or security issues and is not yet recommended for use in active production environments.</p></blockquote>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul><li><a href="#installation">Installation</a></li><li><a href="#configuration">Configuration</a></li><li><a href="#usage">Usage</a></li><li><a href="#contributing">Contributing</a></li><li><a href="#license">License</a></li></ul>
+<h2 id="installation">Installation</h2>
+<h3 id="1-fossbilling-extension-directory">1. FOSSBilling Extension Directory</h3>
+<blockquote><p><strong>Note:</strong> This installation method is not yet implemented. Please follow the manual installation steps below.</p></blockquote>
+<h3 id="2-manual-installation">2. Manual Installation</h3>
+<ol><li>Download the latest release from the [GitHub releases page].</li><li>Create a new folder named <code>Razorpay</code> inside the <code>/library/Payment/Adapter</code> directory of your FOSSBilling installation.</li><li>Extract the downloaded archive into the newly created <code>Razorpay</code> folder. The folder structure should look like <code>.../library/Payment/Adapter/Razorpay/Razorpay.php</code>.</li><li>Navigate to the <strong>Payment gateways</strong> page in your FOSSBilling admin panel (under the &quot;System&quot; menu in the navigation bar).</li><li>Find &quot;Razorpay&quot; in the <strong>New payment gateway</strong> tab and click the <strong>cog icon</strong> next to it to install and configure the gateway.</li></ol>
+<h2 id="configuration">Configuration</h2>
+<ol><li><strong>Access Settings:</strong> In your FOSSBilling admin panel, navigate to the <strong>Payment gateways</strong> section and click on <strong>Razorpay</strong>.</li><li><strong>Enter API Credentials:</strong> Provide your Razorpay <code>API Key Id</code> and <code>API Secret</code>. You can obtain these from your <a href="https://dashboard.razorpay.com/#/app/keys" target="_blank" rel="noopener noreferrer">Razorpay Dashboard</a>.</li><li><strong>Configure Preferences:</strong> Customize settings such as currency and enabled payment methods as needed.</li><li><strong>Save Changes:</strong> Click &quot;Update&quot; or &quot;Save&quot; to apply your configuration.</li><li><strong>Test Transactions (Optional):</strong> Before going live, we highly recommend performing test transactions to ensure the integration is working correctly.</li><li><strong>Go Live:</strong> Switch the gateway to live mode to begin accepting real payments from your customers.</li></ol>
+<h2 id="usage">Usage</h2>
+<p>Once you have successfully installed and configured the module, Razorpay will appear as an available payment option for your customers during the checkout process. The options displayed will be based on the currency and payment methods you have configured in the settings.</p>
+<h2 id="contributing">Contributing</h2>
+<p>We welcome contributions to enhance and improve this integration module. If you&#x27;d like to contribute, please follow these steps:</p>
+<ol><li>Fork the repository.</li><li>Create a new branch for your feature or bug fix: <code>git checkout -b feature-name</code>.</li><li>Make your changes and commit them with a clear and concise commit message.</li><li>Push your branch to your fork: <code>git push origin feature-name</code>.</li><li>Create a <a href="https://github.com/sahajananddigital/fossbilling-razorpay-payment-gateway/pulls" target="_blank" rel="noopener noreferrer">pull request</a>.</li></ol>
+<h2 id="license">License</h2>
+<p>This FOSSBilling Razorpay Payment Gateway Integration module is open-source software licensed under the <a href="https://github.com/sahajananddigital/fossbilling-razorpay-payment-gateway/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache License 2.0</a>.</p>
+<blockquote><p><strong>Note:</strong> This module is not officially affiliated with <a href="https://fossbilling.org" target="_blank" rel="noopener noreferrer">FOSSBilling</a> or <a href="https://razorpay.com" target="_blank" rel="noopener noreferrer">Razorpay</a>. Please refer to their respective documentation for detailed information.</p></blockquote>
+<p>For support or inquiries, feel free to contact Us.</p>
+<h2 id="credit">Credit:</h2>
+<p><a href="https://github.com/albinvar/Razorpay-FOSSBilling" target="_blank" rel="noopener noreferrer">https://github.com/albinvar/Razorpay-FOSSBilling</a></p></article>
+        </section>
         <a href="../../index.html" class="back-link">&larr; Back to Portfolio</a>
     </div>
 </body>

@@ -20,11 +20,11 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg);
             color: var(--text-main);
-            line-height: 1.6;
-            padding: 2rem 1rem;
+            line-height: 1.65;
+            padding: 2rem 1rem 4rem;
         }
         .container {
-            max-width: 820px;
+            max-width: 980px;
             margin: 0 auto;
             background: var(--card-bg);
             padding: 2.25rem;
@@ -36,19 +36,11 @@
             font-size: 0.875rem;
             color: var(--text-muted);
             margin-bottom: 1.25rem;
+            word-break: break-word;
         }
-        .breadcrumb a {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 500;
-        }
+        .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 500; }
         .breadcrumb a:hover { text-decoration: underline; }
-        .badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 0.85rem;
-        }
+        .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
         .badge {
             display: inline-flex;
             align-items: center;
@@ -56,29 +48,21 @@
             border-radius: 9999px;
             font-size: 0.75rem;
             font-weight: 600;
-            letter-spacing: 0.02em;
         }
         .badge-category { background: var(--primary-soft); color: var(--primary-dark); }
         .badge-original { background: #ecfdf5; color: #047857; }
         .badge-fork { background: #f1f5f9; color: #475569; }
         .badge-archived { background: #fef3c7; color: #b45309; }
+        .badge-monorepo { background: #f3e8ff; color: #6d28d9; }
+        .badge-docs { background: #e0f2fe; color: #0369a1; }
         h1 {
             color: var(--text-main);
             margin-bottom: 0.75rem;
             font-size: clamp(1.6rem, 3vw, 2.25rem);
             word-break: break-word;
         }
-        .description {
-            margin-bottom: 1.5rem;
-            color: var(--text-muted);
-            font-size: 1.075rem;
-        }
-        .topics {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            margin-bottom: 1.75rem;
-        }
+        .description { margin-bottom: 1.35rem; color: var(--text-muted); font-size: 1.075rem; }
+        .topics { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
         .topic-pill {
             background: #f1f5f9;
             color: #334155;
@@ -95,33 +79,148 @@
             background: var(--bg);
             border: 1px solid var(--border);
             border-radius: 0.5rem;
-            margin-bottom: 1.75rem;
+            margin-bottom: 1.5rem;
         }
         .meta-item { display: flex; flex-direction: column; }
         .meta-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; }
         .meta-value { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-top: 0.15rem; }
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
         .btn {
             display: inline-block;
-            padding: 0.65rem 1.25rem;
+            padding: 0.62rem 1.2rem;
             background-color: var(--primary);
             color: white;
             text-decoration: none;
             border-radius: 0.5rem;
             font-weight: 500;
+            font-size: 0.95rem;
             transition: background-color 0.2s;
         }
         .btn:hover { background-color: var(--primary-dark); }
-        .btn-outline {
-            background-color: transparent;
-            color: var(--primary);
-            border: 1px solid var(--primary);
-        }
+        .btn-outline { background-color: transparent; color: var(--primary); border: 1px solid var(--primary); }
         .btn-outline:hover { background-color: var(--primary); color: white; }
+        .btn-subtle { background-color: var(--bg); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-subtle:hover { border-color: var(--primary); color: var(--primary); }
+        .detail-section { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+        .detail-section h2.section-heading {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .sub-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.6rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .sub-card h3 { font-size: 1rem; color: var(--text-main); word-break: break-word; }
+        .sub-card h3 a { color: var(--text-main); text-decoration: none; }
+        .sub-card h3 a:hover { color: var(--primary); }
+        .sub-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--text-muted); }
+        .sub-desc { font-size: 0.88rem; color: var(--text-muted); flex-grow: 1; }
+        .sub-links { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.84rem; font-weight: 600; margin-top: 0.25rem; }
+        .sub-links a { color: var(--primary); text-decoration: none; }
+        .sub-links a:hover { text-decoration: underline; }
+        .sub-links a.link-demo { color: #047857; }
+        .links-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.65rem;
+        }
+        .resource-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0.95rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .resource-link:hover { border-color: var(--primary); color: var(--primary); }
+        .markdown-body { color: var(--text-main); font-size: 0.98rem; line-height: 1.7; overflow-wrap: anywhere; }
+        .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+            margin: 1.5rem 0 0.75rem;
+            line-height: 1.3;
+            color: var(--text-main);
+        }
+        .markdown-body h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+        .markdown-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+        .markdown-body h3 { font-size: 1.12rem; }
+        .markdown-body p { margin-bottom: 1rem; color: #334155; }
+        .markdown-body ul, .markdown-body ol { margin: 0 0 1rem 1.5rem; color: #334155; }
+        .markdown-body li { margin-bottom: 0.35rem; }
+        .markdown-body li.task-item { list-style: none; margin-left: -1.2rem; }
+        .markdown-body a { color: var(--primary); text-decoration: none; }
+        .markdown-body a:hover { text-decoration: underline; }
+        .markdown-body code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background: #f1f5f9;
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.3rem;
+            font-size: 0.88em;
+        }
+        .markdown-body pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin-bottom: 1.1rem;
+            font-size: 0.87rem;
+            line-height: 1.55;
+        }
+        .markdown-body pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
+        .markdown-body blockquote {
+            border-left: 4px solid var(--primary);
+            background: var(--primary-soft);
+            padding: 0.75rem 1rem;
+            border-radius: 0 0.4rem 0.4rem 0;
+            margin-bottom: 1rem;
+        }
+        .markdown-body blockquote p { margin-bottom: 0; color: #1e293b; }
+        .markdown-body img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 0.5rem 0; }
+        .markdown-body hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+        .table-wrap { overflow-x: auto; margin-bottom: 1.15rem; }
+        .markdown-body table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .markdown-body th, .markdown-body td {
+            border: 1px solid var(--border);
+            padding: 0.55rem 0.75rem;
+            text-align: left;
+        }
+        .markdown-body th { background: var(--bg); font-weight: 600; }
+        .doc-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding: 0.85rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+        }
+        .doc-nav-pill {
+            font-size: 0.82rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            color: var(--text-main);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+        }
+        .doc-nav-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
         .back-link {
             display: inline-block;
             margin-top: 2rem;
@@ -130,7 +229,10 @@
             font-weight: 500;
         }
         .back-link:hover { text-decoration: underline; }
-    </style>
+        @media (max-width: 640px) {
+            .container { padding: 1.35rem; }
+        }
+</style>
 </head>
 <body>
     <div class="container">
@@ -170,6 +272,65 @@
         <div class="actions">
             <a href="https://www.hestiacp.com/" class="btn" target="_blank" rel="noopener noreferrer">Open Live Demo &nearr;</a><a href="https://github.com/sahajananddigital/hestiacp" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View Source on GitHub &nearr;</a>
         </div>
+        
+        
+        
+        <section id="links" class="detail-section">
+            <h2 class="section-heading">Project Links &amp; Resources</h2>
+            <div class="links-list"><a href="https://www.hestiacp.com/" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Hestia Control Panel</span><span>&nearr;</span></a><a href="https://github.com/hestiacp/hestiacp/blob/release/CHANGELOG.md" class="resource-link" target="_blank" rel="noopener noreferrer"><span>View Changelog</span><span>&nearr;</span></a><a href="https://docs.hestiacp.com/" class="resource-link" target="_blank" rel="noopener noreferrer"><span>docs.hestiacp.com</span><span>&nearr;</span></a><a href="https://forum.hestiacp.com/" class="resource-link" target="_blank" rel="noopener noreferrer"><span>forum.hestiacp.com</span><span>&nearr;</span></a><a href="https://discord.gg/nXRUZch" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Join the discussion</span><span>&nearr;</span></a><a href="https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif" class="resource-link" target="_blank" rel="noopener noreferrer"><span>![paypal</span><span>&nearr;</span></a><a href="https://github.com/hestiacp/hestiacp/blob/release/CONTRIBUTING.md" class="resource-link" target="_blank" rel="noopener noreferrer"><span>read our Contribution Guidelines</span><span>&nearr;</span></a><a href="https://github.com/hestiacp/hestiacp/blob/release/LICENSE" class="resource-link" target="_blank" rel="noopener noreferrer"><span>GPL v3</span><span>&nearr;</span></a><a href="https://www.vestacp.com/" class="resource-link" target="_blank" rel="noopener noreferrer"><span>VestaCP</span><span>&nearr;</span></a></div>
+        </section>
+        
+        <section id="readme" class="detail-section">
+            <h2 class="section-heading">README</h2>
+            <article class="markdown-body"><p><img src="https://hestiacp.com/img/screen_HestiaServer-dark.png" alt="Hestia screenshot" loading="lazy"></p>
+<h1 id="hestia-control-panel-https-www-hestiacp-com"><a href="https://www.hestiacp.com/" target="_blank" rel="noopener noreferrer">Hestia Control Panel</a></h1>
+<p><strong>Latest stable release:</strong> Version 1.6.11 | <a href="https://github.com/hestiacp/hestiacp/blob/release/CHANGELOG.md" target="_blank" rel="noopener noreferrer">View Changelog</a> | <a href="https://drone.hestiacp.com/hestiacp/hestiacp" target="_blank" rel="noopener noreferrer"> TOK0 </a> &lt;br&gt;</p>
+<p><strong>Web:</strong> <a href="https://www.hestiacp.com/" target="_blank" rel="noopener noreferrer">www.hestiacp.com</a>&lt;br&gt; <strong>Documentation:</strong> <a href="https://docs.hestiacp.com/" target="_blank" rel="noopener noreferrer">docs.hestiacp.com</a>&lt;br&gt; <strong>Forums:</strong> <a href="https://forum.hestiacp.com/" target="_blank" rel="noopener noreferrer">forum.hestiacp.com</a>&lt;br&gt; <strong>Discord:</strong> <a href="https://discord.gg/nXRUZch" target="_blank" rel="noopener noreferrer">Join the discussion</a>&lt;br /&gt; &lt;br&gt; <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=ST87LQH2CHGLA" target="_blank" rel="noopener noreferrer"> TOK0 </a>&lt;br /&gt;&lt;br /&gt; Bitcoin : bc1q48jt5wg5jaj8g9zy7c3j03cv57j2m2u5anlutu&lt;br&gt; Ethereum : 0xfF3Dd2c889bd0Ff73d8085B84A314FC7c88e5D51&lt;br&gt; Binance: bnb1l4ywvw5ejfmsgjdcx8jn5lxj7zsun8ktfu7rh8&lt;br&gt; Smart Chain: 0xfF3Dd2c889bd0Ff73d8085B84A314FC7c88e5D51&lt;br&gt;</p>
+<h2 id="welcome"><strong>Welcome!</strong></h2>
+<p>Hestia Control Panel is designed to provide administrators an easy to use web and command line interface, enabling them to quickly deploy and manage web domains, mail accounts, DNS zones, and databases from one central dashboard without the hassle of manually deploying and configuring individual components or services.</p>
+<h2 id="features-and-services">Features and Services</h2>
+<ul><li>Apache2 and NGINX with PHP-FPM</li><li>Multiple PHP versions (5.6 - 8.1, 8.0 as default)</li><li>DNS Server (Bind) with clustering capabilities</li><li>POP/IMAP/SMTP mail services with Anti-Virus, Anti-Spam, and Webmail (ClamAV, SpamAssassin, Sieve, Roundcube)</li><li>MariaDB and/or PostgreSQL databases</li><li>Let&#x27;s Encrypt SSL support with wildcard certificates</li><li>Firewall with brute-force attack detection and IP lists (iptables, fail2ban, and ipset).</li></ul>
+<h1 id="supported-platforms-and-operating-systems">Supported platforms and operating systems</h1>
+<ul><li><strong>NOTE:</strong> Hestia Control Panel does not support 32 bit operating systems!</li></ul>
+<ul><li><strong>Debian:</strong> 11 or 10</li><li><strong>Ubuntu:</strong> 22.04LTS, 20.04 LTS or 18.04 LTS</li></ul>
+<ul><li><strong>NOTE:</strong> Hestia Control Panel in combination with OpenVZ 7 or lower might have issue Bind9 server not starting or issues with Firewall. If you use a Virtual Private Server we strongly advice you to use something based on KVM or LXC!</li></ul>
+<h1 id="installing-hestia-control-panel">Installing Hestia Control Panel</h1>
+<ul><li><strong>NOTE:</strong> Hestia Control Panel must be installed on top of a fresh operating system installation to ensure proper functionality.</li></ul>
+<p>While we have taken every effort to make the installation process and the control panel interface as friendly as possible (even for new users), it is assumed that you will have some prior knowledge and understanding in the basics how to set up a Linux server before continuing.</p>
+<h2 id="step-1-log-in">Step 1: Log in</h2>
+<p>To start the installation, you will need to be logged in as <strong>root</strong> or a user with super-user privileges. You can perform the installation either directly from the command line console or remotely via SSH:</p>
+<pre><code class="language-bash">ssh root@your.server</code></pre>
+<h2 id="step-2-download">Step 2: Download</h2>
+<p>Download the installation script for the latest release:</p>
+<pre><code class="language-bash">wget https://raw.githubusercontent.com/hestiacp/hestiacp/release/install/hst-install.sh</code></pre>
+<p>If the download fails due to an SSL validation error, please be sure you&#x27;ve installed the ca-certificate package on your system - you can do this with the following command:</p>
+<pre><code class="language-bash">apt-get update &amp;&amp; apt-get install ca-certificates</code></pre>
+<h2 id="step-3-run">Step 3: Run</h2>
+<p>To begin the installation process, simply run the script and follow the on-screen prompts:</p>
+<pre><code class="language-bash">bash hst-install.sh</code></pre>
+<p>You will receive a welcome email at the address specified during installation (if applicable) and on-screen instructions after the installation is completed to log in and access your server.</p>
+<h2 id="custom-installation">Custom installation:</h2>
+<p>You may specify a number of various flags during installation to only install the features in which you need. To view a list of available options, run:</p>
+<pre><code class="language-bash">bash hst-install.sh -h</code></pre>
+<p>Alternatively, @gabizz has made available a command-line script generator at <a href="https://gabizz.github.io/hestiacp-scriptline-generator/" target="_blank" rel="noopener noreferrer">https://gabizz.github.io/hestiacp-scriptline-generator/</a> which allows you to easily generate the installation command via GUI.</p>
+<h1 id="how-to-upgrade-an-existing-installation">How to upgrade an existing installation</h1>
+<p>Automatic Updates are enabled by default on new installations of Hestia Control Panel and can be managed from <strong>Server Settings &gt; Updates</strong>. To manually check for and install available updates, use the apt package manager:</p>
+<pre><code class="language-bash">apt-get update
+apt-get upgrade</code></pre>
+<h1 id="issues-support-requests">Issues &amp; Support Requests</h1>
+<ul><li>If you encounter a general problem while using Hestia Control Panel and need help, please <a href="https://forum.hestiacp.com/" target="_blank" rel="noopener noreferrer">visit our forum</a> to search for potential solutions or post a new thread where community members can assist.</li><li>Bugs and other reproducible issues should be filed via GitHub by <a href="https://github.com/hestiacp/hestiacp/issues" target="_blank" rel="noopener noreferrer">creating a new issue report</a> so that our developers can investigate further. Please note that requests for support will be redirected to our forum.</li></ul>
+<p><strong>IMPORTANT: We _cannot_ provide support for requests that do not describe the troubleshooting steps that have already been performed, or for third-party applications not related to Hestia Control Panel (such as WordPress). Please make sure that you include as much information as possible in your forum posts or issue reports!</strong></p>
+<h1 id="contributions">Contributions</h1>
+<p>If you would like to contribute to the project, please <a href="https://github.com/hestiacp/hestiacp/blob/release/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">read our Contribution Guidelines</a> for a brief overview of our development process and standards.</p>
+<h1 id="copyright">Copyright</h1>
+<p>&quot;Hestia Control Panel&quot;, &quot;HestiaCP&quot;, and the Hestia logo are original copyright of hestiacp.com and the following restrictions apply:</p>
+<p><strong>You are allowed to:</strong></p>
+<ul><li>use the names &quot;Hestia Control Panel&quot;, &quot;HestiaCP&quot;, or the Hestia logo in any context directly related to the application or the project. This includes the application itself, local communities and news or blog posts.</li></ul>
+<p><strong>You are not allowed to:</strong></p>
+<ul><li>sell or redistribute the application under the name &quot;Hestia Control Panel&quot;, &quot;HestiaCP&quot;, or similar derivatives, including the use of the Hestia logo in any brand or marketing materials related to revenue generating activities,</li><li>use the names &quot;Hestia Control Panel&quot;, &quot;HestiaCP&quot;, or the Hestia logo in any context that is not related to the project,</li><li>alter the name &quot;Hestia Control Panel&quot;, &quot;HestiaCP&quot;, or the Hestia logo in any way.</li></ul>
+<h1 id="license">License</h1>
+<p>Hestia Control Panel is licensed under <a href="https://github.com/hestiacp/hestiacp/blob/release/LICENSE" target="_blank" rel="noopener noreferrer">GPL v3</a> license, and is based on the <a href="https://www.vestacp.com/" target="_blank" rel="noopener noreferrer">VestaCP</a> project.&lt;br&gt;</p></article>
+        </section>
         <a href="../../index.html" class="back-link">&larr; Back to Portfolio</a>
     </div>
 </body>

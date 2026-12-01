@@ -20,11 +20,11 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg);
             color: var(--text-main);
-            line-height: 1.6;
-            padding: 2rem 1rem;
+            line-height: 1.65;
+            padding: 2rem 1rem 4rem;
         }
         .container {
-            max-width: 820px;
+            max-width: 980px;
             margin: 0 auto;
             background: var(--card-bg);
             padding: 2.25rem;
@@ -36,19 +36,11 @@
             font-size: 0.875rem;
             color: var(--text-muted);
             margin-bottom: 1.25rem;
+            word-break: break-word;
         }
-        .breadcrumb a {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 500;
-        }
+        .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 500; }
         .breadcrumb a:hover { text-decoration: underline; }
-        .badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 0.85rem;
-        }
+        .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
         .badge {
             display: inline-flex;
             align-items: center;
@@ -56,29 +48,21 @@
             border-radius: 9999px;
             font-size: 0.75rem;
             font-weight: 600;
-            letter-spacing: 0.02em;
         }
         .badge-category { background: var(--primary-soft); color: var(--primary-dark); }
         .badge-original { background: #ecfdf5; color: #047857; }
         .badge-fork { background: #f1f5f9; color: #475569; }
         .badge-archived { background: #fef3c7; color: #b45309; }
+        .badge-monorepo { background: #f3e8ff; color: #6d28d9; }
+        .badge-docs { background: #e0f2fe; color: #0369a1; }
         h1 {
             color: var(--text-main);
             margin-bottom: 0.75rem;
             font-size: clamp(1.6rem, 3vw, 2.25rem);
             word-break: break-word;
         }
-        .description {
-            margin-bottom: 1.5rem;
-            color: var(--text-muted);
-            font-size: 1.075rem;
-        }
-        .topics {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            margin-bottom: 1.75rem;
-        }
+        .description { margin-bottom: 1.35rem; color: var(--text-muted); font-size: 1.075rem; }
+        .topics { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
         .topic-pill {
             background: #f1f5f9;
             color: #334155;
@@ -95,33 +79,148 @@
             background: var(--bg);
             border: 1px solid var(--border);
             border-radius: 0.5rem;
-            margin-bottom: 1.75rem;
+            margin-bottom: 1.5rem;
         }
         .meta-item { display: flex; flex-direction: column; }
         .meta-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; }
         .meta-value { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-top: 0.15rem; }
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
         .btn {
             display: inline-block;
-            padding: 0.65rem 1.25rem;
+            padding: 0.62rem 1.2rem;
             background-color: var(--primary);
             color: white;
             text-decoration: none;
             border-radius: 0.5rem;
             font-weight: 500;
+            font-size: 0.95rem;
             transition: background-color 0.2s;
         }
         .btn:hover { background-color: var(--primary-dark); }
-        .btn-outline {
-            background-color: transparent;
-            color: var(--primary);
-            border: 1px solid var(--primary);
-        }
+        .btn-outline { background-color: transparent; color: var(--primary); border: 1px solid var(--primary); }
         .btn-outline:hover { background-color: var(--primary); color: white; }
+        .btn-subtle { background-color: var(--bg); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-subtle:hover { border-color: var(--primary); color: var(--primary); }
+        .detail-section { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+        .detail-section h2.section-heading {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .sub-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.6rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .sub-card h3 { font-size: 1rem; color: var(--text-main); word-break: break-word; }
+        .sub-card h3 a { color: var(--text-main); text-decoration: none; }
+        .sub-card h3 a:hover { color: var(--primary); }
+        .sub-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--text-muted); }
+        .sub-desc { font-size: 0.88rem; color: var(--text-muted); flex-grow: 1; }
+        .sub-links { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.84rem; font-weight: 600; margin-top: 0.25rem; }
+        .sub-links a { color: var(--primary); text-decoration: none; }
+        .sub-links a:hover { text-decoration: underline; }
+        .sub-links a.link-demo { color: #047857; }
+        .links-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.65rem;
+        }
+        .resource-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0.95rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .resource-link:hover { border-color: var(--primary); color: var(--primary); }
+        .markdown-body { color: var(--text-main); font-size: 0.98rem; line-height: 1.7; overflow-wrap: anywhere; }
+        .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+            margin: 1.5rem 0 0.75rem;
+            line-height: 1.3;
+            color: var(--text-main);
+        }
+        .markdown-body h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+        .markdown-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+        .markdown-body h3 { font-size: 1.12rem; }
+        .markdown-body p { margin-bottom: 1rem; color: #334155; }
+        .markdown-body ul, .markdown-body ol { margin: 0 0 1rem 1.5rem; color: #334155; }
+        .markdown-body li { margin-bottom: 0.35rem; }
+        .markdown-body li.task-item { list-style: none; margin-left: -1.2rem; }
+        .markdown-body a { color: var(--primary); text-decoration: none; }
+        .markdown-body a:hover { text-decoration: underline; }
+        .markdown-body code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background: #f1f5f9;
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.3rem;
+            font-size: 0.88em;
+        }
+        .markdown-body pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin-bottom: 1.1rem;
+            font-size: 0.87rem;
+            line-height: 1.55;
+        }
+        .markdown-body pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
+        .markdown-body blockquote {
+            border-left: 4px solid var(--primary);
+            background: var(--primary-soft);
+            padding: 0.75rem 1rem;
+            border-radius: 0 0.4rem 0.4rem 0;
+            margin-bottom: 1rem;
+        }
+        .markdown-body blockquote p { margin-bottom: 0; color: #1e293b; }
+        .markdown-body img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 0.5rem 0; }
+        .markdown-body hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+        .table-wrap { overflow-x: auto; margin-bottom: 1.15rem; }
+        .markdown-body table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .markdown-body th, .markdown-body td {
+            border: 1px solid var(--border);
+            padding: 0.55rem 0.75rem;
+            text-align: left;
+        }
+        .markdown-body th { background: var(--bg); font-weight: 600; }
+        .doc-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding: 0.85rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+        }
+        .doc-nav-pill {
+            font-size: 0.82rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            color: var(--text-main);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+        }
+        .doc-nav-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
         .back-link {
             display: inline-block;
             margin-top: 2rem;
@@ -130,14 +229,17 @@
             font-weight: 500;
         }
         .back-link:hover { text-decoration: underline; }
-    </style>
+        @media (max-width: 640px) {
+            .container { padding: 1.35rem; }
+        }
+</style>
 </head>
 <body>
     <div class="container">
         <nav class="breadcrumb">
             <a href="../../index.html">Portfolio</a> / <span>Automation &amp; Tools</span> / <span>printing-tools</span>
         </nav>
-        <div class="badges"><span class="badge badge-category">Automation &amp; Tools</span><span class="badge badge-original">Original</span></div>
+        <div class="badges"><span class="badge badge-category">Automation &amp; Tools</span><span class="badge badge-original">Original</span><span class="badge badge-docs">Docs Site</span></div>
         <h1>printing-tools</h1>
         <p class="description">Printing Tools</p>
         
@@ -168,8 +270,45 @@
             </div>
         </div>
         <div class="actions">
-            <a href="http://opensource.sahajananddigital.in/printing-tools/" class="btn" target="_blank" rel="noopener noreferrer">Open Live Demo &nearr;</a><a href="https://github.com/sahajananddigital/printing-tools" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View Source on GitHub &nearr;</a>
+            <a href="http://opensource.sahajananddigital.in/printing-tools/" class="btn" target="_blank" rel="noopener noreferrer">Open Live Demo &nearr;</a><a href="https://github.com/sahajananddigital/printing-tools" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View Source on GitHub &nearr;</a><a href="https://github.com/sahajananddigital/printing-tools/tree/main/docs" class="btn btn-subtle" target="_blank" rel="noopener noreferrer">Docs Folder &nearr;</a>
         </div>
+        
+        
+        
+        
+        <section id="readme" class="detail-section">
+            <h2 class="section-heading">README</h2>
+            <article class="markdown-body"><h1 id="printing-tools">Printing Tools</h1>
+<p>A collection of client-side utility tools for printing and PDF manipulation.</p>
+<h2 id="tools">Tools</h2>
+<h3 id="invoice-duplicator">Invoice Duplicator</h3>
+<p>A tool designed to duplicate half-page invoices (A5) onto a single A4 sheet to save paper.</p>
+<h3 id="passport-photo-maker">Passport Photo Maker</h3>
+<p>Create professional passport photos with background removal, color customization, and tiling on A4 or 4x6 paper.</p>
+<p><strong>Features:</strong></p>
+<ul><li><strong>Background Removal</strong>: AI-powered background removal entirely in your browser.</li><li><strong>Custom Backgrounds</strong>: Change background to white, blue, or other standard colors.</li><li><strong>Suit Overlay</strong>: Add a formal suit overlay to your portrait.</li><li><strong>Multiple Sizes</strong>: Support for standard 35x45mm and US 2x2 inch photos.</li><li><strong>Print-Ready Tiling</strong>: Automatically tiles photos onto A4 or 4x6 photo paper for easy printing.</li></ul>
+<p><strong>Features:</strong></p>
+<ul><li><strong>Strict A4 Output</strong>: Automatically scales and positions content onto a standard A4 page.</li><li><strong>Adjustable Split</strong>: &quot;Cut Position&quot; slider allows you to crop empty space from the bottom of the invoice to ensure a perfect fit.</li><li><strong>Client-Side Only</strong>: All processing happens in your browser using <code>pdf-lib</code>. No files are ever uploaded to a server.</li><li><strong>Distortion-Free</strong>: Uses advanced masking techniques to duplicate content without stretching or squeezing.</li></ul>
+<h2 id="tech-stack">Tech Stack</h2>
+<ul><li><strong>Framework</strong>: React + Vite</li><li><strong>Styling</strong>: Tailwind CSS v4</li><li><strong>PDF Processing</strong>: pdf-lib</li><li><strong>Testing</strong>: Vitest</li><li><strong>Routing</strong>: React Router (HashRouter)</li></ul>
+<h2 id="local-development">Local Development</h2>
+<ol><li><strong>Install dependencies:</strong></li></ol>
+<pre><code class="language-bash">   npm install</code></pre>
+<ol><li><strong>Start dev server:</strong></li></ol>
+<pre><code class="language-bash">   npm run dev</code></pre>
+<ol><li><strong>Run tests:</strong></li></ol>
+<pre><code class="language-bash">   npm run test</code></pre>
+<h2 id="contributing">Contributing</h2>
+<p>Contributions are welcome! Whether you want to report a bug, suggest a new feature, or contribute code, your help makes this project better.</p>
+<h3 id="how-to-contribute">How to Contribute</h3>
+<ul><li><strong>Report a Bug</strong>: Use the <a href="https://github.com/sahajananddigital/printing-tools/issues/new?template=bug_report.md" target="_blank" rel="noopener noreferrer">Bug Report</a> template.</li><li><strong>Suggest a Feature</strong>: Use the <a href="https://github.com/sahajananddigital/printing-tools/issues/new?template=feature_request.md" target="_blank" rel="noopener noreferrer">Feature Request</a> template.</li><li><strong>Contribute Code</strong>: Check out the existing issues or open a new one to discuss your idea. Fork the repository, create a branch, and submit a Pull Request.</li></ul>
+<p>For more details, visit the <a href="https://github.com/sahajananddigital/printing-tools/blob/main/contribute" target="_blank" rel="noopener noreferrer">Contribute</a> page within the application.</p>
+<h2 id="deployment">Deployment</h2>
+<p>The project is configured to deploy to <strong>GitHub Pages</strong>.</p>
+<ol><li><strong>Push changes to main branch.</strong></li><li><strong>Run deployment script:</strong></li></ol>
+<pre><code class="language-bash">   npm run deploy</code></pre>
+<p>This will build the project and push the <code>dist</code> folder to the <code>gh-pages</code> branch.</p></article>
+        </section>
         <a href="../../index.html" class="back-link">&larr; Back to Portfolio</a>
     </div>
 </body>

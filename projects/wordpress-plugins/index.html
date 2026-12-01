@@ -20,11 +20,11 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg);
             color: var(--text-main);
-            line-height: 1.6;
-            padding: 2rem 1rem;
+            line-height: 1.65;
+            padding: 2rem 1rem 4rem;
         }
         .container {
-            max-width: 820px;
+            max-width: 980px;
             margin: 0 auto;
             background: var(--card-bg);
             padding: 2.25rem;
@@ -36,19 +36,11 @@
             font-size: 0.875rem;
             color: var(--text-muted);
             margin-bottom: 1.25rem;
+            word-break: break-word;
         }
-        .breadcrumb a {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 500;
-        }
+        .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 500; }
         .breadcrumb a:hover { text-decoration: underline; }
-        .badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 0.85rem;
-        }
+        .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
         .badge {
             display: inline-flex;
             align-items: center;
@@ -56,29 +48,21 @@
             border-radius: 9999px;
             font-size: 0.75rem;
             font-weight: 600;
-            letter-spacing: 0.02em;
         }
         .badge-category { background: var(--primary-soft); color: var(--primary-dark); }
         .badge-original { background: #ecfdf5; color: #047857; }
         .badge-fork { background: #f1f5f9; color: #475569; }
         .badge-archived { background: #fef3c7; color: #b45309; }
+        .badge-monorepo { background: #f3e8ff; color: #6d28d9; }
+        .badge-docs { background: #e0f2fe; color: #0369a1; }
         h1 {
             color: var(--text-main);
             margin-bottom: 0.75rem;
             font-size: clamp(1.6rem, 3vw, 2.25rem);
             word-break: break-word;
         }
-        .description {
-            margin-bottom: 1.5rem;
-            color: var(--text-muted);
-            font-size: 1.075rem;
-        }
-        .topics {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            margin-bottom: 1.75rem;
-        }
+        .description { margin-bottom: 1.35rem; color: var(--text-muted); font-size: 1.075rem; }
+        .topics { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
         .topic-pill {
             background: #f1f5f9;
             color: #334155;
@@ -95,33 +79,148 @@
             background: var(--bg);
             border: 1px solid var(--border);
             border-radius: 0.5rem;
-            margin-bottom: 1.75rem;
+            margin-bottom: 1.5rem;
         }
         .meta-item { display: flex; flex-direction: column; }
         .meta-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; }
         .meta-value { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-top: 0.15rem; }
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
         .btn {
             display: inline-block;
-            padding: 0.65rem 1.25rem;
+            padding: 0.62rem 1.2rem;
             background-color: var(--primary);
             color: white;
             text-decoration: none;
             border-radius: 0.5rem;
             font-weight: 500;
+            font-size: 0.95rem;
             transition: background-color 0.2s;
         }
         .btn:hover { background-color: var(--primary-dark); }
-        .btn-outline {
-            background-color: transparent;
-            color: var(--primary);
-            border: 1px solid var(--primary);
-        }
+        .btn-outline { background-color: transparent; color: var(--primary); border: 1px solid var(--primary); }
         .btn-outline:hover { background-color: var(--primary); color: white; }
+        .btn-subtle { background-color: var(--bg); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-subtle:hover { border-color: var(--primary); color: var(--primary); }
+        .detail-section { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+        .detail-section h2.section-heading {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .sub-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.6rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .sub-card h3 { font-size: 1rem; color: var(--text-main); word-break: break-word; }
+        .sub-card h3 a { color: var(--text-main); text-decoration: none; }
+        .sub-card h3 a:hover { color: var(--primary); }
+        .sub-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--text-muted); }
+        .sub-desc { font-size: 0.88rem; color: var(--text-muted); flex-grow: 1; }
+        .sub-links { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.84rem; font-weight: 600; margin-top: 0.25rem; }
+        .sub-links a { color: var(--primary); text-decoration: none; }
+        .sub-links a:hover { text-decoration: underline; }
+        .sub-links a.link-demo { color: #047857; }
+        .links-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.65rem;
+        }
+        .resource-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0.95rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .resource-link:hover { border-color: var(--primary); color: var(--primary); }
+        .markdown-body { color: var(--text-main); font-size: 0.98rem; line-height: 1.7; overflow-wrap: anywhere; }
+        .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+            margin: 1.5rem 0 0.75rem;
+            line-height: 1.3;
+            color: var(--text-main);
+        }
+        .markdown-body h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+        .markdown-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+        .markdown-body h3 { font-size: 1.12rem; }
+        .markdown-body p { margin-bottom: 1rem; color: #334155; }
+        .markdown-body ul, .markdown-body ol { margin: 0 0 1rem 1.5rem; color: #334155; }
+        .markdown-body li { margin-bottom: 0.35rem; }
+        .markdown-body li.task-item { list-style: none; margin-left: -1.2rem; }
+        .markdown-body a { color: var(--primary); text-decoration: none; }
+        .markdown-body a:hover { text-decoration: underline; }
+        .markdown-body code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background: #f1f5f9;
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.3rem;
+            font-size: 0.88em;
+        }
+        .markdown-body pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin-bottom: 1.1rem;
+            font-size: 0.87rem;
+            line-height: 1.55;
+        }
+        .markdown-body pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
+        .markdown-body blockquote {
+            border-left: 4px solid var(--primary);
+            background: var(--primary-soft);
+            padding: 0.75rem 1rem;
+            border-radius: 0 0.4rem 0.4rem 0;
+            margin-bottom: 1rem;
+        }
+        .markdown-body blockquote p { margin-bottom: 0; color: #1e293b; }
+        .markdown-body img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 0.5rem 0; }
+        .markdown-body hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+        .table-wrap { overflow-x: auto; margin-bottom: 1.15rem; }
+        .markdown-body table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .markdown-body th, .markdown-body td {
+            border: 1px solid var(--border);
+            padding: 0.55rem 0.75rem;
+            text-align: left;
+        }
+        .markdown-body th { background: var(--bg); font-weight: 600; }
+        .doc-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding: 0.85rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+        }
+        .doc-nav-pill {
+            font-size: 0.82rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            color: var(--text-main);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+        }
+        .doc-nav-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
         .back-link {
             display: inline-block;
             margin-top: 2rem;
@@ -130,16 +229,19 @@
             font-weight: 500;
         }
         .back-link:hover { text-decoration: underline; }
-    </style>
+        @media (max-width: 640px) {
+            .container { padding: 1.35rem; }
+        }
+</style>
 </head>
 <body>
     <div class="container">
         <nav class="breadcrumb">
             <a href="../../index.html">Portfolio</a> / <span>WordPress &amp; Plugins</span> / <span>wordpress-plugins</span>
         </nav>
-        <div class="badges"><span class="badge badge-category">WordPress &amp; Plugins</span><span class="badge badge-original">Original</span></div>
+        <div class="badges"><span class="badge badge-category">WordPress &amp; Plugins</span><span class="badge badge-original">Original</span><span class="badge badge-monorepo">Monorepo &middot; 12 modules</span><span class="badge badge-docs">Docs (1)</span></div>
         <h1>wordpress-plugins</h1>
-        <p class="description">Open-source repository by Sahajanand Digital.</p>
+        <p class="description">This repository is a monorepo containing multiple WordPress plugins under a unified structure. Each plugin is located in its own subdirectory inside the plugins/ folder, operates…</p>
         
         <div class="meta-grid">
             <div class="meta-item">
@@ -168,8 +270,148 @@
             </div>
         </div>
         <div class="actions">
-            <a href="https://github.com/sahajananddigital/wordpress-plugins" class="btn" target="_blank" rel="noopener noreferrer">View Source on GitHub &nearr;</a>
+            <a href="https://github.com/sahajananddigital/wordpress-plugins" class="btn" target="_blank" rel="noopener noreferrer">View Source on GitHub &nearr;</a><a href="https://github.com/sahajananddigital/wordpress-plugins/tree/main/docs" class="btn btn-subtle" target="_blank" rel="noopener noreferrer">Docs Folder &nearr;</a><a href="#modules" class="btn btn-subtle">Browse Modules &darr;</a><a href="#documentation" class="btn btn-subtle">Read Docs &darr;</a>
         </div>
+        
+        <section id="modules" class="detail-section">
+            <h2 class="section-heading">Included Modules &amp; Sub-Projects (12)</h2>
+            <div class="sub-grid"><div class="sub-card">
+                    <h3><a href="items/chatbot-for-woocommerce-sites.html">chatbot-for-woocommerce-sites</a></h3>
+                    <span class="sub-path">plugins/chatbot-for-woocommerce-sites</span>
+                    <p class="sub-desc">Test the chatbot features directly in your browser with pre-configured settings:</p>
+                    <div class="sub-links"><a href="items/chatbot-for-woocommerce-sites.html">Details &rarr;</a><a href="https://github.com/sahajananddigital/wordpress-plugins/tree/main/plugins/chatbot-for-woocommerce-sites" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></div>
+                </div><div class="sub-card">
+                    <h3><a href="items/event-manager.html">event-manager</a></h3>
+                    <span class="sub-path">plugins/event-manager</span>
+                    <p class="sub-desc">A robust, React-powered WordPress plugin for managing event attendees, tracking finances, and handling check-ins efficiently.</p>
+                    <div class="sub-links"><a href="items/event-manager.html">Details &rarr;</a><a href="https://github.com/sahajananddigital/wordpress-plugins/tree/main/plugins/event-manager" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></div>
+                </div><div class="sub-card">
+                    <h3>HestiaCP-WordPress-Plugin</h3>
+                    <span class="sub-path">plugins/HestiaCP-WordPress-Plugin</span>
+                    <p class="sub-desc">Included module inside this repository.</p>
+                    <div class="sub-links"><a href="https://github.com/sahajananddigital/wordpress-plugins/tree/main/plugins/HestiaCP-WordPress-Plugin" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></div>
+                </div><div class="sub-card">
+                    <h3><a href="items/multisite-subsite-admin-user-editor.html">multisite-subsite-admin-user-editor</a></h3>
+                    <span class="sub-path">plugins/multisite-subsite-admin-user-editor</span>
+                    <p class="sub-desc">A premium, highly secure, and extensible WordPress Multisite plugin that allows subsite administrators to edit only users belonging to their…</p>
+                    <div class="sub-links"><a href="items/multisite-subsite-admin-user-editor.html">Details &rarr;</a><a href="https://github.com/sahajananddigital/wordpress-plugins/tree/main/plugins/multisite-subsite-admin-user-editor" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></div>
+                </div><div class="sub-card">
+                    <h3>sd-onetime-login-link</h3>
+                    <span class="sub-path">plugins/sd-onetime-login-link</span>
+                    <p class="sub-desc">Included module inside this repository.</p>
+                    <div class="sub-links"><a href="https://github.com/sahajananddigital/wordpress-plugins/tree/main/plugins/sd-onetime-login-link" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></div>
+                </div><div class="sub-card">
+                    <h3><a href="items/sensie-google-login-with-rtcamp-plugin.html">sensie-google-login-with-rtcamp-plugin</a></h3>
+                    <span class="sub-path">plugins/sensie-google-login-with-rtcamp-plugin</span>
+                    <p class="sub-desc">The Sensie Google Login with rtCamp Plugin allows users to log in to their WordPress site using their Google account. This plugin integrates…</p>
+                    <div class="sub-links"><a href="items/sensie-google-login-with-rtcamp-plugin.html">Details &rarr;</a><a href="https://github.com/sahajananddigital/wordpress-plugins/tree/main/plugins/sensie-google-login-with-rtcamp-plugin" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></div>
+                </div><div class="sub-card">
+                    <h3><a href="items/static-search-index.html">static-search-index</a></h3>
+                    <span class="sub-path">plugins/static-search-index</span>
+                    <p class="sub-desc">Self-contained WordPress plugin that builds a local search-index.json and powers instant fuzzy search with local Fuse.js — designed for sites…</p>
+                    <div class="sub-links"><a href="items/static-search-index.html">Details &rarr;</a><a href="https://github.com/sahajananddigital/wordpress-plugins/tree/main/plugins/static-search-index" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></div>
+                </div><div class="sub-card">
+                    <h3><a href="items/woocommerce-conditional-shipping-and-payments.html">woocommerce-conditional-shipping-and-payments</a></h3>
+                    <span class="sub-path">plugins/woocommerce-conditional-shipping-and-payments</span>
+                    <p class="sub-desc">A robust WooCommerce plugin to conditionally restrict payment gateways based on customer billing details (specifically Country).</p>
+                    <div class="sub-links"><a href="items/woocommerce-conditional-shipping-and-payments.html">Details &rarr;</a><a href="https://github.com/sahajananddigital/wordpress-plugins/tree/main/plugins/woocommerce-conditional-shipping-and-payments" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></div>
+                </div><div class="sub-card">
+                    <h3><a href="items/woocommerce-simple-customizations.html">woocommerce-simple-customizations</a></h3>
+                    <span class="sub-path">plugins/woocommerce-simple-customizations</span>
+                    <p class="sub-desc">A modular WooCommerce plugin to add simple customizations, featuring a React-based settings UI.</p>
+                    <div class="sub-links"><a href="items/woocommerce-simple-customizations.html">Details &rarr;</a><a href="https://github.com/sahajananddigital/wordpress-plugins/tree/main/plugins/woocommerce-simple-customizations" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></div>
+                </div><div class="sub-card">
+                    <h3><a href="items/wordpress-simple-customise-helper.html">wordpress-simple-customise-helper</a></h3>
+                    <span class="sub-path">plugins/wordpress-simple-customise-helper</span>
+                    <p class="sub-desc">A modular WordPress helper plugin designed to easily add and manage custom features on your site. Built with a modern React-based Admin Dashboard.</p>
+                    <div class="sub-links"><a href="items/wordpress-simple-customise-helper.html">Details &rarr;</a><a href="https://github.com/sahajananddigital/wordpress-plugins/tree/main/plugins/wordpress-simple-customise-helper" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></div>
+                </div><div class="sub-card">
+                    <h3><a href="items/wordpress-site-generator.html">wordpress-site-generator</a></h3>
+                    <span class="sub-path">plugins/wordpress-site-generator</span>
+                    <p class="sub-desc">A high-performance WordPress plugin that generates complete, beautiful websites using local AI reasoning and native block patterns.</p>
+                    <div class="sub-links"><a href="items/wordpress-site-generator.html">Details &rarr;</a><a href="https://github.com/sahajananddigital/wordpress-plugins/tree/main/plugins/wordpress-site-generator" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></div>
+                </div><div class="sub-card">
+                    <h3>wp-plugin-sahajanand-customise-helper</h3>
+                    <span class="sub-path">plugins/wp-plugin-sahajanand-customise-helper</span>
+                    <p class="sub-desc">Included module inside this repository.</p>
+                    <div class="sub-links"><a href="https://github.com/sahajananddigital/wordpress-plugins/tree/main/plugins/wp-plugin-sahajanand-customise-helper" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></div>
+                </div></div>
+        </section>
+        
+        <section id="documentation" class="detail-section">
+            <h2 class="section-heading">Documentation Pages (1)</h2>
+            <div class="sub-grid"><div class="sub-card">
+                    <h3><a href="docs/plugins-event-manager-documentation.html">WordPress Event Manager Documentation</a></h3>
+                    <span class="sub-path">plugins/event-manager/DOCUMENTATION.md</span>
+                    <p class="sub-desc">WordPress Event Manager is a lightweight, React-powered plugin designed to streamline event attendee management, financial tracking, and…</p>
+                    <div class="sub-links">
+                        <a href="docs/plugins-event-manager-documentation.html">Read Page &rarr;</a>
+                        <a href="https://github.com/sahajananddigital/wordpress-plugins/blob/main/plugins/event-manager/DOCUMENTATION.md" target="_blank" rel="noopener noreferrer">Source &nearr;</a>
+                    </div>
+                </div></div>
+        </section>
+        
+        
+        <section id="readme" class="detail-section">
+            <h2 class="section-heading">README</h2>
+            <article class="markdown-body"><h1 id="wordpress-plugins-monorepo">WordPress Plugins Monorepo</h1>
+<p>This repository is a monorepo containing multiple WordPress plugins under a unified structure. Each plugin is located in its own subdirectory inside the <code>plugins/</code> folder, operates independently, and is versioned/released separately.</p>
+<hr>
+<h2 id="repository-structure">📁 Repository Structure</h2>
+<pre><code>wordpress-plugins/
+├── .github/
+│   └── workflows/
+│       └── release-plugins.yml                # CI/CD path &amp; version-based release workflow
+├── plugins/                                   # All WordPress &amp; WooCommerce Plugins
+│   ├── HestiaCP-WordPress-Plugin/
+│   ├── chatbot-for-woocommerce-sites/
+│   ├── event-manager/
+│   ├── multisite-subsite-admin-user-editor/   # Subsite Admin user editor plugin
+│   ├── sd-onetime-login-link/                 # One-time login link plugin
+│   ├── sensie-google-login-with-rtcamp-plugin/# Google login integration
+│   ├── static-search-index/                   # Client-side fuzzy search index for Simply Static
+│   ├── woocommerce-conditional-shipping-and-payments/
+│   ├── woocommerce-simple-customizations/
+│   ├── wordpress-simple-customise-helper/
+│   ├── wordpress-site-generator/
+│   └── wp-plugin-sahajanand-customise-helper/
+├── LICENSE
+└── README.md                                  # This documentation</code></pre>
+<hr>
+<h2 id="how-automated-releases-work">🚀 How Automated Releases Work</h2>
+<p>Releases are fully automated via GitHub Actions using <strong>version-detection</strong> on plugins inside the <code>plugins/</code> folder. You do not need to manually create git tags or releases.</p>
+<h3 id="triggering-a-release">Triggering a Release:</h3>
+<ol><li>Make your changes inside a specific plugin directory (e.g. <code>plugins/multisite-subsite-admin-user-editor/</code>).</li><li>Bump the <strong><code>Version:</code></strong> value in the plugin&#x27;s main PHP file header:</li></ol>
+<pre><code class="language-php">   /**
+    * Plugin Name: Multisite Subsite Admin User Editor (Edit Only)
+    * Version: 1.2.0    &lt;-- Bump this version number
+    */</code></pre>
+<ol><li>Commit and push your changes to the <code>main</code> branch.</li></ol>
+<h3 id="compiling-assets-gutenberg-blocks-scss-js">📦 Compiling Assets (Gutenberg Blocks / SCSS / JS)</h3>
+<p>If a plugin directory contains a <strong><code>package.json</code></strong> file, the workflow will automatically:</p>
+<ol><li>Initialize Node.js dependencies (<code>npm ci</code> or <code>npm install</code>).</li><li>Execute the build command (<code>npm run build</code>).</li></ol>
+<p>This compiles Gutenberg blocks and packages production assets automatically before creating the release archive.</p>
+<h3 id="custom-file-exclusions-distignore">🔍 Custom File Exclusions (<code>.distignore</code>)</h3>
+<p>To control which files end up in the final release <code>.zip</code> folder, add a <strong><code>.distignore</code></strong> file to the root of your plugin directory.</p>
+<p><strong>Example <code>.distignore</code>:</strong></p>
+<pre><code class="language-text"># Exclude testing environments
+tests/
+phpunit.xml.dist
+
+# Exclude package managers and source codes
+composer.json
+composer.lock
+package.json
+package-lock.json
+node_modules/
+src/
+webpack.config.js
+
+# Exclude git system files
+.gitignore
+.distignore</code></pre>
+<p><em>Note: If no <code>.distignore</code> file is present inside the plugin&#x27;s folder, the workflow will fall back to a default set of exclusions, deleting standard development configuration files (such as <code>tests/</code>, <code>composer.json</code>, and <code>vendor/</code>).</em></p></article>
+        </section>
         <a href="../../index.html" class="back-link">&larr; Back to Portfolio</a>
     </div>
 </body>

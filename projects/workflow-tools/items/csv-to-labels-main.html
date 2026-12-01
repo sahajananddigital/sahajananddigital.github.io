@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>csv-to-labels-main | workflow-tools | Sahajanand Digital</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --bg: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 2rem 1rem 4rem;
+        }
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 2.25rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+        .breadcrumb {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            word-break: break-word;
+        }
+        .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 500; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.2rem 0.65rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-category { background: var(--primary-soft); color: var(--primary-dark); }
+        .badge-original { background: #ecfdf5; color: #047857; }
+        .badge-fork { background: #f1f5f9; color: #475569; }
+        .badge-archived { background: #fef3c7; color: #b45309; }
+        .badge-monorepo { background: #f3e8ff; color: #6d28d9; }
+        .badge-docs { background: #e0f2fe; color: #0369a1; }
+        h1 {
+            color: var(--text-main);
+            margin-bottom: 0.75rem;
+            font-size: clamp(1.6rem, 3vw, 2.25rem);
+            word-break: break-word;
+        }
+        .description { margin-bottom: 1.35rem; color: var(--text-muted); font-size: 1.075rem; }
+        .topics { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
+        .topic-pill {
+            background: #f1f5f9;
+            color: #334155;
+            padding: 0.2rem 0.6rem;
+            border-radius: 0.375rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.9rem;
+            padding: 1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .meta-item { display: flex; flex-direction: column; }
+        .meta-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; }
+        .meta-value { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-top: 0.15rem; }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+        .btn {
+            display: inline-block;
+            padding: 0.62rem 1.2rem;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background-color 0.2s;
+        }
+        .btn:hover { background-color: var(--primary-dark); }
+        .btn-outline { background-color: transparent; color: var(--primary); border: 1px solid var(--primary); }
+        .btn-outline:hover { background-color: var(--primary); color: white; }
+        .btn-subtle { background-color: var(--bg); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-subtle:hover { border-color: var(--primary); color: var(--primary); }
+        .detail-section { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+        .detail-section h2.section-heading {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .sub-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.6rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .sub-card h3 { font-size: 1rem; color: var(--text-main); word-break: break-word; }
+        .sub-card h3 a { color: var(--text-main); text-decoration: none; }
+        .sub-card h3 a:hover { color: var(--primary); }
+        .sub-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--text-muted); }
+        .sub-desc { font-size: 0.88rem; color: var(--text-muted); flex-grow: 1; }
+        .sub-links { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.84rem; font-weight: 600; margin-top: 0.25rem; }
+        .sub-links a { color: var(--primary); text-decoration: none; }
+        .sub-links a:hover { text-decoration: underline; }
+        .sub-links a.link-demo { color: #047857; }
+        .links-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.65rem;
+        }
+        .resource-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0.95rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .resource-link:hover { border-color: var(--primary); color: var(--primary); }
+        .markdown-body { color: var(--text-main); font-size: 0.98rem; line-height: 1.7; overflow-wrap: anywhere; }
+        .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+            margin: 1.5rem 0 0.75rem;
+            line-height: 1.3;
+            color: var(--text-main);
+        }
+        .markdown-body h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+        .markdown-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+        .markdown-body h3 { font-size: 1.12rem; }
+        .markdown-body p { margin-bottom: 1rem; color: #334155; }
+        .markdown-body ul, .markdown-body ol { margin: 0 0 1rem 1.5rem; color: #334155; }
+        .markdown-body li { margin-bottom: 0.35rem; }
+        .markdown-body li.task-item { list-style: none; margin-left: -1.2rem; }
+        .markdown-body a { color: var(--primary); text-decoration: none; }
+        .markdown-body a:hover { text-decoration: underline; }
+        .markdown-body code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background: #f1f5f9;
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.3rem;
+            font-size: 0.88em;
+        }
+        .markdown-body pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin-bottom: 1.1rem;
+            font-size: 0.87rem;
+            line-height: 1.55;
+        }
+        .markdown-body pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
+        .markdown-body blockquote {
+            border-left: 4px solid var(--primary);
+            background: var(--primary-soft);
+            padding: 0.75rem 1rem;
+            border-radius: 0 0.4rem 0.4rem 0;
+            margin-bottom: 1rem;
+        }
+        .markdown-body blockquote p { margin-bottom: 0; color: #1e293b; }
+        .markdown-body img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 0.5rem 0; }
+        .markdown-body hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+        .table-wrap { overflow-x: auto; margin-bottom: 1.15rem; }
+        .markdown-body table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .markdown-body th, .markdown-body td {
+            border: 1px solid var(--border);
+            padding: 0.55rem 0.75rem;
+            text-align: left;
+        }
+        .markdown-body th { background: var(--bg); font-weight: 600; }
+        .doc-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding: 0.85rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+        }
+        .doc-nav-pill {
+            font-size: 0.82rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            color: var(--text-main);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+        }
+        .doc-nav-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover { text-decoration: underline; }
+        @media (max-width: 640px) {
+            .container { padding: 1.35rem; }
+        }
+</style>
+</head>
+<body>
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="../../../index.html">Portfolio</a> /
+            <a href="../index.html">workflow-tools</a> /
+            <span>Modules</span> /
+            <span>csv-to-labels-main</span>
+        </nav>
+        <div class="badges">
+            <span class="badge badge-monorepo">Monorepo Module</span>
+            <span class="badge badge-fork">csv-to-labels-main</span>
+        </div>
+        <h1>csv-to-labels-main</h1>
+        <p class="description">This is a simple web application that generates labels from a CSV file and displays them on a canvas. You can then download the generated labels as…</p>
+        <div class="actions"><a href="https://github.com/sahajananddigital/workflow-tools/tree/main/csv-to-labels-main" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Browse Folder on GitHub &nearr;</a><a href="../index.html" class="btn btn-subtle">&larr; workflow-tools Overview</a></div>
+        <div class="doc-nav"><a href="csv-to-labels-main.html" class="doc-nav-pill active">csv-to-labels-main</a><a href="hr-management-static-website.html" class="doc-nav-pill">hr-management-static-website</a><a href="id-card-generator-main.html" class="doc-nav-pill">id-card-generator-main</a><a href="invitation-main.html" class="doc-nav-pill">invitation-main</a><a href="project-cost-estimator-main.html" class="doc-nav-pill">project-cost-estimator-main</a><a href="send-bulk-sms-main.html" class="doc-nav-pill">send-bulk-sms-main</a><a href="send-bulk-whatsapp.html" class="doc-nav-pill">send-bulk-whatsapp</a><a href="wocoommerce-bulk-product-update-main.html" class="doc-nav-pill">wocoommerce-bulk-product-update-main</a></div>
+        <div class="detail-section"><article class="markdown-body"><h1 id="csv-label-generator">CSV Label Generator</h1>
+<p>This is a simple web application that generates labels from a CSV file and displays them on a canvas. You can then download the generated labels as a PNG image or a PDF document.</p>
+<h1 id="csv-to-labels">csv-to-labels</h1>
+<h2 id="gurukul-lables-printing">gurukul-lables-printing</h2>
+<ul><li>A4 size ( 3 Coloumn , 8 Rows, New line text if size exceeds )</li></ul>
+<p><a href="https://sahajananddigital.github.io/csv-to-labels/gurukul-lables-printing/" target="_blank" rel="noopener noreferrer">https://sahajananddigital.github.io/csv-to-labels/gurukul-lables-printing/</a></p>
+<h2 id="features">Features</h2>
+<ul><li><strong>CSV Upload:</strong> Allows users to upload a CSV file.</li><li><strong>Label Generation:</strong> Parses the CSV data and generates labels on a canvas.</li><li><strong>Text Wrapping:</strong> Automatically wraps long text to fit within the label bounds.</li><li><strong>Customizable Layout:</strong> Arranges labels in a grid layout (3 columns, 8 rows).</li><li><strong>PNG Download:</strong> Downloads the generated labels as a PNG image.</li><li><strong>PDF Download:</strong> Downloads the generated labels as a PDF document.</li></ul>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul><li>A web browser that supports HTML5, JavaScript, and the Canvas API.</li><li>PapaParse library for CSV parsing. You can include it via CDN or download it and include it locally.</li><li>jsPDF library for PDF creation. You can include it via CDN or download it and include it locally.</li></ul>
+<h2 id="usage">Usage</h2>
+<ol><li><strong>HTML Structure:</strong></li></ol>
+<pre><code class="language-html">    &lt;!DOCTYPE html&gt;
+    &lt;html&gt;
+    &lt;head&gt;
+        &lt;title&gt;CSV Label Generator&lt;/title&gt;
+        &lt;script src=&quot;[https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js](https://www.google.com/search?q=https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js)&quot;&gt;&lt;/script&gt;
+        &lt;script src=&quot;[https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js](https://www.google.com/search?q=https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js)&quot;&gt;&lt;/script&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;input type=&quot;file&quot; id=&quot;csvFile&quot; accept=&quot;.csv&quot;&gt;
+        &lt;canvas id=&quot;labelsCanvas&quot; width=&quot;900&quot; height=&quot;1200&quot; style=&quot;border:1px solid #000;&quot;&gt;&lt;/canvas&gt;
+        &lt;button onclick=&quot;downloadCanvas()&quot;&gt;Download PNG&lt;/button&gt;
+        &lt;button onclick=&quot;downloadPDF()&quot;&gt;Download PDF&lt;/button&gt;
+
+        &lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;</code></pre>
+<ul><li>Ensure that the PapaParse and jsPDF libraries are included.</li><li>The <code>canvas</code> element is where the labels will be drawn.</li><li>The buttons initiate the download functions.</li><li>The script.js file contains the javascript code.</li></ul>
+<ol><li><strong>JavaScript (script.js):</strong></li></ol>
+<pre><code class="language-javascript">    document.getElementById(&quot;csvFile&quot;).addEventListener(&quot;change&quot;, handleFileUpload);
+
+    function handleFileUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            Papa.parse(e.target.result, {
+                complete: function (results) {
+                    drawLabels(results.data);
+                },
+            });
+        };
+        reader.readAsText(file);
+    }
+
+    function drawLabels(data) {
+        const canvas = document.getElementById(&quot;labelsCanvas&quot;);
+        const ctx = canvas.getContext(&quot;2d&quot;);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = &quot;black&quot;;
+        ctx.font = &quot;90px Arial&quot;;
+        ctx.textAlign = &quot;center&quot;;
+        ctx.textBaseline = &quot;middle&quot;;
+
+        const columns = 3;
+        const rows = 8;
+        const labelWidth = canvas.width / columns;
+        const labelHeight = canvas.height / rows;
+        const maxLineWidth = labelWidth * 0.9;
+
+        data.forEach((row, index) =&gt; {
+            let col = index % columns;
+            let rowNum = Math.floor(index / columns);
+
+            if (rowNum &gt;= rows) return;
+
+            let x = col * labelWidth + labelWidth / 2;
+            let y = rowNum * labelHeight + labelHeight / 2;
+
+            let text = Object.values(row).join(&quot; &quot;);
+            let lines = wrapText(ctx, text, maxLineWidth);
+
+            let lineHeight = 80;
+            let startY = y - (lines.length - 1) * lineHeight / 2;
+
+            lines.forEach((line, i) =&gt; {
+                ctx.fillText(line, x, startY + i * lineHeight);
+            });
+        });
+    }
+
+    function wrapText(ctx, text, maxWidth) {
+        let words = text.split(&quot; &quot;);
+        let lines = [];
+        let currentLine = &quot;&quot;;
+
+        words.forEach(word =&gt; {
+            let testLine = currentLine ? currentLine + &quot; &quot; + word : word;
+            let testWidth = ctx.measureText(testLine).width;
+
+            if (testWidth &gt; maxWidth) {
+                lines.push(currentLine);
+                currentLine = word;
+            } else {
+                currentLine = testLine;
+            }
+        });
+
+        if (currentLine) lines.push(currentLine);
+        return lines;
+    }
+
+    function downloadCanvas() {
+        const canvas = document.getElementById(&quot;labelsCanvas&quot;);
+        const link = document.createElement(&quot;a&quot;);
+        link.download = &quot;labels.png&quot;;
+        link.href = canvas.toDataURL(&quot;image/png&quot;);
+        link.click();
+    }
+
+    function downloadPDF() {
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF(&quot;p&quot;, &quot;mm&quot;, &quot;a4&quot;);
+        const canvas = document.getElementById(&quot;labelsCanvas&quot;);
+
+        const imgData = canvas.toDataURL(&quot;image/png&quot;);
+        pdf.addImage(imgData, &quot;PNG&quot;, 0, 0, 210, 297);
+        pdf.save(&quot;labels.pdf&quot;);
+    }</code></pre>
+<ol><li><strong>Upload CSV:</strong></li></ol>
+<ul><li>Open the HTML file in your web browser.</li><li>Click the &quot;Choose File&quot; button and select your CSV file.</li></ul>
+<ol><li><strong>View Labels:</strong></li></ol>
+<ul><li>The labels will be generated and displayed on the canvas.</li></ul>
+<ol><li><strong>Download:</strong></li></ol>
+<ul><li>Click the &quot;Download PNG&quot; button to download the labels as a PNG image.</li><li>Click the &quot;Download PDF&quot; button to download the labels as a PDF document.</li></ul>
+<h2 id="csv-format">CSV Format</h2>
+<p>The CSV file should contain data that you want to display on the labels. Each row in the CSV file will be used to generate a single label. The script joins all values within each row with spaces.</p>
+<h2 id="customization">Customization</h2>
+<ul><li><strong>Canvas Size:</strong> Change the <code>width</code> and <code>height</code> attributes of the <code>canvas</code> element to adjust the label dimensions.</li><li><strong>Label Layout:</strong> Modify the <code>columns</code> and <code>rows</code> variables in the <code>drawLabels</code> function to change the grid layout.</li><li><strong>Font Size:</strong> Change the <code>ctx.font</code> property in the <code>drawLabels</code> function to adjust the font size.</li><li><strong>Line Spacing:</strong> change the <code>lineHeight</code> variable within the <code>drawLabels</code> function to adjust the spacing between lines of text within a label.</li><li><strong>Margins:</strong> Change the <code>maxLineWidth</code> calculation to adjust the text margins within each label.</li></ul></article></div>
+        <a href="../index.html" class="back-link">&larr; Back to workflow-tools</a>
+    </div>
+</body>
+</html>

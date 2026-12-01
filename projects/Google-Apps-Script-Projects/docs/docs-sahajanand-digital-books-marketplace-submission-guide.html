@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Workspace Marketplace &amp; OAuth Consent Screen Submission Guide | Google-Apps-Script-Projects | Sahajanand Digital</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --bg: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 2rem 1rem 4rem;
+        }
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 2.25rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+        .breadcrumb {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            word-break: break-word;
+        }
+        .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 500; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.2rem 0.65rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-category { background: var(--primary-soft); color: var(--primary-dark); }
+        .badge-original { background: #ecfdf5; color: #047857; }
+        .badge-fork { background: #f1f5f9; color: #475569; }
+        .badge-archived { background: #fef3c7; color: #b45309; }
+        .badge-monorepo { background: #f3e8ff; color: #6d28d9; }
+        .badge-docs { background: #e0f2fe; color: #0369a1; }
+        h1 {
+            color: var(--text-main);
+            margin-bottom: 0.75rem;
+            font-size: clamp(1.6rem, 3vw, 2.25rem);
+            word-break: break-word;
+        }
+        .description { margin-bottom: 1.35rem; color: var(--text-muted); font-size: 1.075rem; }
+        .topics { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
+        .topic-pill {
+            background: #f1f5f9;
+            color: #334155;
+            padding: 0.2rem 0.6rem;
+            border-radius: 0.375rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.9rem;
+            padding: 1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .meta-item { display: flex; flex-direction: column; }
+        .meta-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; }
+        .meta-value { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-top: 0.15rem; }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+        .btn {
+            display: inline-block;
+            padding: 0.62rem 1.2rem;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background-color 0.2s;
+        }
+        .btn:hover { background-color: var(--primary-dark); }
+        .btn-outline { background-color: transparent; color: var(--primary); border: 1px solid var(--primary); }
+        .btn-outline:hover { background-color: var(--primary); color: white; }
+        .btn-subtle { background-color: var(--bg); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-subtle:hover { border-color: var(--primary); color: var(--primary); }
+        .detail-section { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+        .detail-section h2.section-heading {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .sub-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.6rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .sub-card h3 { font-size: 1rem; color: var(--text-main); word-break: break-word; }
+        .sub-card h3 a { color: var(--text-main); text-decoration: none; }
+        .sub-card h3 a:hover { color: var(--primary); }
+        .sub-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--text-muted); }
+        .sub-desc { font-size: 0.88rem; color: var(--text-muted); flex-grow: 1; }
+        .sub-links { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.84rem; font-weight: 600; margin-top: 0.25rem; }
+        .sub-links a { color: var(--primary); text-decoration: none; }
+        .sub-links a:hover { text-decoration: underline; }
+        .sub-links a.link-demo { color: #047857; }
+        .links-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.65rem;
+        }
+        .resource-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0.95rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .resource-link:hover { border-color: var(--primary); color: var(--primary); }
+        .markdown-body { color: var(--text-main); font-size: 0.98rem; line-height: 1.7; overflow-wrap: anywhere; }
+        .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+            margin: 1.5rem 0 0.75rem;
+            line-height: 1.3;
+            color: var(--text-main);
+        }
+        .markdown-body h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+        .markdown-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+        .markdown-body h3 { font-size: 1.12rem; }
+        .markdown-body p { margin-bottom: 1rem; color: #334155; }
+        .markdown-body ul, .markdown-body ol { margin: 0 0 1rem 1.5rem; color: #334155; }
+        .markdown-body li { margin-bottom: 0.35rem; }
+        .markdown-body li.task-item { list-style: none; margin-left: -1.2rem; }
+        .markdown-body a { color: var(--primary); text-decoration: none; }
+        .markdown-body a:hover { text-decoration: underline; }
+        .markdown-body code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background: #f1f5f9;
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.3rem;
+            font-size: 0.88em;
+        }
+        .markdown-body pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin-bottom: 1.1rem;
+            font-size: 0.87rem;
+            line-height: 1.55;
+        }
+        .markdown-body pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
+        .markdown-body blockquote {
+            border-left: 4px solid var(--primary);
+            background: var(--primary-soft);
+            padding: 0.75rem 1rem;
+            border-radius: 0 0.4rem 0.4rem 0;
+            margin-bottom: 1rem;
+        }
+        .markdown-body blockquote p { margin-bottom: 0; color: #1e293b; }
+        .markdown-body img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 0.5rem 0; }
+        .markdown-body hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+        .table-wrap { overflow-x: auto; margin-bottom: 1.15rem; }
+        .markdown-body table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .markdown-body th, .markdown-body td {
+            border: 1px solid var(--border);
+            padding: 0.55rem 0.75rem;
+            text-align: left;
+        }
+        .markdown-body th { background: var(--bg); font-weight: 600; }
+        .doc-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding: 0.85rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+        }
+        .doc-nav-pill {
+            font-size: 0.82rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            color: var(--text-main);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+        }
+        .doc-nav-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover { text-decoration: underline; }
+        @media (max-width: 640px) {
+            .container { padding: 1.35rem; }
+        }
+</style>
+</head>
+<body>
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="../../../index.html">Portfolio</a> /
+            <a href="../index.html">Google-Apps-Script-Projects</a> /
+            <span>Docs</span> /
+            <span>Google Workspace Marketplace &amp; OAuth Consent Screen Submission Guide</span>
+        </nav>
+        <div class="badges">
+            <span class="badge badge-docs">Documentation</span>
+            <span class="badge badge-fork">docs/sahajanand-digital-books/marketplace_submission_guide.md</span>
+        </div>
+        <h1>Google Workspace Marketplace &amp; OAuth Consent Screen Submission Guide</h1>
+        <div class="actions">
+            <a href="../index.html" class="btn btn-subtle">&larr; Google-Apps-Script-Projects Overview</a>
+            <a href="https://github.com/sahajananddigital/Google-Apps-Script-Projects/blob/main/docs/sahajanand-digital-books/marketplace_submission_guide.md" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View Source Markdown &nearr;</a>
+        </div>
+        <div class="doc-nav"><a href="docs-sahajanand-digital-books-marketplace-screenshots.html" class="doc-nav-pill">Marketplace &amp; Documentation Screenshots</a><a href="docs-sahajanand-digital-books-marketplace-submission-guide.html" class="doc-nav-pill active">Google Workspace Marketplace &amp; OAuth Consent Screen Submission Guide</a><a href="packages-gurukul-account-manager-functions.html" class="doc-nav-pill">Custom Functions in Google Sheets (gurukul-account-manager)</a><a href="packages-gurukul-account-manager-tools.html" class="doc-nav-pill">Tools (gurukul-account-manager)</a><a href="packages-gurukul-account-manager-docs-index.html" class="doc-nav-pill">Google Apps Script (gurukul-account-manager)</a><a href="packages-gurukul-account-manager-scopes.html" class="doc-nav-pill">Google API Directory (gurukul-account-manager)</a><a href="packages-harismruti-path-tracker-functions.html" class="doc-nav-pill">Custom Functions in Google Sheets (harismruti-path-tracker)</a><a href="packages-harismruti-path-tracker-tools.html" class="doc-nav-pill">Tools (harismruti-path-tracker)</a><a href="packages-harismruti-path-tracker-scopes.html" class="doc-nav-pill">Google API Directory (harismruti-path-tracker)</a><a href="packages-inventory-management-system-functions.html" class="doc-nav-pill">Custom Functions in Google Sheets (inventory-management-system)</a><a href="packages-inventory-management-system-tools.html" class="doc-nav-pill">Tools (inventory-management-system)</a><a href="packages-inventory-management-system-docs-index.html" class="doc-nav-pill">Google Apps Script (inventory-management-system)</a><a href="packages-inventory-management-system-scopes.html" class="doc-nav-pill">Google API Directory (inventory-management-system)</a></div>
+        <article class="markdown-body">
+            <h1 id="google-workspace-marketplace-oauth-consent-screen-submission-guide">Google Workspace Marketplace &amp; OAuth Consent Screen Submission Guide</h1>
+<p>This document contains the exact information, verified assets, and compliant legal documents created for your Google Cloud Console <strong>OAuth Consent Screen</strong> and <strong>Google Workspace Marketplace SDK</strong> store listing.</p>
+<hr>
+<h2 id="1-quick-copy-paste-field-reference">1. Quick Copy-Paste Field Reference</h2>
+<div class="table-wrap"><table><thead><tr><th>Form Field</th><th>Recommended Value / URL</th><th>Notes &amp; Google Requirements</th></tr></thead><tbody><tr><td><strong>App Name</strong></td><td><code>Gurukul Books - Invoicing &amp; Accounting ERP</code></td><td>Exactly 42 characters (well under Google&#x27;s 50-char limit). Avoids Google trademark violations.</td></tr><tr><td><strong>User Support Email</strong></td><td><em>(Select your logged-in Google email from the dropdown)</em></td><td>Google Cloud requires this email to be an owner/member of the Google Cloud Project.</td></tr><tr><td><strong>App Logo (120×120 px)</strong></td><td><a href="https://github.com/sahajananddigital/Google-Apps-Script-Projects/blob/main/docs/sahajanand-digital-books/file%3A/Users/multidots/Documents/Github/Google-Apps-Script-Projects/docs/sahajanand-digital-books/assets/app-logo-120x120.png" target="_blank" rel="noopener noreferrer">app-logo-120x120.png</a></td><td>Exactly 120×120 px PNG, RGB, 14 KB. Generated and ready in your repo.</td></tr><tr><td><strong>Application Home Page</strong></td><td><code>https://sahajananddigital.github.io/Google-Apps-Script-Projects/sahajanand-digital-books/</code></td><td>Hosted via GitHub Pages (or <code>https://yourdomain.com/</code>). Full landing page created at <a href="https://github.com/sahajananddigital/Google-Apps-Script-Projects/blob/main/docs/sahajanand-digital-books/file%3A/Users/multidots/Documents/Github/Google-Apps-Script-Projects/docs/sahajanand-digital-books/index.html" target="_blank" rel="noopener noreferrer">docs/sahajanand-digital-books/index.html</a>.</td></tr><tr><td><strong>Application Privacy Policy Link</strong></td><td><code>https://sahajananddigital.github.io/Google-Apps-Script-Projects/sahajanand-digital-books/privacy.html</code></td><td>Strictly includes the mandatory <strong>Google API Services User Data Policy / Limited Use</strong> clause. Full document at <a href="https://github.com/sahajananddigital/Google-Apps-Script-Projects/blob/main/docs/sahajanand-digital-books/file%3A/Users/multidots/Documents/Github/Google-Apps-Script-Projects/docs/sahajanand-digital-books/privacy.html" target="_blank" rel="noopener noreferrer">docs/sahajanand-digital-books/privacy.html</a>.</td></tr><tr><td><strong>Application Terms of Service Link</strong></td><td><code>https://sahajananddigital.github.io/Google-Apps-Script-Projects/sahajanand-digital-books/terms.html</code></td><td>Complete terms covering user data ownership, licensing, and liability. Full document at <a href="https://github.com/sahajananddigital/Google-Apps-Script-Projects/blob/main/docs/sahajanand-digital-books/file%3A/Users/multidots/Documents/Github/Google-Apps-Script-Projects/docs/sahajanand-digital-books/terms.html" target="_blank" rel="noopener noreferrer">docs/sahajanand-digital-books/terms.html</a>.</td></tr><tr><td><strong>Developer Contact Email</strong></td><td><code>support@sahajananddigital.com</code> <em>(or your primary email)</em></td><td>Used by Google to notify you about project policy or security reviews.</td></tr></tbody></table></div>
+<hr>
+<h2 id="2-app-logo-asset-details">2. App Logo Asset Details</h2>
+<p>The logo has been generated, verified, and placed in your workspace:</p>
+<ul><li><strong>Docs / GitHub Pages location:</strong> <a href="https://github.com/sahajananddigital/Google-Apps-Script-Projects/blob/main/docs/sahajanand-digital-books/file%3A/Users/multidots/Documents/Github/Google-Apps-Script-Projects/docs/sahajanand-digital-books/assets/app-logo-120x120.png" target="_blank" rel="noopener noreferrer">docs/sahajanand-digital-books/assets/app-logo-120x120.png</a></li><li><strong>Package assets location:</strong> <a href="https://github.com/sahajananddigital/Google-Apps-Script-Projects/blob/main/docs/sahajanand-digital-books/file%3A/Users/multidots/Documents/Github/Google-Apps-Script-Projects/packages/sahajanand-digital-books/assets/app-logo-120x120.png" target="_blank" rel="noopener noreferrer">packages/sahajanand-digital-books/assets/app-logo-120x120.png</a></li><li><strong>Favicon (32×32 px):</strong> <a href="https://github.com/sahajananddigital/Google-Apps-Script-Projects/blob/main/docs/sahajanand-digital-books/file%3A/Users/multidots/Documents/Github/Google-Apps-Script-Projects/docs/sahajanand-digital-books/assets/app-icon-32x32.png" target="_blank" rel="noopener noreferrer">docs/sahajanand-digital-books/assets/app-icon-32x32.png</a></li></ul>
+<h3 id="design-tech-specs">Design &amp; Tech Specs</h3>
+<ul><li><strong>Dimensions:</strong> 120 × 120 pixels</li><li><strong>Format:</strong> Portable Network Graphics (PNG)</li><li><strong>Theme:</strong> Modern navy squircle background (<code>#0f172a</code>) with an open financial ledger and upward financial growth accent in cyan and gold.</li><li><strong>Compliance:</strong> 100% compliant with Google Workspace Marketplace icon guidelines.</li></ul>
+<hr>
+<h2 id="3-how-to-enable-github-pages-free-live-https-hosting-in-1-minute">3. How to Enable GitHub Pages (Free Live HTTPS Hosting in 1 Minute)</h2>
+<p>To make your Home Page, Privacy Policy, and Terms of Service immediately accessible over HTTPS for Google verification:</p>
+<ol><li>Push the newly created <code>docs/</code> folder to GitHub:</li></ol>
+<pre><code class="language-bash">   git add docs/
+   git commit -m &quot;Add marketplace landing page, privacy policy, terms of service, and 120x120 app icon&quot;
+   git push origin main</code></pre>
+<ol><li>Open your repository on GitHub:</li></ol>
+<p><code>https://github.com/sahajananddigital/Google-Apps-Script-Projects</code></p>
+<ol><li>Click <strong>Settings</strong> (top navigation tab) ➡️ Click <strong>Pages</strong> (in the left sidebar under <em>Code and automation</em>).</li><li>Under <strong>Build and deployment</strong>:</li></ol>
+<ul><li><strong>Source:</strong> Select <code>Deploy from a branch</code></li><li><strong>Branch:</strong> Select <code>main</code></li><li><strong>Folder:</strong> Select <code>/docs</code></li><li>Click <strong>Save</strong>.</li></ul>
+<ol><li>Within 60 seconds, GitHub will display:</li></ol>
+<blockquote><p><em>Your site is live at <code>https://sahajananddigital.github.io/Google-Apps-Script-Projects/</code></em></p></blockquote>
+<hr>
+<h2 id="4-google-cloud-oauth-consent-screen-checklist">4. Google Cloud OAuth Consent Screen Checklist</h2>
+<p>When filling out the form at <a href="https://console.cloud.google.com/apis/credentials/consent" target="_blank" rel="noopener noreferrer">Google Cloud Console ➡️ APIs &amp; Services ➡️ OAuth consent screen</a>:</p>
+<ol><li><strong>App Information:</strong></li></ol>
+<ul><li><strong>App name:</strong> <code>Gurukul Books - Invoicing &amp; Accounting ERP</code></li><li><strong>User support email:</strong> Select your email from the dropdown menu.</li><li><strong>App logo:</strong> Click <strong>Browse</strong> and upload <a href="https://github.com/sahajananddigital/Google-Apps-Script-Projects/blob/main/docs/sahajanand-digital-books/file%3A/Users/multidots/Documents/Github/Google-Apps-Script-Projects/docs/sahajanand-digital-books/assets/app-logo-120x120.png" target="_blank" rel="noopener noreferrer">docs/sahajanand-digital-books/assets/app-logo-120x120.png</a>.</li></ul>
+<ol><li><strong>App Domain:</strong></li></ol>
+<ul><li><strong>Application home page:</strong> <code>https://sahajananddigital.github.io/Google-Apps-Script-Projects/sahajanand-digital-books/</code></li><li><strong>Application privacy policy link:</strong> <code>https://sahajananddigital.github.io/Google-Apps-Script-Projects/sahajanand-digital-books/privacy.html</code></li><li><strong>Application terms of service link:</strong> <code>https://sahajananddigital.github.io/Google-Apps-Script-Projects/sahajanand-digital-books/terms.html</code></li><li><strong>Authorized domains:</strong> Add <code>github.io</code> (or your custom domain, e.g., <code>sahajananddigital.com</code>).</li></ul>
+<ol><li><strong>Developer Contact Information:</strong></li></ol>
+<ul><li>Enter your email address.</li></ul>
+<ol><li>Click <strong>Save and Continue</strong>.</li></ol>
+<hr>
+<h2 id="5-why-the-privacy-policy-guarantees-google-approval">5. Why the Privacy Policy Guarantees Google Approval</h2>
+<p>Google&#x27;s Trust &amp; Safety review team automatically verifies specific mandatory criteria. The created <a href="https://github.com/sahajananddigital/Google-Apps-Script-Projects/blob/main/docs/sahajanand-digital-books/file%3A/Users/multidots/Documents/Github/Google-Apps-Script-Projects/docs/privacy.html" target="_blank" rel="noopener noreferrer">docs/privacy.html</a> strictly satisfies all of them:</p>
+<ul><li><strong>Mandatory Limited Use Clause:</strong> Section 1 includes the exact verbatim clause required by the <em>Google API Services User Data Policy</em>.</li><li><strong>Detailed Scope Disclosures:</strong> Explicitly details why <code>spreadsheets</code>, <code>userinfo.email</code>, and script execution permissions are requested.</li><li><strong>Zero Third-Party Storage Guarantee:</strong> States that all user accounting and customer data stays within the user&#x27;s personal Google Drive/Sheets and is never transmitted to external databases or used for AI training.</li><li><strong>Revocation Instructions:</strong> Provides instructions and links for users to revoke access via their Google Account at any time.</li></ul>
+<hr>
+<h2 id="6-google-workspace-marketplace-sdk-configuration-resolving-host-application-error">6. Google Workspace Marketplace SDK Configuration (Resolving Host Application Error)</h2>
+<p>If you see:</p>
+<blockquote><p><em>&quot;No host applications found for the deployment ID. Reconfigure the add-on manifest, or visit the Chat API configuration page to create a Chat app.&quot;</em></p></blockquote>
+<h3 id="why-this-happened">Why this happened:</h3>
+<p>When configuring <strong>Google Workspace Marketplace SDK ➡️ App Configuration</strong>, Google verifies the deployment&#x27;s <code>appsscript.json</code> manifest. If the manifest does not declare host application hooks (<code>addOns.sheets</code>, <code>addOns.docs</code>, etc.), Google rejects the deployment.</p>
+<h3 id="how-it-is-resolved">How it is resolved:</h3>
+<p>We updated <code>appsscript.json</code> with the Google Sheets Workspace Add-on configuration, added the required <code>urlFetchWhitelist</code>, built a CardService sidebar homepage (<code>onSheetsHomepage</code>), and redeployed <strong>Version 18</strong> to your deployment ID.</p>
+<h3 id="settings-to-use-in-google-cloud-console">Settings to use in Google Cloud Console:</h3>
+<ol><li>Navigate to: <strong>APIs &amp; Services ➡️ Google Workspace Marketplace SDK ➡️ App Configuration</strong>.</li><li>Under <strong>App Integration</strong>:</li></ol>
+<ul><li>Check <strong>Google Workspace Add-on extension</strong>.</li><li><strong>Deployment ID:</strong></li></ul>
+<pre><code>     AKfycbxJtXVSWXBJzSvDRPbXk0e3B7O4EAg56fusm7ZnTERmBTaq2AUBrcR3d7Qt_ZH2tBWLvw</code></pre>
+<ul><li>Google Cloud will now detect <strong>Google Sheets</strong> with a green checkmark!</li></ul>
+<ol><li><em>(Optional but Recommended)</em> If you also want Gurukul Books to appear in the 9-dots Google App Launcher:</li></ol>
+<ul><li>Check <strong>Universal Navigation extension</strong>.</li><li><strong>Default URL:</strong></li></ul>
+<pre><code>     https://script.google.com/macros/s/AKfycbxJtXVSWXBJzSvDRPbXk0e3B7O4EAg56fusm7ZnTERmBTaq2AUBrcR3d7Qt_ZH2tBWLvw/exec</code></pre>
+<ol><li>Click <strong>Save</strong>.</li></ol>
+<hr>
+<h2 id="7-fast-oauth-verification-non-sensitive-scopes">7. Fast OAuth Verification: Non-Sensitive Scopes</h2>
+<p>We upgraded the application manifest to Google&#x27;s recommended <strong>Least Privilege model</strong>:</p>
+<ul><li><strong>Scope 1:</strong> <code>https://www.googleapis.com/auth/drive.file</code> (Non-sensitive / Recommended)</li><li>Allows the app to create and manage <em>only</em> files that the app itself created in the user&#x27;s Google Drive (<code>Gurukul Books - Financial ERP Database</code>).</li><li>Cannot view, read, or edit any of the user&#x27;s other private Drive files or spreadsheets.</li><li><strong>Scope 2:</strong> <code>https://www.googleapis.com/auth/spreadsheets.currentonly</code> (Non-sensitive)</li><li>Allows the app to interact with the active spreadsheet when opened from within Google Sheets.</li></ul>
+<h3 id="why-this-makes-google-verification-fast-easy">Why this makes Google Verification Fast &amp; Easy:</h3>
+<ul><li><strong>No Sensitive Scope Demo Video Required:</strong> Broad <code>.../auth/spreadsheets</code> (which accesses ALL spreadsheets across the user&#x27;s entire Drive) has been removed. Google only requires YouTube demo videos and CASA Tier 2 audits for broad sensitive/restricted scopes.</li><li><strong>Instant User Isolation:</strong> When any user launches the web app, <code>SpreadsheetApp.create(...)</code> creates their private accounting spreadsheet directly in their Drive under <code>drive.file</code> permissions.</li></ul>
+        </article>
+        <a href="../index.html" class="back-link">&larr; Back to Google-Apps-Script-Projects</a>
+    </div>
+</body>
+</html>

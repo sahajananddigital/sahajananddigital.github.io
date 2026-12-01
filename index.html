@@ -380,16 +380,16 @@
 
         .card-header {
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
             align-items: flex-start;
-            gap: 0.65rem;
+            gap: 0.45rem;
             margin-bottom: 0.6rem;
         }
 
         .card h3 {
             font-size: 1.12rem;
             line-height: 1.35;
-            word-break: break-word;
+            overflow-wrap: anywhere;
         }
 
         .card h3 a {
@@ -403,8 +403,8 @@
 
         .card-badges {
             display: flex;
+            flex-wrap: wrap;
             gap: 0.35rem;
-            flex-shrink: 0;
         }
 
         .badge {
@@ -428,6 +428,58 @@
         .badge-archived {
             background: #fef3c7;
             color: #b45309;
+        }
+
+        .badge-monorepo {
+            background: #f3e8ff;
+            color: #6d28d9;
+        }
+
+        .badge-docs {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .card-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.35rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .highlights-label {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-right: 0.15rem;
+        }
+
+        .sub-chip {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 500;
+            color: #1e293b;
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            padding: 0.12rem 0.48rem;
+            border-radius: 0.35rem;
+            text-decoration: none;
+        }
+
+        a.sub-chip:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .sub-chip-more {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            border-color: #bfdbfe;
+        }
+
+        .footer-link-docs {
+            color: #0369a1;
         }
 
         .card-desc {
@@ -576,19 +628,19 @@
             <!-- STATS_START -->
             <div class="stat-item">
                 <span class="stat-value">30</span>
-                <span class="stat-label">Public Projects</span>
+                <span class="stat-label">Repositories</span>
             </div>
             <div class="stat-item">
-                <span class="stat-value">24</span>
-                <span class="stat-label">Original Repos</span>
+                <span class="stat-value">59</span>
+                <span class="stat-label">Monorepo Modules</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">41</span>
+                <span class="stat-label">Doc Pages</span>
             </div>
             <div class="stat-item">
                 <span class="stat-value">13</span>
                 <span class="stat-label">Live Demos</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-value">6</span>
-                <span class="stat-label">Categories</span>
             </div>
         <!-- STATS_END -->
         </div>
@@ -609,7 +661,15 @@
             </div>
             <label class="demo-toggle">
                 <input type="checkbox" id="demo-only">
-                <span>Live Demo Only</span>
+                <span>Live Demo</span>
+            </label>
+            <label class="demo-toggle">
+                <input type="checkbox" id="monorepo-only">
+                <span>Monorepos</span>
+            </label>
+            <label class="demo-toggle">
+                <input type="checkbox" id="docs-only">
+                <span>Has Docs</span>
             </label>
             <select id="sort-select" class="sort-select" aria-label="Sort projects">
                 <option value="featured">Grouped by Category</option>
@@ -621,11 +681,11 @@
         <div class="category-pills" id="category-pills">
             <!-- FILTERS_START -->
 <button type="button" class="filter-pill active" data-category="all">All <span class="pill-count">30</span></button>
+            <button type="button" class="filter-pill" data-category="wordpress-and-plugins">WordPress &amp; Plugins <span class="pill-count">6</span></button>
             <button type="button" class="filter-pill" data-category="server-and-hosting">Server &amp; Hosting <span class="pill-count">5</span></button>
-            <button type="button" class="filter-pill" data-category="wordpress-and-plugins">WordPress &amp; Plugins <span class="pill-count">5</span></button>
-            <button type="button" class="filter-pill" data-category="automation-and-tools">Automation &amp; Tools <span class="pill-count">7</span></button>
-            <button type="button" class="filter-pill" data-category="business-and-management">Business &amp; Management <span class="pill-count">2</span></button>
-            <button type="button" class="filter-pill" data-category="education-and-social">Education &amp; Social <span class="pill-count">7</span></button>
+            <button type="button" class="filter-pill" data-category="automation-and-tools">Automation &amp; Tools <span class="pill-count">10</span></button>
+            <button type="button" class="filter-pill" data-category="business-and-management">Business &amp; Management <span class="pill-count">1</span></button>
+            <button type="button" class="filter-pill" data-category="education-and-social">Education &amp; Social <span class="pill-count">4</span></button>
             <button type="button" class="filter-pill" data-category="design-and-web">Design &amp; Web <span class="pill-count">4</span></button>
         <!-- FILTERS_END -->
         </div>
@@ -638,7 +698,172 @@
 
     <div id="grouped-container">
         <!-- PROJECTS_START -->
-<section class="category-section" data-category="server-and-hosting">
+<section class="category-section" data-category="wordpress-and-plugins">
+            <div class="section-header">
+                <h2 class="section-title">WordPress &amp; Plugins</h2>
+                <span class="section-count">6 projects</span>
+            </div>
+            <div class="grid">
+        <article class="card"
+            data-name="static-wordpress-playground"
+            data-category="wordpress-and-plugins"
+            data-category-label="WordPress &amp; Plugins"
+            data-fork="true"
+            data-monorepo="false"
+            data-docs="false"
+            data-demo="true"
+            data-stars="0"
+            data-updated="2026-10-28"
+            data-search="static-wordpress-playground run wordpress in the browser via webassembly php javascript  wordpress &amp; plugins   project page live demo documentation and api reference wordpress playground awesome wordpress playground live demo @wp-playground/cli playground cli documentation playground tools interactive code block for gutenberg">
+            <div class="card-header">
+                <div class="card-badges"><span class="badge badge-fork">Fork</span></div>
+                <h3><a href="projects/static-wordpress-playground/index.html">static-wordpress-playground</a></h3>
+            </div>
+            <p class="card-desc">Run WordPress in the browser via WebAssembly PHP</p>
+            
+            
+            <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#f1e05a;"></span>JavaScript</span><span class="meta-chip">Updated Oct 28, 2026</span></div>
+            <div class="card-footer">
+                <a href="projects/static-wordpress-playground/index.html" class="footer-link">Details &rarr;</a>
+                
+                <a href="https://playground.sahajananddigital.in/" class="footer-link footer-link-demo" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
+                <a href="https://github.com/sahajananddigital/static-wordpress-playground" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+            </div>
+        </article>
+        <article class="card"
+            data-name="wordpress-plugins"
+            data-category="wordpress-and-plugins"
+            data-category-label="WordPress &amp; Plugins"
+            data-fork="false"
+            data-monorepo="true"
+            data-docs="true"
+            data-demo="false"
+            data-stars="0"
+            data-updated="2026-11-26"
+            data-search="wordpress-plugins this repository is a monorepo containing multiple wordpress plugins under a unified structure. each plugin is located in its own subdirectory inside the plugins/ folder, operates… php  wordpress &amp; plugins chatbot-for-woocommerce-sites test the chatbot features directly in your browser with pre-configured settings: event-manager a robust, react-powered wordpress plugin for managing event attendees, tracking finances, and handling check-ins efficiently. hestiacp-wordpress-plugin  multisite-subsite-admin-user-editor a premium, highly secure, and extensible wordpress multisite plugin that allows subsite administrators to edit only users belonging to their… sd-onetime-login-link  sensie-google-login-with-rtcamp-plugin the sensie google login with rtcamp plugin allows users to log in to their wordpress site using their google account. this plugin integrates… static-search-index self-contained wordpress plugin that builds a local search-index.json and powers instant fuzzy search with local fuse.js — designed for sites… woocommerce-conditional-shipping-and-payments a robust woocommerce plugin to conditionally restrict payment gateways based on customer billing details (specifically country). woocommerce-simple-customizations a modular woocommerce plugin to add simple customizations, featuring a react-based settings ui. wordpress-simple-customise-helper a modular wordpress helper plugin designed to easily add and manage custom features on your site. built with a modern react-based admin dashboard. wordpress-site-generator a high-performance wordpress plugin that generates complete, beautiful websites using local ai reasoning and native block patterns. wp-plugin-sahajanand-customise-helper  wordpress event manager documentation ">
+            <div class="card-header">
+                <div class="card-badges"><span class="badge badge-original">Original</span><span class="badge badge-monorepo">Monorepo &middot; 12</span><span class="badge badge-docs">Docs (1)</span></div>
+                <h3><a href="projects/wordpress-plugins/index.html">wordpress-plugins</a></h3>
+            </div>
+            <p class="card-desc">This repository is a monorepo containing multiple WordPress plugins under a unified structure. Each plugin is located in its own subdirectory inside the plugins/ folder, operates…</p>
+            <div class="card-highlights"><span class="highlights-label">Modules:</span><a href="projects/wordpress-plugins/items/chatbot-for-woocommerce-sites.html" class="sub-chip">chatbot-for-woocommerce-sites</a><a href="projects/wordpress-plugins/items/event-manager.html" class="sub-chip">event-manager</a><span class="sub-chip">HestiaCP-WordPress-Plugin</span><a href="projects/wordpress-plugins/items/multisite-subsite-admin-user-editor.html" class="sub-chip">multisite-subsite-admin-user-editor</a><a href="projects/wordpress-plugins/index.html#modules" class="sub-chip sub-chip-more">+8 more</a></div>
+            
+            <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#4F5D95;"></span>PHP</span><span class="meta-chip">Updated Nov 26, 2026</span></div>
+            <div class="card-footer">
+                <a href="projects/wordpress-plugins/index.html" class="footer-link">Details &rarr;</a>
+                <a href="projects/wordpress-plugins/index.html#documentation" class="footer-link footer-link-docs">Docs (1)</a>
+                
+                <a href="https://github.com/sahajananddigital/wordpress-plugins" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+            </div>
+        </article>
+        <article class="card"
+            data-name="gurukul-erp-for-wordpress"
+            data-category="wordpress-and-plugins"
+            data-category-label="WordPress &amp; Plugins"
+            data-fork="false"
+            data-monorepo="true"
+            data-docs="true"
+            data-demo="false"
+            data-stars="0"
+            data-updated="2026-11-25"
+            data-search="gurukul-erp-for-wordpress simple erp for wordpress as a plugin using gutenberg ui javascript  wordpress &amp; plugins gurukul-addon gurukul addon for sahajanand erp sahajanand erp - future roadmap sahajanand erp - gutenberg components style guide 🗺️ product roadmap &amp; implementation plan advanced concepts: extensibility &amp; interactivity wordpress packages reference guide ">
+            <div class="card-header">
+                <div class="card-badges"><span class="badge badge-original">Original</span><span class="badge badge-monorepo">Monorepo &middot; 1</span><span class="badge badge-docs">Docs (5)</span></div>
+                <h3><a href="projects/Gurukul-ERP-for-WordPress/index.html">Gurukul-ERP-for-WordPress</a></h3>
+            </div>
+            <p class="card-desc">Simple ERP for WordPress as a plugin using Gutenberg UI</p>
+            <div class="card-highlights"><span class="highlights-label">Modules:</span><span class="sub-chip">gurukul-addon</span></div>
+            
+            <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#f1e05a;"></span>JavaScript</span><span class="meta-chip">Updated Nov 25, 2026</span></div>
+            <div class="card-footer">
+                <a href="projects/Gurukul-ERP-for-WordPress/index.html" class="footer-link">Details &rarr;</a>
+                <a href="projects/Gurukul-ERP-for-WordPress/index.html#documentation" class="footer-link footer-link-docs">Docs (5)</a>
+                
+                <a href="https://github.com/sahajananddigital/Gurukul-ERP-for-WordPress" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+            </div>
+        </article>
+        <article class="card"
+            data-name="computer-classes-essentials"
+            data-category="wordpress-and-plugins"
+            data-category-label="WordPress &amp; Plugins"
+            data-fork="false"
+            data-monorepo="true"
+            data-docs="false"
+            data-demo="false"
+            data-stars="0"
+            data-updated="2026-06-02"
+            data-search="computer-classes-essentials this repo contains software related to computer classes - easy setup with docker php  wordpress &amp; plugins ai-provider-for-google a google ai (gemini) provider for the php ai client sdk. works as both a composer package and a wordpress plugin. computer-classes-essentials  shared-ui  typing-game-spa this template provides a minimal setup to get react working in vite with hmr and some eslint rules. typing-master a wordpress plugin that embeds an interactive typing speed test on any page or post. typing-master-desktop offline desktop app for typing master  ">
+            <div class="card-header">
+                <div class="card-badges"><span class="badge badge-original">Original</span><span class="badge badge-monorepo">Monorepo &middot; 6</span></div>
+                <h3><a href="projects/computer-classes-essentials/index.html">computer-classes-essentials</a></h3>
+            </div>
+            <p class="card-desc">This Repo Contains Software related to computer classes - Easy setup with docker</p>
+            <div class="card-highlights"><span class="highlights-label">Modules:</span><a href="projects/computer-classes-essentials/items/ai-provider-for-google.html" class="sub-chip">ai-provider-for-google</a><span class="sub-chip">computer-classes-essentials</span><span class="sub-chip">shared-ui</span><a href="projects/computer-classes-essentials/items/typing-game-spa.html" class="sub-chip">typing-game-spa</a><a href="projects/computer-classes-essentials/index.html#modules" class="sub-chip sub-chip-more">+2 more</a></div>
+            
+            <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#4F5D95;"></span>PHP</span><span class="meta-chip">Updated Jun 02, 2026</span></div>
+            <div class="card-footer">
+                <a href="projects/computer-classes-essentials/index.html" class="footer-link">Details &rarr;</a>
+                
+                
+                <a href="https://github.com/sahajananddigital/computer-classes-essentials" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+            </div>
+        </article>
+        <article class="card"
+            data-name="divi-child"
+            data-category="wordpress-and-plugins"
+            data-category-label="WordPress &amp; Plugins"
+            data-fork="false"
+            data-monorepo="false"
+            data-docs="false"
+            data-demo="false"
+            data-stars="0"
+            data-updated="2026-05-13"
+            data-search="divi-child divi child theme - for projects created at sahajanand digital php  wordpress &amp; plugins   ">
+            <div class="card-header">
+                <div class="card-badges"><span class="badge badge-original">Original</span></div>
+                <h3><a href="projects/divi-child/index.html">divi-child</a></h3>
+            </div>
+            <p class="card-desc">Divi Child Theme - For Projects created at Sahajanand Digital</p>
+            
+            
+            <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#4F5D95;"></span>PHP</span><span class="meta-chip">Updated May 13, 2026</span></div>
+            <div class="card-footer">
+                <a href="projects/divi-child/index.html" class="footer-link">Details &rarr;</a>
+                
+                
+                <a href="https://github.com/sahajananddigital/divi-child" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+            </div>
+        </article>
+        <article class="card"
+            data-name="location-picker-for-woocommerce-checkout"
+            data-category="wordpress-and-plugins"
+            data-category-label="WordPress &amp; Plugins"
+            data-fork="false"
+            data-monorepo="false"
+            data-docs="false"
+            data-demo="false"
+            data-stars="0"
+            data-updated="2025-11-14"
+            data-search="location-picker-for-woocommerce-checkout [wip] location picker for woocommerce checkout php  wordpress &amp; plugins   google cloud console">
+            <div class="card-header">
+                <div class="card-badges"><span class="badge badge-original">Original</span></div>
+                <h3><a href="projects/location-picker-for-woocommerce-checkout/index.html">location-picker-for-woocommerce-checkout</a></h3>
+            </div>
+            <p class="card-desc">[WIP] Location picker for woocommerce checkout</p>
+            
+            
+            <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#4F5D95;"></span>PHP</span><span class="meta-chip">Updated Nov 14, 2025</span></div>
+            <div class="card-footer">
+                <a href="projects/location-picker-for-woocommerce-checkout/index.html" class="footer-link">Details &rarr;</a>
+                
+                
+                <a href="https://github.com/sahajananddigital/location-picker-for-woocommerce-checkout" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+            </div>
+        </article>
+            </div>
+        </section>
+
+        <section class="category-section" data-category="server-and-hosting">
             <div class="section-header">
                 <h2 class="section-title">Server &amp; Hosting</h2>
                 <span class="section-count">5 projects</span>
@@ -649,21 +874,51 @@
             data-category="server-and-hosting"
             data-category-label="Server &amp; Hosting"
             data-fork="false"
+            data-monorepo="false"
+            data-docs="false"
             data-demo="true"
             data-stars="0"
             data-updated="2026-11-30"
-            data-search="status status website for sahajanand digital markdown status-page upptime uptime-monitor server &amp; hosting">
+            data-search="status status website for sahajanand digital markdown status-page upptime uptime-monitor server &amp; hosting   sahajanand digital upptime upptime pages aquapex ro sahajanand projects sahajanand server vedik gurukulam sidhhatva accountants llp shrihari charitra">
             <div class="card-header">
-                <h3><a href="projects/status/index.html">status</a></h3>
                 <div class="card-badges"><span class="badge badge-original">Original</span></div>
+                <h3><a href="projects/status/index.html">status</a></h3>
             </div>
             <p class="card-desc">Status website for Sahajanand Digital</p>
+            <div class="card-highlights"><span class="highlights-label">Links:</span><a href="https://sahajananddigital.in" class="sub-chip" target="_blank" rel="noopener noreferrer">Sahajanand Digital &nearr;</a><a href="https://github.com/upptime/upptime" class="sub-chip" target="_blank" rel="noopener noreferrer">Upptime &nearr;</a><a href="https://upptime.js.org" class="sub-chip" target="_blank" rel="noopener noreferrer">Upptime &nearr;</a></div>
             <div class="card-topics"><span class="topic-pill">status-page</span><span class="topic-pill">upptime</span><span class="topic-pill">uptime-monitor</span></div>
             <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#083fa1;"></span>Markdown</span><span class="meta-chip">Updated Nov 30, 2026</span></div>
             <div class="card-footer">
                 <a href="projects/status/index.html" class="footer-link">Details &rarr;</a>
+                
                 <a href="https://sahajananddigital.github.io/status" class="footer-link footer-link-demo" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
                 <a href="https://github.com/sahajananddigital/status" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+            </div>
+        </article>
+        <article class="card"
+            data-name="online-peer-to-peer-quiz"
+            data-category="server-and-hosting"
+            data-category-label="Server &amp; Hosting"
+            data-fork="false"
+            data-monorepo="false"
+            data-docs="true"
+            data-demo="true"
+            data-stars="0"
+            data-updated="2026-01-24"
+            data-search="online-peer-to-peer-quiz this we are thinking to make peer to peer game that includes link sharing and that link can be played online. javascript  server &amp; hosting  backend setup guide (sqlite version) ઓનલાઇન પિયર-ટુ-પિયર ક્વિઝ v1.0 🚀 ऑनलाइन पीयर-टू-पीयर क्विज़ v1.0 🚀 ">
+            <div class="card-header">
+                <div class="card-badges"><span class="badge badge-original">Original</span><span class="badge badge-docs">Docs (3)</span></div>
+                <h3><a href="projects/online-peer-to-peer-quiz/index.html">online-peer-to-peer-quiz</a></h3>
+            </div>
+            <p class="card-desc">This we are thinking to make peer to peer game that includes link sharing and that link can be played online.</p>
+            
+            
+            <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#f1e05a;"></span>JavaScript</span><span class="meta-chip">Updated Jan 24, 2026</span></div>
+            <div class="card-footer">
+                <a href="projects/online-peer-to-peer-quiz/index.html" class="footer-link">Details &rarr;</a>
+                <a href="projects/online-peer-to-peer-quiz/index.html#documentation" class="footer-link footer-link-docs">Docs (3)</a>
+                <a href="https://sahajananddigital.github.io/online-peer-to-peer-quiz/" class="footer-link footer-link-demo" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
+                <a href="https://github.com/sahajananddigital/online-peer-to-peer-quiz" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
             </div>
         </article>
         <article class="card"
@@ -671,19 +926,23 @@
             data-category="server-and-hosting"
             data-category-label="Server &amp; Hosting"
             data-fork="true"
+            data-monorepo="false"
+            data-docs="false"
             data-demo="true"
             data-stars="0"
             data-updated="2022-11-20"
-            data-search="hestiacp hestia control panel | a lightweight and powerful control panel for the modern web.   server &amp; hosting">
+            data-search="hestiacp hestia control panel | a lightweight and powerful control panel for the modern web.   server &amp; hosting   hestia control panel view changelog docs.hestiacp.com forum.hestiacp.com join the discussion ![paypal read our contribution guidelines gpl v3 vestacp">
             <div class="card-header">
-                <h3><a href="projects/hestiacp/index.html">hestiacp</a></h3>
                 <div class="card-badges"><span class="badge badge-fork">Fork</span></div>
+                <h3><a href="projects/hestiacp/index.html">hestiacp</a></h3>
             </div>
             <p class="card-desc">Hestia Control Panel | A lightweight and powerful control panel for the modern web.</p>
+            
             
             <div class="card-meta"><span class="meta-chip">Updated Nov 20, 2022</span></div>
             <div class="card-footer">
                 <a href="projects/hestiacp/index.html" class="footer-link">Details &rarr;</a>
+                
                 <a href="https://www.hestiacp.com/" class="footer-link footer-link-demo" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
                 <a href="https://github.com/sahajananddigital/hestiacp" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
             </div>
@@ -693,19 +952,23 @@
             data-category="server-and-hosting"
             data-category-label="Server &amp; Hosting"
             data-fork="false"
+            data-monorepo="false"
+            data-docs="false"
             data-demo="false"
             data-stars="0"
             data-updated="2026-11-11"
-            data-search="sahajanand-server server infrastructure for sahajanand digital shell  server &amp; hosting">
+            data-search="sahajanand-server server infrastructure for sahajanand digital shell  server &amp; hosting   http://wa.localhost http://wa.localhost/api/docs http://wa.localhost/api invoice ninja http://erp.localhost production environment production environment http://help.localhost production environment docuseal">
             <div class="card-header">
-                <h3><a href="projects/sahajanand-server/index.html">sahajanand-server</a></h3>
                 <div class="card-badges"><span class="badge badge-original">Original</span></div>
+                <h3><a href="projects/sahajanand-server/index.html">sahajanand-server</a></h3>
             </div>
             <p class="card-desc">Server infrastructure for Sahajanand Digital</p>
+            <div class="card-highlights"><span class="highlights-label">Links:</span><a href="http://wa.localhost" class="sub-chip" target="_blank" rel="noopener noreferrer">http://wa.localhost &nearr;</a><a href="http://wa.localhost/api/docs" class="sub-chip" target="_blank" rel="noopener noreferrer">http://wa.localhost/api/docs &nearr;</a><a href="http://wa.localhost/api" class="sub-chip" target="_blank" rel="noopener noreferrer">http://wa.localhost/api &nearr;</a></div>
             
             <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#89e051;"></span>Shell</span><span class="meta-chip">Updated Nov 11, 2026</span></div>
             <div class="card-footer">
                 <a href="projects/sahajanand-server/index.html" class="footer-link">Details &rarr;</a>
+                
                 
                 <a href="https://github.com/sahajananddigital/sahajanand-server" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
             </div>
@@ -715,162 +978,25 @@
             data-category="server-and-hosting"
             data-category-label="Server &amp; Hosting"
             data-fork="false"
+            data-monorepo="false"
+            data-docs="false"
             data-demo="false"
             data-stars="0"
             data-updated="2026-10-27"
-            data-search="fossbilling-razorpay-payment-gateway this is the opensource payment gateway for fossbilling software php  server &amp; hosting">
+            data-search="fossbilling-razorpay-payment-gateway this is the opensource payment gateway for fossbilling software php  server &amp; hosting   razorpay fossbilling razorpay dashboard credit:">
             <div class="card-header">
-                <h3><a href="projects/fossbilling-razorpay-payment-gateway/index.html">fossbilling-razorpay-payment-gateway</a></h3>
                 <div class="card-badges"><span class="badge badge-original">Original</span></div>
+                <h3><a href="projects/fossbilling-razorpay-payment-gateway/index.html">fossbilling-razorpay-payment-gateway</a></h3>
             </div>
             <p class="card-desc">This is the opensource payment gateway for FOSSBilling software</p>
+            
             
             <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#4F5D95;"></span>PHP</span><span class="meta-chip">Updated Oct 27, 2026</span></div>
             <div class="card-footer">
                 <a href="projects/fossbilling-razorpay-payment-gateway/index.html" class="footer-link">Details &rarr;</a>
                 
+                
                 <a href="https://github.com/sahajananddigital/fossbilling-razorpay-payment-gateway" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
-            </div>
-        </article>
-        <article class="card"
-            data-name="computer-classes-essentials"
-            data-category="server-and-hosting"
-            data-category-label="Server &amp; Hosting"
-            data-fork="false"
-            data-demo="false"
-            data-stars="0"
-            data-updated="2026-06-02"
-            data-search="computer-classes-essentials this repo contains software related to computer classes - easy setup with docker php  server &amp; hosting">
-            <div class="card-header">
-                <h3><a href="projects/computer-classes-essentials/index.html">computer-classes-essentials</a></h3>
-                <div class="card-badges"><span class="badge badge-original">Original</span></div>
-            </div>
-            <p class="card-desc">This Repo Contains Software related to computer classes - Easy setup with docker</p>
-            
-            <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#4F5D95;"></span>PHP</span><span class="meta-chip">Updated Jun 02, 2026</span></div>
-            <div class="card-footer">
-                <a href="projects/computer-classes-essentials/index.html" class="footer-link">Details &rarr;</a>
-                
-                <a href="https://github.com/sahajananddigital/computer-classes-essentials" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
-            </div>
-        </article>
-            </div>
-        </section>
-
-        <section class="category-section" data-category="wordpress-and-plugins">
-            <div class="section-header">
-                <h2 class="section-title">WordPress &amp; Plugins</h2>
-                <span class="section-count">5 projects</span>
-            </div>
-            <div class="grid">
-        <article class="card"
-            data-name="static-wordpress-playground"
-            data-category="wordpress-and-plugins"
-            data-category-label="WordPress &amp; Plugins"
-            data-fork="true"
-            data-demo="true"
-            data-stars="0"
-            data-updated="2026-10-28"
-            data-search="static-wordpress-playground run wordpress in the browser via webassembly php javascript  wordpress &amp; plugins">
-            <div class="card-header">
-                <h3><a href="projects/static-wordpress-playground/index.html">static-wordpress-playground</a></h3>
-                <div class="card-badges"><span class="badge badge-fork">Fork</span></div>
-            </div>
-            <p class="card-desc">Run WordPress in the browser via WebAssembly PHP</p>
-            
-            <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#f1e05a;"></span>JavaScript</span><span class="meta-chip">Updated Oct 28, 2026</span></div>
-            <div class="card-footer">
-                <a href="projects/static-wordpress-playground/index.html" class="footer-link">Details &rarr;</a>
-                <a href="https://playground.sahajananddigital.in/" class="footer-link footer-link-demo" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
-                <a href="https://github.com/sahajananddigital/static-wordpress-playground" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
-            </div>
-        </article>
-        <article class="card"
-            data-name="wordpress-plugins"
-            data-category="wordpress-and-plugins"
-            data-category-label="WordPress &amp; Plugins"
-            data-fork="false"
-            data-demo="false"
-            data-stars="0"
-            data-updated="2026-11-26"
-            data-search="wordpress-plugins  php  wordpress &amp; plugins">
-            <div class="card-header">
-                <h3><a href="projects/wordpress-plugins/index.html">wordpress-plugins</a></h3>
-                <div class="card-badges"><span class="badge badge-original">Original</span></div>
-            </div>
-            <p class="card-desc card-desc-empty">Open-source repository by Sahajanand Digital.</p>
-            
-            <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#4F5D95;"></span>PHP</span><span class="meta-chip">Updated Nov 26, 2026</span></div>
-            <div class="card-footer">
-                <a href="projects/wordpress-plugins/index.html" class="footer-link">Details &rarr;</a>
-                
-                <a href="https://github.com/sahajananddigital/wordpress-plugins" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
-            </div>
-        </article>
-        <article class="card"
-            data-name="gurukul-erp-for-wordpress"
-            data-category="wordpress-and-plugins"
-            data-category-label="WordPress &amp; Plugins"
-            data-fork="false"
-            data-demo="false"
-            data-stars="0"
-            data-updated="2026-11-25"
-            data-search="gurukul-erp-for-wordpress simple erp for wordpress as a plugin using gutenberg ui javascript  wordpress &amp; plugins">
-            <div class="card-header">
-                <h3><a href="projects/Gurukul-ERP-for-WordPress/index.html">Gurukul-ERP-for-WordPress</a></h3>
-                <div class="card-badges"><span class="badge badge-original">Original</span></div>
-            </div>
-            <p class="card-desc">Simple ERP for WordPress as a plugin using Gutenberg UI</p>
-            
-            <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#f1e05a;"></span>JavaScript</span><span class="meta-chip">Updated Nov 25, 2026</span></div>
-            <div class="card-footer">
-                <a href="projects/Gurukul-ERP-for-WordPress/index.html" class="footer-link">Details &rarr;</a>
-                
-                <a href="https://github.com/sahajananddigital/Gurukul-ERP-for-WordPress" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
-            </div>
-        </article>
-        <article class="card"
-            data-name="divi-child"
-            data-category="wordpress-and-plugins"
-            data-category-label="WordPress &amp; Plugins"
-            data-fork="false"
-            data-demo="false"
-            data-stars="0"
-            data-updated="2026-05-13"
-            data-search="divi-child divi child theme - for projects created at sahajanand digital php  wordpress &amp; plugins">
-            <div class="card-header">
-                <h3><a href="projects/divi-child/index.html">divi-child</a></h3>
-                <div class="card-badges"><span class="badge badge-original">Original</span></div>
-            </div>
-            <p class="card-desc">Divi Child Theme - For Projects created at Sahajanand Digital</p>
-            
-            <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#4F5D95;"></span>PHP</span><span class="meta-chip">Updated May 13, 2026</span></div>
-            <div class="card-footer">
-                <a href="projects/divi-child/index.html" class="footer-link">Details &rarr;</a>
-                
-                <a href="https://github.com/sahajananddigital/divi-child" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
-            </div>
-        </article>
-        <article class="card"
-            data-name="location-picker-for-woocommerce-checkout"
-            data-category="wordpress-and-plugins"
-            data-category-label="WordPress &amp; Plugins"
-            data-fork="false"
-            data-demo="false"
-            data-stars="0"
-            data-updated="2025-11-14"
-            data-search="location-picker-for-woocommerce-checkout [wip] location picker for woocommerce checkout php  wordpress &amp; plugins">
-            <div class="card-header">
-                <h3><a href="projects/location-picker-for-woocommerce-checkout/index.html">location-picker-for-woocommerce-checkout</a></h3>
-                <div class="card-badges"><span class="badge badge-original">Original</span></div>
-            </div>
-            <p class="card-desc">[WIP] Location picker for woocommerce checkout</p>
-            
-            <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#4F5D95;"></span>PHP</span><span class="meta-chip">Updated Nov 14, 2025</span></div>
-            <div class="card-footer">
-                <a href="projects/location-picker-for-woocommerce-checkout/index.html" class="footer-link">Details &rarr;</a>
-                
-                <a href="https://github.com/sahajananddigital/location-picker-for-woocommerce-checkout" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
             </div>
         </article>
             </div>
@@ -879,27 +1005,57 @@
         <section class="category-section" data-category="automation-and-tools">
             <div class="section-header">
                 <h2 class="section-title">Automation &amp; Tools</h2>
-                <span class="section-count">7 projects</span>
+                <span class="section-count">10 projects</span>
             </div>
             <div class="grid">
+        <article class="card"
+            data-name="selfie.sahajananddigital.in"
+            data-category="automation-and-tools"
+            data-category-label="Automation &amp; Tools"
+            data-fork="false"
+            data-monorepo="true"
+            data-docs="true"
+            data-demo="true"
+            data-stars="0"
+            data-updated="2024-12-21"
+            data-search="selfie.sahajananddigital.in selfie website - get link from the readme javascript  automation &amp; tools akman  amrut-mahotsav  amrut-mahotsav-english  amrut-mahotsav-english-old  amrut-mahotsav-old  gsvm  gsvm-dp  gurukul-dhunmandal  mahotsav-parvala  mahotsav-parvala-dp  mahotsav-sag  rathyatra  safal  selfie-maker (2023) selfie-maker (2024) selfie-maker (2025) murtipratistha mahotsav ( dp ) - parvala murtipratistha mahotsav - parvala gurukul dhunmandal akman gopal gaushala sarambhada gopalanand swami mahotsav savarkundala gopalanand swami mahotsav savarkundala for dp progress club safal rajkot gurukul amrut mahotsav rajkot gurukul amrut mahotsav english">
+            <div class="card-header">
+                <div class="card-badges"><span class="badge badge-original">Original</span><span class="badge badge-monorepo">Monorepo &middot; 13</span><span class="badge badge-docs">Docs (3)</span></div>
+                <h3><a href="projects/selfie.sahajananddigital.in/index.html">selfie.sahajananddigital.in</a></h3>
+            </div>
+            <p class="card-desc">Selfie Website - Get Link from the Readme</p>
+            <div class="card-highlights"><span class="highlights-label">Modules:</span><a href="projects/selfie.sahajananddigital.in/items/akman.html" class="sub-chip">akman</a><a href="projects/selfie.sahajananddigital.in/items/amrut-mahotsav.html" class="sub-chip">amrut-mahotsav</a><a href="projects/selfie.sahajananddigital.in/items/amrut-mahotsav-english.html" class="sub-chip">amrut-mahotsav-english</a><a href="projects/selfie.sahajananddigital.in/items/amrut-mahotsav-english-old.html" class="sub-chip">amrut-mahotsav-english-old</a><a href="projects/selfie.sahajananddigital.in/index.html#modules" class="sub-chip sub-chip-more">+9 more</a></div>
+            
+            <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#f1e05a;"></span>JavaScript</span><span class="meta-chip">Updated Dec 21, 2024</span></div>
+            <div class="card-footer">
+                <a href="projects/selfie.sahajananddigital.in/index.html" class="footer-link">Details &rarr;</a>
+                <a href="projects/selfie.sahajananddigital.in/index.html#documentation" class="footer-link footer-link-docs">Docs (3)</a>
+                <a href="https://selfie.sahajananddigital.in" class="footer-link footer-link-demo" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
+                <a href="https://github.com/sahajananddigital/selfie.sahajananddigital.in" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+            </div>
+        </article>
         <article class="card"
             data-name="printing-tools"
             data-category="automation-and-tools"
             data-category-label="Automation &amp; Tools"
             data-fork="false"
+            data-monorepo="false"
+            data-docs="true"
             data-demo="true"
             data-stars="0"
             data-updated="2026-04-22"
-            data-search="printing-tools printing tools javascript  automation &amp; tools">
+            data-search="printing-tools printing tools javascript  automation &amp; tools   ">
             <div class="card-header">
+                <div class="card-badges"><span class="badge badge-original">Original</span><span class="badge badge-docs">Docs</span></div>
                 <h3><a href="projects/printing-tools/index.html">printing-tools</a></h3>
-                <div class="card-badges"><span class="badge badge-original">Original</span></div>
             </div>
             <p class="card-desc">Printing Tools</p>
+            
             
             <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#f1e05a;"></span>JavaScript</span><span class="meta-chip">Updated Apr 22, 2026</span></div>
             <div class="card-footer">
                 <a href="projects/printing-tools/index.html" class="footer-link">Details &rarr;</a>
+                <a href="https://github.com/sahajananddigital/printing-tools/tree/main/docs" class="footer-link footer-link-docs" target="_blank" rel="noopener noreferrer">Docs &nearr;</a>
                 <a href="http://opensource.sahajananddigital.in/printing-tools/" class="footer-link footer-link-demo" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
                 <a href="https://github.com/sahajananddigital/printing-tools" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
             </div>
@@ -909,21 +1065,77 @@
             data-category="automation-and-tools"
             data-category-label="Automation &amp; Tools"
             data-fork="false"
+            data-monorepo="false"
+            data-docs="false"
             data-demo="true"
             data-stars="0"
             data-updated="2022-06-24"
-            data-search="certificate  html  automation &amp; tools">
+            data-search="certificate open-source repository by sahajanand digital. html  automation &amp; tools   ">
             <div class="card-header">
-                <h3><a href="projects/certificate/index.html">certificate</a></h3>
                 <div class="card-badges"><span class="badge badge-original">Original</span></div>
+                <h3><a href="projects/certificate/index.html">certificate</a></h3>
             </div>
             <p class="card-desc card-desc-empty">Open-source repository by Sahajanand Digital.</p>
+            
             
             <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#e34c26;"></span>HTML</span><span class="meta-chip">Updated Jun 24, 2022</span></div>
             <div class="card-footer">
                 <a href="projects/certificate/index.html" class="footer-link">Details &rarr;</a>
+                
                 <a href="https://certificate.sahajananddigital.in" class="footer-link footer-link-demo" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
                 <a href="https://github.com/sahajananddigital/certificate" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+            </div>
+        </article>
+        <article class="card"
+            data-name="gurukul-food-inventory-management"
+            data-category="automation-and-tools"
+            data-category-label="Automation &amp; Tools"
+            data-fork="true"
+            data-monorepo="false"
+            data-docs="true"
+            data-demo="true"
+            data-stars="0"
+            data-updated="2025-11-26"
+            data-search="gurukul-food-inventory-management this application is used to manage the food inventory for the daily usage html  automation &amp; tools   step-by-step video tutorial extension pack digital inspiration gmail mail merge google forms notifications document studio google apps script jest &#x27;expects&#x27; here amit agarwal labnol.org">
+            <div class="card-header">
+                <div class="card-badges"><span class="badge badge-fork">Fork</span><span class="badge badge-docs">Docs</span></div>
+                <h3><a href="projects/gurukul-food-inventory-management/index.html">gurukul-food-inventory-management</a></h3>
+            </div>
+            <p class="card-desc">This Application is used to manage the food Inventory for the daily usage</p>
+            
+            
+            <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#e34c26;"></span>HTML</span><span class="meta-chip">Updated Nov 26, 2025</span></div>
+            <div class="card-footer">
+                <a href="projects/gurukul-food-inventory-management/index.html" class="footer-link">Details &rarr;</a>
+                <a href="https://github.com/sahajananddigital/gurukul-food-inventory-management/tree/master/docs" class="footer-link footer-link-docs" target="_blank" rel="noopener noreferrer">Docs &nearr;</a>
+                <a href="https://sahajananddigital.github.io/gurukul-food-inventory-management/" class="footer-link footer-link-demo" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
+                <a href="https://github.com/sahajananddigital/gurukul-food-inventory-management" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+            </div>
+        </article>
+        <article class="card"
+            data-name="harismruti-path-tracker"
+            data-category="automation-and-tools"
+            data-category-label="Automation &amp; Tools"
+            data-fork="true"
+            data-monorepo="false"
+            data-docs="true"
+            data-demo="true"
+            data-stars="0"
+            data-updated="2025-07-20"
+            data-search="harismruti-path-tracker please follow the 👉 step-by-step video tutorial 👈 for quickly getting started with apps script development inside visual studio code. it is recommended that you install the extension pack…   automation &amp; tools   step-by-step video tutorial extension pack digital inspiration gmail mail merge google forms notifications document studio google apps script jest &#x27;expects&#x27; here amit agarwal labnol.org">
+            <div class="card-header">
+                <div class="card-badges"><span class="badge badge-fork">Fork</span><span class="badge badge-docs">Docs</span></div>
+                <h3><a href="projects/harismruti-path-tracker/index.html">harismruti-path-tracker</a></h3>
+            </div>
+            <p class="card-desc">Please follow the 👉 step-by-step video tutorial 👈 for quickly getting started with Apps Script development inside Visual Studio Code. It is recommended that you install the Extension Pack…</p>
+            
+            
+            <div class="card-meta"><span class="meta-chip">Updated Jul 20, 2025</span></div>
+            <div class="card-footer">
+                <a href="projects/harismruti-path-tracker/index.html" class="footer-link">Details &rarr;</a>
+                <a href="https://github.com/sahajananddigital/harismruti-path-tracker/tree/master/docs" class="footer-link footer-link-docs" target="_blank" rel="noopener noreferrer">Docs &nearr;</a>
+                <a href="https://sahajananddigital.github.io/harismruti-path-tracker/" class="footer-link footer-link-demo" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
+                <a href="https://github.com/sahajananddigital/harismruti-path-tracker" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
             </div>
         </article>
         <article class="card"
@@ -931,19 +1143,23 @@
             data-category="automation-and-tools"
             data-category-label="Automation &amp; Tools"
             data-fork="false"
+            data-monorepo="true"
+            data-docs="true"
             data-demo="false"
             data-stars="0"
             data-updated="2026-11-22"
-            data-search="google-apps-script-projects  javascript  automation &amp; tools">
+            data-search="google-apps-script-projects welcome to the gurukul monorepo, a unified ecosystem for managing gurukul operations using modern web technologies on the google apps script platform. javascript  automation &amp; tools gurukul-account-manager please follow the 👉 step-by-step video tutorial 👈 for quickly getting started with apps script development inside visual studio code. it is… harismruti-path-tracker please follow the 👉 step-by-step video tutorial 👈 for quickly getting started with apps script development inside visual studio code. it is… inventory-management-system this is a unified google apps script project for managing the sahitya store inventory. it features a modern react-based frontend and a robust gas… sahajanand-digital-books a full-featured accounting, invoicing, expense tracking, and ledger management system built for sahajanand digital, migrated from frappe books… todo-reminder a google workspace addon that manages todos in a google sheet and sends email reminders when tasks are due. marketplace &amp; documentation screenshots google workspace marketplace &amp; oauth consent screen submission guide custom functions in google sheets (gurukul-account-manager) tools (gurukul-account-manager) google apps script (gurukul-account-manager) google api directory (gurukul-account-manager) custom functions in google sheets (harismruti-path-tracker) tools (harismruti-path-tracker) google api directory (harismruti-path-tracker) custom functions in google sheets (inventory-management-system) tools (inventory-management-system) google apps script (inventory-management-system) google api directory (inventory-management-system) ">
             <div class="card-header">
+                <div class="card-badges"><span class="badge badge-original">Original</span><span class="badge badge-monorepo">Monorepo &middot; 5</span><span class="badge badge-docs">Docs (13)</span></div>
                 <h3><a href="projects/Google-Apps-Script-Projects/index.html">Google-Apps-Script-Projects</a></h3>
-                <div class="card-badges"><span class="badge badge-original">Original</span></div>
             </div>
-            <p class="card-desc card-desc-empty">Open-source repository by Sahajanand Digital.</p>
+            <p class="card-desc">Welcome to the Gurukul Monorepo, a unified ecosystem for managing Gurukul operations using modern web technologies on the Google Apps Script platform.</p>
+            <div class="card-highlights"><span class="highlights-label">Modules:</span><a href="projects/Google-Apps-Script-Projects/items/gurukul-account-manager.html" class="sub-chip">gurukul-account-manager</a><a href="projects/Google-Apps-Script-Projects/items/harismruti-path-tracker.html" class="sub-chip">harismruti-path-tracker</a><a href="projects/Google-Apps-Script-Projects/items/inventory-management-system.html" class="sub-chip">inventory-management-system</a><a href="projects/Google-Apps-Script-Projects/items/sahajanand-digital-books.html" class="sub-chip">sahajanand-digital-books</a><a href="projects/Google-Apps-Script-Projects/index.html#modules" class="sub-chip sub-chip-more">+1 more</a></div>
             
             <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#f1e05a;"></span>JavaScript</span><span class="meta-chip">Updated Nov 22, 2026</span></div>
             <div class="card-footer">
                 <a href="projects/Google-Apps-Script-Projects/index.html" class="footer-link">Details &rarr;</a>
+                <a href="projects/Google-Apps-Script-Projects/index.html#documentation" class="footer-link footer-link-docs">Docs (13)</a>
                 
                 <a href="https://github.com/sahajananddigital/Google-Apps-Script-Projects" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
             </div>
@@ -953,19 +1169,23 @@
             data-category="automation-and-tools"
             data-category-label="Automation &amp; Tools"
             data-fork="false"
+            data-monorepo="true"
+            data-docs="true"
             data-demo="false"
             data-stars="0"
             data-updated="2026-11-03"
-            data-search="workflows our automated workflow files php  automation &amp; tools">
+            data-search="workflows our automated workflow files php  automation &amp; tools automated-certificate-on-google-form-submit  save-contact-google  send-internship-certificate  send-offfer-letter  smtp-relay  automated certificate on google form submit google doc automated certificate on google form submit google drive save interns contact googleappscript send offer letter example ">
             <div class="card-header">
+                <div class="card-badges"><span class="badge badge-original">Original</span><span class="badge badge-monorepo">Monorepo &middot; 5</span><span class="badge badge-docs">Docs (6)</span></div>
                 <h3><a href="projects/workflows/index.html">workflows</a></h3>
-                <div class="card-badges"><span class="badge badge-original">Original</span></div>
             </div>
             <p class="card-desc">Our Automated Workflow Files</p>
+            <div class="card-highlights"><span class="highlights-label">Modules:</span><span class="sub-chip">automated-certificate-on-google-form-submit</span><span class="sub-chip">save-contact-google</span><span class="sub-chip">send-internship-certificate</span><span class="sub-chip">send-offfer-letter</span><a href="projects/workflows/index.html#modules" class="sub-chip sub-chip-more">+1 more</a></div>
             
             <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#4F5D95;"></span>PHP</span><span class="meta-chip">Updated Nov 03, 2026</span></div>
             <div class="card-footer">
                 <a href="projects/workflows/index.html" class="footer-link">Details &rarr;</a>
+                <a href="projects/workflows/index.html#documentation" class="footer-link footer-link-docs">Docs (6)</a>
                 
                 <a href="https://github.com/sahajananddigital/workflows" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
             </div>
@@ -975,19 +1195,23 @@
             data-category="automation-and-tools"
             data-category-label="Automation &amp; Tools"
             data-fork="false"
+            data-monorepo="true"
+            data-docs="true"
             data-demo="false"
             data-stars="0"
             data-updated="2026-10-28"
-            data-search="workflow-tools workflow tools javascript  automation &amp; tools">
+            data-search="workflow-tools workflow tools javascript  automation &amp; tools csv-to-labels-main this is a simple web application that generates labels from a csv file and displays them on a canvas. you can then download the generated labels as… hr-management-static-website a robust, offline-first hr management system built with react and sqlite (wasm). designed for indian small businesses to manage employees, payroll… id-card-generator-main  invitation-main invitation card maker software project-cost-estimator-main this template provides a minimal setup to get react working in vite with hmr and some eslint rules. send-bulk-sms-main  send-bulk-whatsapp a privacy-focused, client-side application to send bulk whatsapp messages with support for spintax, variables, image attachments, and anti-ban… wocoommerce-bulk-product-update-main a modern, high-performance react application for bulk editing woocommerce products. built with vite, typescript, and tanstack table, designed to… system architecture react + vite contributing to bulk whatsapp sender features &amp; usage getting started docs ">
             <div class="card-header">
+                <div class="card-badges"><span class="badge badge-original">Original</span><span class="badge badge-monorepo">Monorepo &middot; 8</span><span class="badge badge-docs">Docs (6)</span></div>
                 <h3><a href="projects/workflow-tools/index.html">workflow-tools</a></h3>
-                <div class="card-badges"><span class="badge badge-original">Original</span></div>
             </div>
             <p class="card-desc">Workflow tools</p>
+            <div class="card-highlights"><span class="highlights-label">Modules:</span><a href="projects/workflow-tools/items/csv-to-labels-main.html" class="sub-chip">csv-to-labels-main</a><a href="projects/workflow-tools/items/hr-management-static-website.html" class="sub-chip">hr-management-static-website</a><a href="projects/workflow-tools/items/id-card-generator-main.html" class="sub-chip">id-card-generator-main</a><a href="projects/workflow-tools/items/invitation-main.html" class="sub-chip">invitation-main</a><a href="projects/workflow-tools/index.html#modules" class="sub-chip sub-chip-more">+4 more</a></div>
             
             <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#f1e05a;"></span>JavaScript</span><span class="meta-chip">Updated Oct 28, 2026</span></div>
             <div class="card-footer">
                 <a href="projects/workflow-tools/index.html" class="footer-link">Details &rarr;</a>
+                <a href="projects/workflow-tools/index.html#documentation" class="footer-link footer-link-docs">Docs (6)</a>
                 
                 <a href="https://github.com/sahajananddigital/workflow-tools" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
             </div>
@@ -997,19 +1221,23 @@
             data-category="automation-and-tools"
             data-category-label="Automation &amp; Tools"
             data-fork="false"
+            data-monorepo="false"
+            data-docs="true"
             data-demo="false"
             data-stars="0"
             data-updated="2026-10-28"
-            data-search="browser-extensions browser extensions javascript  automation &amp; tools">
+            data-search="browser-extensions browser extensions javascript  automation &amp; tools send-bulk-whatsapp a privacy-focused, client-side application to send bulk whatsapp messages with support for spintax, variables, image attachments, and anti-ban… contributing to bulk whatsapp sender ">
             <div class="card-header">
+                <div class="card-badges"><span class="badge badge-original">Original</span><span class="badge badge-docs">Docs (1)</span></div>
                 <h3><a href="projects/browser-extensions/index.html">browser-extensions</a></h3>
-                <div class="card-badges"><span class="badge badge-original">Original</span></div>
             </div>
             <p class="card-desc">Browser Extensions</p>
+            <div class="card-highlights"><span class="highlights-label">Modules:</span><a href="projects/browser-extensions/items/send-bulk-whatsapp.html" class="sub-chip">send-bulk-whatsapp</a></div>
             
             <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#f1e05a;"></span>JavaScript</span><span class="meta-chip">Updated Oct 28, 2026</span></div>
             <div class="card-footer">
                 <a href="projects/browser-extensions/index.html" class="footer-link">Details &rarr;</a>
+                <a href="projects/browser-extensions/index.html#documentation" class="footer-link footer-link-docs">Docs (1)</a>
                 
                 <a href="https://github.com/sahajananddigital/browser-extensions" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
             </div>
@@ -1019,19 +1247,23 @@
             data-category="automation-and-tools"
             data-category-label="Automation &amp; Tools"
             data-fork="true"
+            data-monorepo="false"
+            data-docs="true"
             data-demo="false"
             data-stars="0"
             data-updated="2026-04-21"
-            data-search="gurukul-account-manager built with google apps script - gurukul vouchers, invoice, expenses, food pass etc javascript  automation &amp; tools">
+            data-search="gurukul-account-manager built with google apps script - gurukul vouchers, invoice, expenses, food pass etc javascript  automation &amp; tools  google apps script step-by-step video tutorial extension pack digital inspiration gmail mail merge google forms notifications document studio google apps script jest &#x27;expects&#x27; here amit agarwal labnol.org">
             <div class="card-header">
+                <div class="card-badges"><span class="badge badge-fork">Fork</span><span class="badge badge-docs">Docs (1)</span></div>
                 <h3><a href="projects/gurukul-account-manager/index.html">gurukul-account-manager</a></h3>
-                <div class="card-badges"><span class="badge badge-fork">Fork</span></div>
             </div>
             <p class="card-desc">Built with Google Apps script - Gurukul Vouchers, Invoice, Expenses, Food Pass etc</p>
+            
             
             <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#f1e05a;"></span>JavaScript</span><span class="meta-chip">Updated Apr 21, 2026</span></div>
             <div class="card-footer">
                 <a href="projects/gurukul-account-manager/index.html" class="footer-link">Details &rarr;</a>
+                <a href="projects/gurukul-account-manager/index.html#documentation" class="footer-link footer-link-docs">Docs (1)</a>
                 
                 <a href="https://github.com/sahajananddigital/gurukul-account-manager" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
             </div>
@@ -1042,7 +1274,7 @@
         <section class="category-section" data-category="business-and-management">
             <div class="section-header">
                 <h2 class="section-title">Business &amp; Management</h2>
-                <span class="section-count">2 projects</span>
+                <span class="section-count">1 project</span>
             </div>
             <div class="grid">
         <article class="card"
@@ -1050,43 +1282,25 @@
             data-category="business-and-management"
             data-category-label="Business &amp; Management"
             data-fork="true"
+            data-monorepo="false"
+            data-docs="false"
             data-demo="true"
             data-stars="0"
             data-updated="2026-10-02"
-            data-search="books free accounting software   business &amp; management">
+            data-search="books free accounting software   business &amp; management   frappe books nvm yarn here electron.build/cli contribution guidelines contributing translations see how to taha2002 xoniks">
             <div class="card-header">
-                <h3><a href="projects/books/index.html">books</a></h3>
                 <div class="card-badges"><span class="badge badge-fork">Fork</span></div>
+                <h3><a href="projects/books/index.html">books</a></h3>
             </div>
             <p class="card-desc">Free Accounting Software</p>
+            
             
             <div class="card-meta"><span class="meta-chip">Updated Oct 02, 2026</span></div>
             <div class="card-footer">
                 <a href="projects/books/index.html" class="footer-link">Details &rarr;</a>
+                
                 <a href="https://frappe.io/books" class="footer-link footer-link-demo" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
                 <a href="https://github.com/sahajananddigital/books" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
-            </div>
-        </article>
-        <article class="card"
-            data-name="gurukul-food-inventory-management"
-            data-category="business-and-management"
-            data-category-label="Business &amp; Management"
-            data-fork="true"
-            data-demo="true"
-            data-stars="0"
-            data-updated="2025-11-26"
-            data-search="gurukul-food-inventory-management this application is used to manage the food inventory for the daily usage html  business &amp; management">
-            <div class="card-header">
-                <h3><a href="projects/gurukul-food-inventory-management/index.html">gurukul-food-inventory-management</a></h3>
-                <div class="card-badges"><span class="badge badge-fork">Fork</span></div>
-            </div>
-            <p class="card-desc">This Application is used to manage the food Inventory for the daily usage</p>
-            
-            <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#e34c26;"></span>HTML</span><span class="meta-chip">Updated Nov 26, 2025</span></div>
-            <div class="card-footer">
-                <a href="projects/gurukul-food-inventory-management/index.html" class="footer-link">Details &rarr;</a>
-                <a href="https://sahajananddigital.github.io/gurukul-food-inventory-management/" class="footer-link footer-link-demo" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
-                <a href="https://github.com/sahajananddigital/gurukul-food-inventory-management" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
             </div>
         </article>
             </div>
@@ -1095,7 +1309,7 @@
         <section class="category-section" data-category="education-and-social">
             <div class="section-header">
                 <h2 class="section-title">Education &amp; Social</h2>
-                <span class="section-count">7 projects</span>
+                <span class="section-count">4 projects</span>
             </div>
             <div class="grid">
         <article class="card"
@@ -1103,87 +1317,25 @@
             data-category="education-and-social"
             data-category-label="Education &amp; Social"
             data-fork="false"
+            data-monorepo="false"
+            data-docs="false"
             data-demo="true"
             data-stars="0"
             data-updated="2026-03-19"
-            data-search="music-learning music learning javascript  education &amp; social">
+            data-search="music-learning music learning javascript  education &amp; social   ">
             <div class="card-header">
-                <h3><a href="projects/music-learning/index.html">music-learning</a></h3>
                 <div class="card-badges"><span class="badge badge-original">Original</span></div>
+                <h3><a href="projects/music-learning/index.html">music-learning</a></h3>
             </div>
             <p class="card-desc">Music Learning</p>
+            
             
             <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#f1e05a;"></span>JavaScript</span><span class="meta-chip">Updated Mar 19, 2026</span></div>
             <div class="card-footer">
                 <a href="projects/music-learning/index.html" class="footer-link">Details &rarr;</a>
+                
                 <a href="http://opensource.sahajananddigital.in/music-learning/" class="footer-link footer-link-demo" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
                 <a href="https://github.com/sahajananddigital/music-learning" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
-            </div>
-        </article>
-        <article class="card"
-            data-name="online-peer-to-peer-quiz"
-            data-category="education-and-social"
-            data-category-label="Education &amp; Social"
-            data-fork="false"
-            data-demo="true"
-            data-stars="0"
-            data-updated="2026-01-24"
-            data-search="online-peer-to-peer-quiz this we are thinking to make peer to peer game that includes link sharing and that link can be played online. javascript  education &amp; social">
-            <div class="card-header">
-                <h3><a href="projects/online-peer-to-peer-quiz/index.html">online-peer-to-peer-quiz</a></h3>
-                <div class="card-badges"><span class="badge badge-original">Original</span></div>
-            </div>
-            <p class="card-desc">This we are thinking to make peer to peer game that includes link sharing and that link can be played online.</p>
-            
-            <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#f1e05a;"></span>JavaScript</span><span class="meta-chip">Updated Jan 24, 2026</span></div>
-            <div class="card-footer">
-                <a href="projects/online-peer-to-peer-quiz/index.html" class="footer-link">Details &rarr;</a>
-                <a href="https://sahajananddigital.github.io/online-peer-to-peer-quiz/" class="footer-link footer-link-demo" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
-                <a href="https://github.com/sahajananddigital/online-peer-to-peer-quiz" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
-            </div>
-        </article>
-        <article class="card"
-            data-name="selfie.sahajananddigital.in"
-            data-category="education-and-social"
-            data-category-label="Education &amp; Social"
-            data-fork="false"
-            data-demo="true"
-            data-stars="0"
-            data-updated="2024-12-21"
-            data-search="selfie.sahajananddigital.in selfie website - get link from the readme javascript  education &amp; social">
-            <div class="card-header">
-                <h3><a href="projects/selfie.sahajananddigital.in/index.html">selfie.sahajananddigital.in</a></h3>
-                <div class="card-badges"><span class="badge badge-original">Original</span></div>
-            </div>
-            <p class="card-desc">Selfie Website - Get Link from the Readme</p>
-            
-            <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#f1e05a;"></span>JavaScript</span><span class="meta-chip">Updated Dec 21, 2024</span></div>
-            <div class="card-footer">
-                <a href="projects/selfie.sahajananddigital.in/index.html" class="footer-link">Details &rarr;</a>
-                <a href="https://selfie.sahajananddigital.in" class="footer-link footer-link-demo" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
-                <a href="https://github.com/sahajananddigital/selfie.sahajananddigital.in" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
-            </div>
-        </article>
-        <article class="card"
-            data-name="harismruti-path-tracker"
-            data-category="education-and-social"
-            data-category-label="Education &amp; Social"
-            data-fork="true"
-            data-demo="true"
-            data-stars="0"
-            data-updated="2025-07-20"
-            data-search="harismruti-path-tracker    education &amp; social">
-            <div class="card-header">
-                <h3><a href="projects/harismruti-path-tracker/index.html">harismruti-path-tracker</a></h3>
-                <div class="card-badges"><span class="badge badge-fork">Fork</span></div>
-            </div>
-            <p class="card-desc card-desc-empty">Open-source repository by Sahajanand Digital.</p>
-            
-            <div class="card-meta"><span class="meta-chip">Updated Jul 20, 2025</span></div>
-            <div class="card-footer">
-                <a href="projects/harismruti-path-tracker/index.html" class="footer-link">Details &rarr;</a>
-                <a href="https://sahajananddigital.github.io/harismruti-path-tracker/" class="footer-link footer-link-demo" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
-                <a href="https://github.com/sahajananddigital/harismruti-path-tracker" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
             </div>
         </article>
         <article class="card"
@@ -1191,19 +1343,23 @@
             data-category="education-and-social"
             data-category-label="Education &amp; Social"
             data-fork="false"
+            data-monorepo="true"
+            data-docs="false"
             data-demo="false"
             data-stars="0"
             data-updated="2026-04-06"
-            data-search="photo-frame-react  javascript  education &amp; social">
+            data-search="photo-frame-react collection of 7 modules and tools by sahajanand digital. javascript  education &amp; social gurukul-harismruti-path this template provides a minimal setup to get react working in vite with hmr and some eslint rules. gurukul-shiramani this template provides a minimal setup to get react working in vite with hmr and some eslint rules. gurukul-shobhayatra-2026 this template provides a minimal setup to get react working in vite with hmr and some eslint rules. gurukul-yuvati-semimar this template provides a minimal setup to get react working in vite with hmr and some eslint rules. patel-samaj this template provides a minimal setup to get react working in vite with hmr and some eslint rules. sarambhdada-gir-gasuahala this template provides a minimal setup to get react working in vite with hmr and some eslint rules. shiksha-certificate-post this template provides a minimal setup to get react working in vite with hmr and some eslint rules.  gurukul shiramani yuvati seminar harismruti path patel samaj sarambhada gir gaushala shiksha skills">
             <div class="card-header">
+                <div class="card-badges"><span class="badge badge-original">Original</span><span class="badge badge-monorepo">Monorepo &middot; 7</span></div>
                 <h3><a href="projects/photo-frame-react/index.html">photo-frame-react</a></h3>
-                <div class="card-badges"><span class="badge badge-original">Original</span></div>
             </div>
-            <p class="card-desc card-desc-empty">Open-source repository by Sahajanand Digital.</p>
+            <p class="card-desc">Collection of 7 modules and tools by Sahajanand Digital.</p>
+            <div class="card-highlights"><span class="highlights-label">Modules:</span><a href="projects/photo-frame-react/items/gurukul-harismruti-path.html" class="sub-chip">gurukul-harismruti-path</a><a href="projects/photo-frame-react/items/gurukul-shiramani.html" class="sub-chip">gurukul-shiramani</a><a href="projects/photo-frame-react/items/gurukul-shobhayatra-2026.html" class="sub-chip">gurukul-shobhayatra-2026</a><a href="projects/photo-frame-react/items/gurukul-yuvati-semimar.html" class="sub-chip">gurukul-yuvati-semimar</a><a href="projects/photo-frame-react/index.html#modules" class="sub-chip sub-chip-more">+3 more</a></div>
             
             <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#f1e05a;"></span>JavaScript</span><span class="meta-chip">Updated Apr 06, 2026</span></div>
             <div class="card-footer">
                 <a href="projects/photo-frame-react/index.html" class="footer-link">Details &rarr;</a>
+                
                 
                 <a href="https://github.com/sahajananddigital/photo-frame-react" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
             </div>
@@ -1213,19 +1369,23 @@
             data-category="education-and-social"
             data-category-label="Education &amp; Social"
             data-fork="false"
+            data-monorepo="false"
+            data-docs="true"
             data-demo="false"
             data-stars="0"
             data-updated="2026-01-23"
-            data-search="student-portal student portal javascript  education &amp; social">
+            data-search="student-portal student portal javascript  education &amp; social  react + vite ">
             <div class="card-header">
+                <div class="card-badges"><span class="badge badge-original">Original</span><span class="badge badge-docs">Docs (1)</span></div>
                 <h3><a href="projects/student-portal/index.html">student-portal</a></h3>
-                <div class="card-badges"><span class="badge badge-original">Original</span></div>
             </div>
             <p class="card-desc">Student Portal</p>
+            
             
             <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#f1e05a;"></span>JavaScript</span><span class="meta-chip">Updated Jan 23, 2026</span></div>
             <div class="card-footer">
                 <a href="projects/student-portal/index.html" class="footer-link">Details &rarr;</a>
+                <a href="projects/student-portal/index.html#documentation" class="footer-link footer-link-docs">Docs (1)</a>
                 
                 <a href="https://github.com/sahajananddigital/student-portal" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
             </div>
@@ -1235,19 +1395,23 @@
             data-category="education-and-social"
             data-category-label="Education &amp; Social"
             data-fork="false"
+            data-monorepo="false"
+            data-docs="false"
             data-demo="false"
             data-stars="0"
             data-updated="2024-09-13"
-            data-search="learning-assignment    education &amp; social">
+            data-search="learning-assignment open-source repository by sahajanand digital.   education &amp; social   ">
             <div class="card-header">
-                <h3><a href="projects/learning-assignment/index.html">learning-assignment</a></h3>
                 <div class="card-badges"><span class="badge badge-original">Original</span></div>
+                <h3><a href="projects/learning-assignment/index.html">learning-assignment</a></h3>
             </div>
             <p class="card-desc card-desc-empty">Open-source repository by Sahajanand Digital.</p>
+            
             
             <div class="card-meta"><span class="meta-chip">Updated Sep 13, 2024</span></div>
             <div class="card-footer">
                 <a href="projects/learning-assignment/index.html" class="footer-link">Details &rarr;</a>
+                
                 
                 <a href="https://github.com/sahajananddigital/learning-assignment" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
             </div>
@@ -1266,19 +1430,23 @@
             data-category="design-and-web"
             data-category-label="Design &amp; Web"
             data-fork="false"
+            data-monorepo="false"
+            data-docs="false"
             data-demo="true"
             data-stars="0"
             data-updated="2026-08-01"
-            data-search="brand    design &amp; web">
+            data-search="brand open-source repository by sahajanand digital.   design &amp; web   ">
             <div class="card-header">
-                <h3><a href="projects/brand/index.html">brand</a></h3>
                 <div class="card-badges"><span class="badge badge-original">Original</span></div>
+                <h3><a href="projects/brand/index.html">brand</a></h3>
             </div>
             <p class="card-desc card-desc-empty">Open-source repository by Sahajanand Digital.</p>
+            
             
             <div class="card-meta"><span class="meta-chip">Updated Aug 01, 2026</span></div>
             <div class="card-footer">
                 <a href="projects/brand/index.html" class="footer-link">Details &rarr;</a>
+                
                 <a href="http://opensource.sahajananddigital.in/brand/" class="footer-link footer-link-demo" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
                 <a href="https://github.com/sahajananddigital/brand" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
             </div>
@@ -1288,19 +1456,23 @@
             data-category="design-and-web"
             data-category-label="Design &amp; Web"
             data-fork="false"
+            data-monorepo="false"
+            data-docs="false"
             data-demo="true"
             data-stars="0"
             data-updated="2026-04-21"
-            data-search="sahajananddigital.in  astro  design &amp; web">
+            data-search="sahajananddigital.in this is a next.js project bootstrapped with create-next-app. astro  design &amp; web   next.js create-next-app http://localhost:3000 next/font geist next.js documentation learn next.js the next.js github repository vercel platform next.js deployment documentation">
             <div class="card-header">
-                <h3><a href="projects/sahajananddigital.in/index.html">sahajananddigital.in</a></h3>
                 <div class="card-badges"><span class="badge badge-original">Original</span></div>
+                <h3><a href="projects/sahajananddigital.in/index.html">sahajananddigital.in</a></h3>
             </div>
-            <p class="card-desc card-desc-empty">Open-source repository by Sahajanand Digital.</p>
+            <p class="card-desc">This is a Next.js project bootstrapped with create-next-app.</p>
+            
             
             <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#ff5a03;"></span>Astro</span><span class="meta-chip">Updated Apr 21, 2026</span></div>
             <div class="card-footer">
                 <a href="projects/sahajananddigital.in/index.html" class="footer-link">Details &rarr;</a>
+                
                 <a href="https://sahajananddigital.in" class="footer-link footer-link-demo" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
                 <a href="https://github.com/sahajananddigital/sahajananddigital.in" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
             </div>
@@ -1310,19 +1482,23 @@
             data-category="design-and-web"
             data-category-label="Design &amp; Web"
             data-fork="false"
+            data-monorepo="false"
+            data-docs="false"
             data-demo="false"
             data-stars="0"
             data-updated="2026-10-28"
-            data-search="figma-plugins figma plugins javascript  design &amp; web">
+            data-search="figma-plugins figma plugins javascript  design &amp; web figma-plugin-passport-size-photo-main passport size photo maker figma plugin  ">
             <div class="card-header">
-                <h3><a href="projects/figma-plugins/index.html">figma-plugins</a></h3>
                 <div class="card-badges"><span class="badge badge-original">Original</span></div>
+                <h3><a href="projects/figma-plugins/index.html">figma-plugins</a></h3>
             </div>
             <p class="card-desc">Figma Plugins</p>
+            <div class="card-highlights"><span class="highlights-label">Modules:</span><a href="projects/figma-plugins/items/figma-plugin-passport-size-photo-main.html" class="sub-chip">figma-plugin-passport-size-photo-main</a></div>
             
             <div class="card-meta"><span class="meta-chip"><span class="lang-dot" style="background:#f1e05a;"></span>JavaScript</span><span class="meta-chip">Updated Oct 28, 2026</span></div>
             <div class="card-footer">
                 <a href="projects/figma-plugins/index.html" class="footer-link">Details &rarr;</a>
+                
                 
                 <a href="https://github.com/sahajananddigital/figma-plugins" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
             </div>
@@ -1332,19 +1508,23 @@
             data-category="design-and-web"
             data-category-label="Design &amp; Web"
             data-fork="false"
+            data-monorepo="false"
+            data-docs="true"
             data-demo="false"
             data-stars="0"
             data-updated="2026-04-02"
-            data-search="templates    design &amp; web">
+            data-search="templates this repository includes tempalates file for the common settings.   design &amp; web  1. php &amp; backend (themes &amp; plugins) ">
             <div class="card-header">
+                <div class="card-badges"><span class="badge badge-original">Original</span><span class="badge badge-docs">Docs (1)</span></div>
                 <h3><a href="projects/templates/index.html">templates</a></h3>
-                <div class="card-badges"><span class="badge badge-original">Original</span></div>
             </div>
-            <p class="card-desc card-desc-empty">Open-source repository by Sahajanand Digital.</p>
+            <p class="card-desc">This repository includes tempalates file for the common settings.</p>
+            
             
             <div class="card-meta"><span class="meta-chip">Updated Apr 02, 2026</span></div>
             <div class="card-footer">
                 <a href="projects/templates/index.html" class="footer-link">Details &rarr;</a>
+                <a href="projects/templates/index.html#documentation" class="footer-link footer-link-docs">Docs (1)</a>
                 
                 <a href="https://github.com/sahajananddigital/templates" class="footer-link footer-link-muted" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
             </div>
@@ -1376,6 +1556,8 @@
     const searchInput = document.getElementById("search-input");
     const searchClear = document.getElementById("search-clear");
     const demoOnlyInput = document.getElementById("demo-only");
+    const monorepoOnlyInput = document.getElementById("monorepo-only");
+    const docsOnlyInput = document.getElementById("docs-only");
     const sortSelect = document.getElementById("sort-select");
     const resetBtn = document.getElementById("reset-filters");
     const resultsSummary = document.getElementById("results-summary");
@@ -1394,6 +1576,8 @@
         const query = searchInput.value.trim().toLowerCase();
         const cardCat = card.dataset.category;
         const isFork = card.dataset.fork === "true";
+        const isMonorepo = card.dataset.monorepo === "true";
+        const hasDocs = card.dataset.docs === "true";
         const hasDemo = card.dataset.demo === "true";
         const haystack = card.dataset.search || "";
 
@@ -1401,6 +1585,8 @@
         if (activeType === "original" && isFork) return false;
         if (activeType === "fork" && !isFork) return false;
         if (demoOnlyInput.checked && !hasDemo) return false;
+        if (monorepoOnlyInput.checked && !isMonorepo) return false;
+        if (docsOnlyInput.checked && !hasDocs) return false;
         if (query && !haystack.includes(query)) return false;
         return true;
     }
@@ -1431,6 +1617,8 @@
             activeCategory !== "all" ||
             activeType !== "all" ||
             demoOnlyInput.checked ||
+            monorepoOnlyInput.checked ||
+            docsOnlyInput.checked ||
             sortMode !== "featured";
         resetBtn.classList.toggle("visible", isFiltered);
 
@@ -1496,6 +1684,8 @@
 
     searchInput.addEventListener("input", applyFilters);
     demoOnlyInput.addEventListener("change", applyFilters);
+    monorepoOnlyInput.addEventListener("change", applyFilters);
+    docsOnlyInput.addEventListener("change", applyFilters);
     sortSelect.addEventListener("change", applyFilters);
 
     searchClear.addEventListener("click", () => {
@@ -1509,6 +1699,8 @@
         activeCategory = "all";
         activeType = "all";
         demoOnlyInput.checked = false;
+        monorepoOnlyInput.checked = false;
+        docsOnlyInput.checked = false;
         sortSelect.value = "featured";
         categoryButtons.forEach((b) => b.classList.toggle("active", b.dataset.category === "all"));
         typeButtons.forEach((b) => b.classList.toggle("active", b.dataset.type === "all"));

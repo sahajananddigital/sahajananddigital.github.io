@@ -20,11 +20,11 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg);
             color: var(--text-main);
-            line-height: 1.6;
-            padding: 2rem 1rem;
+            line-height: 1.65;
+            padding: 2rem 1rem 4rem;
         }
         .container {
-            max-width: 820px;
+            max-width: 980px;
             margin: 0 auto;
             background: var(--card-bg);
             padding: 2.25rem;
@@ -36,19 +36,11 @@
             font-size: 0.875rem;
             color: var(--text-muted);
             margin-bottom: 1.25rem;
+            word-break: break-word;
         }
-        .breadcrumb a {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 500;
-        }
+        .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 500; }
         .breadcrumb a:hover { text-decoration: underline; }
-        .badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 0.85rem;
-        }
+        .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
         .badge {
             display: inline-flex;
             align-items: center;
@@ -56,29 +48,21 @@
             border-radius: 9999px;
             font-size: 0.75rem;
             font-weight: 600;
-            letter-spacing: 0.02em;
         }
         .badge-category { background: var(--primary-soft); color: var(--primary-dark); }
         .badge-original { background: #ecfdf5; color: #047857; }
         .badge-fork { background: #f1f5f9; color: #475569; }
         .badge-archived { background: #fef3c7; color: #b45309; }
+        .badge-monorepo { background: #f3e8ff; color: #6d28d9; }
+        .badge-docs { background: #e0f2fe; color: #0369a1; }
         h1 {
             color: var(--text-main);
             margin-bottom: 0.75rem;
             font-size: clamp(1.6rem, 3vw, 2.25rem);
             word-break: break-word;
         }
-        .description {
-            margin-bottom: 1.5rem;
-            color: var(--text-muted);
-            font-size: 1.075rem;
-        }
-        .topics {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            margin-bottom: 1.75rem;
-        }
+        .description { margin-bottom: 1.35rem; color: var(--text-muted); font-size: 1.075rem; }
+        .topics { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
         .topic-pill {
             background: #f1f5f9;
             color: #334155;
@@ -95,33 +79,148 @@
             background: var(--bg);
             border: 1px solid var(--border);
             border-radius: 0.5rem;
-            margin-bottom: 1.75rem;
+            margin-bottom: 1.5rem;
         }
         .meta-item { display: flex; flex-direction: column; }
         .meta-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; }
         .meta-value { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-top: 0.15rem; }
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
         .btn {
             display: inline-block;
-            padding: 0.65rem 1.25rem;
+            padding: 0.62rem 1.2rem;
             background-color: var(--primary);
             color: white;
             text-decoration: none;
             border-radius: 0.5rem;
             font-weight: 500;
+            font-size: 0.95rem;
             transition: background-color 0.2s;
         }
         .btn:hover { background-color: var(--primary-dark); }
-        .btn-outline {
-            background-color: transparent;
-            color: var(--primary);
-            border: 1px solid var(--primary);
-        }
+        .btn-outline { background-color: transparent; color: var(--primary); border: 1px solid var(--primary); }
         .btn-outline:hover { background-color: var(--primary); color: white; }
+        .btn-subtle { background-color: var(--bg); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-subtle:hover { border-color: var(--primary); color: var(--primary); }
+        .detail-section { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+        .detail-section h2.section-heading {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .sub-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.6rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .sub-card h3 { font-size: 1rem; color: var(--text-main); word-break: break-word; }
+        .sub-card h3 a { color: var(--text-main); text-decoration: none; }
+        .sub-card h3 a:hover { color: var(--primary); }
+        .sub-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--text-muted); }
+        .sub-desc { font-size: 0.88rem; color: var(--text-muted); flex-grow: 1; }
+        .sub-links { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.84rem; font-weight: 600; margin-top: 0.25rem; }
+        .sub-links a { color: var(--primary); text-decoration: none; }
+        .sub-links a:hover { text-decoration: underline; }
+        .sub-links a.link-demo { color: #047857; }
+        .links-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.65rem;
+        }
+        .resource-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0.95rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .resource-link:hover { border-color: var(--primary); color: var(--primary); }
+        .markdown-body { color: var(--text-main); font-size: 0.98rem; line-height: 1.7; overflow-wrap: anywhere; }
+        .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+            margin: 1.5rem 0 0.75rem;
+            line-height: 1.3;
+            color: var(--text-main);
+        }
+        .markdown-body h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+        .markdown-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+        .markdown-body h3 { font-size: 1.12rem; }
+        .markdown-body p { margin-bottom: 1rem; color: #334155; }
+        .markdown-body ul, .markdown-body ol { margin: 0 0 1rem 1.5rem; color: #334155; }
+        .markdown-body li { margin-bottom: 0.35rem; }
+        .markdown-body li.task-item { list-style: none; margin-left: -1.2rem; }
+        .markdown-body a { color: var(--primary); text-decoration: none; }
+        .markdown-body a:hover { text-decoration: underline; }
+        .markdown-body code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background: #f1f5f9;
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.3rem;
+            font-size: 0.88em;
+        }
+        .markdown-body pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin-bottom: 1.1rem;
+            font-size: 0.87rem;
+            line-height: 1.55;
+        }
+        .markdown-body pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
+        .markdown-body blockquote {
+            border-left: 4px solid var(--primary);
+            background: var(--primary-soft);
+            padding: 0.75rem 1rem;
+            border-radius: 0 0.4rem 0.4rem 0;
+            margin-bottom: 1rem;
+        }
+        .markdown-body blockquote p { margin-bottom: 0; color: #1e293b; }
+        .markdown-body img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 0.5rem 0; }
+        .markdown-body hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+        .table-wrap { overflow-x: auto; margin-bottom: 1.15rem; }
+        .markdown-body table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .markdown-body th, .markdown-body td {
+            border: 1px solid var(--border);
+            padding: 0.55rem 0.75rem;
+            text-align: left;
+        }
+        .markdown-body th { background: var(--bg); font-weight: 600; }
+        .doc-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding: 0.85rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+        }
+        .doc-nav-pill {
+            font-size: 0.82rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            color: var(--text-main);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+        }
+        .doc-nav-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
         .back-link {
             display: inline-block;
             margin-top: 2rem;
@@ -130,7 +229,10 @@
             font-weight: 500;
         }
         .back-link:hover { text-decoration: underline; }
-    </style>
+        @media (max-width: 640px) {
+            .container { padding: 1.35rem; }
+        }
+</style>
 </head>
 <body>
     <div class="container">
@@ -170,6 +272,145 @@
         <div class="actions">
             <a href="https://playground.sahajananddigital.in/" class="btn" target="_blank" rel="noopener noreferrer">Open Live Demo &nearr;</a><a href="https://github.com/sahajananddigital/static-wordpress-playground" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View Source on GitHub &nearr;</a>
         </div>
+        
+        
+        
+        <section id="links" class="detail-section">
+            <h2 class="section-heading">Project Links &amp; Resources</h2>
+            <div class="links-list"><a href="https://developer.wordpress.org/playground/" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Project Page</span><span>&nearr;</span></a><a href="https://playground.wordpress.net/" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Live demo</span><span>&nearr;</span></a><a href="https://wordpress.github.io/wordpress-playground/" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Documentation and API Reference</span><span>&nearr;</span></a><a href="https://github.com/WordPress/wordpress-playground" class="resource-link" target="_blank" rel="noopener noreferrer"><span>WordPress Playground</span><span>&nearr;</span></a><a href="https://github.com/akirk/awesome-wordpress-playground" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Awesome WordPress Playground</span><span>&nearr;</span></a><a href="https://developer.wordpress.org/playground/demo/" class="resource-link" target="_blank" rel="noopener noreferrer"><span>live demo</span><span>&nearr;</span></a><a href="https://www.npmjs.com/package/@wp-playground/cli" class="resource-link" target="_blank" rel="noopener noreferrer"><span>@wp-playground/cli</span><span>&nearr;</span></a><a href="https://github.com/WordPress/wordpress-playground/tree/trunk/packages/playground/cli#readme" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Playground CLI documentation</span><span>&nearr;</span></a><a href="https://github.com/WordPress/playground-tools" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Playground Tools</span><span>&nearr;</span></a><a href="https://github.com/WordPress/playground-tools/tree/trunk/packages/interactive-code-block/#readme" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Interactive Code Block for Gutenberg</span><span>&nearr;</span></a><a href="https://github.com/WordPress/playground-tools/tree/trunk/packages/vscode-extension/#readme" class="resource-link" target="_blank" rel="noopener noreferrer"><span>WordPress Playground for Visual Studio Code</span><span>&nearr;</span></a><a href="http://127.0.0.1:5400/" class="resource-link" target="_blank" rel="noopener noreferrer"><span>http://127.0.0.1:5400/</span><span>&nearr;</span></a><a href="https://developer.wordpress.org/playground/developers/architecture/wasm-php-compiling/#debug-builds" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Debug builds</span><span>&nearr;</span></a><a href="https://wordpress.github.io/wordpress-playground/docs/contributing/code" class="resource-link" target="_blank" rel="noopener noreferrer"><span>developer section</span><span>&nearr;</span></a><a href="https://wordpress.github.io/wordpress-playground/docs/contributing/documentation" class="resource-link" target="_blank" rel="noopener noreferrer"><span>documentation section</span><span>&nearr;</span></a><a href="https://wordpress.github.io/wordpress-playground/contributing/#triaging-issues" class="resource-link" target="_blank" rel="noopener noreferrer"><span>triage section</span><span>&nearr;</span></a></div>
+        </section>
+        
+        <section id="readme" class="detail-section">
+            <h2 class="section-heading">README</h2>
+            <article class="markdown-body"><h1 id="wordpress-playground-and-php-wasm-webassembly">WordPress Playground and PHP WASM (WebAssembly)</h1>
+<p><a href="https://github.com/sahajananddigital/static-wordpress-playground/actions/workflows/deploy-to-github-pages.yml" target="_blank" rel="noopener noreferrer"> TOK0 </a></p>
+<p><a href="https://developer.wordpress.org/playground/" target="_blank" rel="noopener noreferrer">Project Page</a> | <a href="https://playground.wordpress.net/" target="_blank" rel="noopener noreferrer">Live demo</a> | <a href="https://wordpress.github.io/wordpress-playground/" target="_blank" rel="noopener noreferrer">Documentation and API Reference</a></p>
+<p><a href="https://github.com/WordPress/wordpress-playground" target="_blank" rel="noopener noreferrer">WordPress Playground</a> is an experimental in-browser WordPress that runs without a PHP server thanks to the magic of WebAssembly.</p>
+<p><img src="https://raw.githubusercontent.com/wordpress/wordpress-playground/trunk/demo.png" alt="" loading="lazy"></p>
+<h2 id="why-is-wordpress-playground-useful">Why is WordPress Playground useful?</h2>
+<p>WordPress Playground exists to make WordPress instantly accessible for users, learners, extenders, and contributors by building foundational software tools developers can use to create interactive, zero-setup JavaScript applications with WordPress.</p>
+<p>Playground aims to facilitate:</p>
+<ul><li>Learning WordPress Through Exploration</li><li>Learning WordPress Development Through Writing Code</li><li>Instant access to the WordPress ecosystem</li></ul>
+<p>Learn more about the <a href="https://github.com/WordPress/wordpress-playground/issues/472" target="_blank" rel="noopener noreferrer">vision</a> and the <a href="https://github.com/WordPress/wordpress-playground/issues/525" target="_blank" rel="noopener noreferrer">roadmap</a>. You can also explore the community-maintained <a href="https://github.com/akirk/awesome-wordpress-playground" target="_blank" rel="noopener noreferrer">Awesome WordPress Playground</a> list for more resources, tools, and examples.</p>
+<h2 id="getting-started">Getting started</h2>
+<p>WordPress Playground has a <a href="https://developer.wordpress.org/playground/demo/" target="_blank" rel="noopener noreferrer">live demo</a> available.</p>
+<p>You can embed WordPress Playground in your project via an <code>&lt;iframe&gt;</code> – find out how in the <a href="https://wordpress.github.io/wordpress-playground/" target="_blank" rel="noopener noreferrer">documentation</a>. <strong>Note the embed is experimental and may break or change without warning.</strong></p>
+<p>You can connect to the Playground using the JavaScript client. Here&#x27;s an example of how to do it in the browser using an <code>iframe</code> HTML element and the <code>startPlaygroundWeb</code> function from the <code>@wp-playground/client</code> package.</p>
+<p><strong>index.html</strong>:</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;iframe id=&quot;wp-playground&quot; style=&quot;width: 1200px; height: 800px&quot;&gt;&lt;/iframe&gt;
+&lt;script type=&quot;module&quot;&gt;
+	import { startPlaygroundWeb } from &#x27;https://playground.wordpress.net/client/index.js&#x27;;
+
+	const client = await startPlaygroundWeb({
+		iframe: document.getElementById(&#x27;wp-playground&#x27;),
+		remoteUrl: `https://playground.wordpress.net/remote.html`,
+		blueprint: {
+			landingPage: &#x27;/wp-admin/&#x27;,
+			preferredVersions: {
+				php: &#x27;8.0&#x27;,
+				wp: &#x27;latest&#x27;,
+			},
+			steps: [
+				{
+					step: &#x27;login&#x27;,
+					username: &#x27;admin&#x27;,
+					password: &#x27;password&#x27;,
+				},
+				{
+					step: &#x27;installPlugin&#x27;,
+					pluginData: {
+						resource: &#x27;wordpress.org/plugins&#x27;,
+						slug: &#x27;friends&#x27;,
+					},
+				},
+			],
+		},
+	});
+
+	const response = await client.run({
+		// wp-load.php is only required if you want to interact with WordPress.
+		code: &#x27;&lt;?php require_once &quot;/wordpress/wp-load.php&quot;; $posts = get_posts(); echo &quot;Post Title: &quot; . $posts[0]-&gt;post_title;&#x27;,
+	});
+	console.log(response.text);
+&lt;/script&gt;</code></pre>
+<h2 id="the-playground-cli">The Playground CLI</h2>
+<p>For local development and testing, WordPress Playground offers a command-line interface (CLI) tool: <a href="https://www.npmjs.com/package/@wp-playground/cli" target="_blank" rel="noopener noreferrer"> TOK0 </a>. This powerful tool simplifies setting up a local WordPress environment, leveraging the capabilities of WordPress Playground to create zero-setup instances. It&#x27;s useful for developers, as it allows you to quickly spin up a WordPress site directly in your project directory without complex server configurations, and even switch PHP and WordPress versions with simple flags.</p>
+<p>The best part? You can run it directly using <code>npx</code>, Node.js&#x27;s package runner. To get started, navigate to your plugin or theme directory and run:</p>
+<pre><code class="language-bash">cd my-plugin-or-theme-directory
+npx @wp-playground/cli server --auto-mount</code></pre>
+<p>The <code>--auto-mount</code> flag detects if your project is a plugin or theme, mounting it automatically into the virtual WordPress environment. This provides an instant, isolated WordPress instance for testing your code. For more advanced usage, including manual mounting options and blueprint integration, refer to the <a href="https://github.com/WordPress/wordpress-playground/tree/trunk/packages/playground/cli#readme" target="_blank" rel="noopener noreferrer">Playground CLI documentation</a>.</p>
+<h2 id="wordpress-playground-tools">WordPress Playground Tools</h2>
+<p>WordPress <a href="https://github.com/WordPress/playground-tools" target="_blank" rel="noopener noreferrer">Playground Tools</a> are independent applications built on top of WordPress Playground. They are located in a different repository: <a href="https://github.com/WordPress/playground-tools" target="_blank" rel="noopener noreferrer">WordPress/playground-tools</a>.</p>
+<p>These tools include:</p>
+<ul><li><a href="https://github.com/WordPress/playground-tools/tree/trunk/packages/interactive-code-block/#readme" target="_blank" rel="noopener noreferrer">Interactive Code Block for Gutenberg</a></li><li><a href="https://github.com/WordPress/playground-tools/tree/trunk/packages/vscode-extension/#readme" target="_blank" rel="noopener noreferrer">WordPress Playground for Visual Studio Code</a></li></ul>
+<h2 id="cloning-wordpress-playground-repo">Cloning WordPress Playground repo</h2>
+<p>The vanilla <code>git clone</code> command will take ages. Here&#x27;s a faster alternative that will only pull the latest revision of the trunk branch:</p>
+<pre><code>git clone -b trunk --single-branch --depth 1 --recurse-submodules https://github.com/WordPress/wordpress-playground.git</code></pre>
+<h2 id="running-wordpress-playground-locally">Running WordPress Playground locally</h2>
+<p>You also can run WordPress Playground locally as follows:</p>
+<pre><code class="language-bash">git clone -b trunk --single-branch --depth 1 --recurse-submodules https://github.com/WordPress/wordpress-playground.git
+cd wordpress-playground
+npm install
+npm run dev</code></pre>
+<p>A browser should open and take you to your very own client-side WordPress at <a href="http://127.0.0.1:5400/" target="_blank" rel="noopener noreferrer">http://127.0.0.1:5400/</a>!</p>
+<p>Any changes you make to <code>.ts</code> files will be live-reloaded. Changes to <code>Dockerfile</code> require a full rebuild.</p>
+<p>From here, the <a href="https://wordpress.github.io/wordpress-playground/" target="_blank" rel="noopener noreferrer">documentation</a> will help you learn how WordPress Playground works and how to use it to build amazing things!</p>
+<p>And here are a few more interesting CLI commands you can run in this repo:</p>
+<pre><code class="language-bash"># Build and run PHP.wasm CLI
+npx nx start php-wasm-cli
+
+# Build latest WordPress releases
+npx nx bundle-wordpress:all playground-wordpress-builds
+
+# Recompile PHP 7.0 - 8.4 releases to .wasm for web
+npx nx recompile-php:all php-wasm-web
+
+# Recompile PHP 7.0 - 8.4 releases to .wasm for node
+npx nx recompile-php:all php-wasm-node
+
+## Recompile with DWARF debug info for debugging
+npx nx recompile-php:all php-wasm-node --WITH_DEBUG=yes
+
+## Recompile with source maps for debugging
+npx nx recompile-php:all php-wasm-node --WITH_SOURCEMAPS=yes
+
+# Builds the documentation site
+npx nx build docs-site
+
+# Builds the Playground Client npm package
+npx nx build playground-client
+
+# Bonus: Run PHP.wasm in your local CLI:
+npx @php-wasm/cli -v
+PHP=7.4 npx @php-wasm/cli -v
+npx @php-wasm/cli phpcbf</code></pre>
+<p>For debug build examples and an explanation of the Emscripten flags, see <a href="https://developer.wordpress.org/playground/developers/architecture/wasm-php-compiling/#debug-builds" target="_blank" rel="noopener noreferrer">Debug builds</a>.</p>
+<h3 id="test-offline-support">Test offline support</h3>
+<p>To test the offline support you need to build the website and run a local server:</p>
+<pre><code class="language-bash">PLAYGROUND_URL=http://localhost:9999 npx nx run playground-website:build:wasm-wordpress-net</code></pre>
+<p>Then you can run a local server:</p>
+<pre><code class="language-bash">php -S localhost:9999 -t dist/packages/playground/wasm-wordpress-net</code></pre>
+<p>or using Docker:</p>
+<pre><code class="language-bash">docker run --rm -p 9999:80 -v $(pwd)/dist/packages/playground/wasm-wordpress-net:/usr/share/nginx/html:ro nginx:alpine</code></pre>
+<h4 id="using-the-browser-to-test-the-offline-support">Using the browser to test the offline support</h4>
+<ol><li>Open the browser and go to <code>http://localhost:9999</code>.</li><li>Open the browser&#x27;s developer tools.</li><li>Go to the &quot;Network&quot; tab.</li><li>Select &quot;Offline&quot; in the throttling dropdown menu.</li><li>Refresh the page.</li></ol>
+<h2 id="how-can-i-contribute">How can I contribute?</h2>
+<p>WordPress Playground is an open-source project and welcomes all contributors from code to design, and from documentation to triage. If the feature you need is missing, you are more than welcome to start a discussion, open an issue, and even propose a Pull Request to implement it.</p>
+<p>Here are a few quickstart guides to get you started:</p>
+<ul><li>Code contributions – see the <a href="https://wordpress.github.io/wordpress-playground/docs/contributing/code" target="_blank" rel="noopener noreferrer">developer section</a>.</li><li>Documentation – see the <a href="https://wordpress.github.io/wordpress-playground/docs/contributing/documentation" target="_blank" rel="noopener noreferrer">documentation section</a>.</li><li>Triage – see the <a href="https://wordpress.github.io/wordpress-playground/contributing/#triaging-issues" target="_blank" rel="noopener noreferrer">triage section</a>.</li><li>Contributions to translations – see the <a href="https://wordpress.github.io/wordpress-playground/contributing/translations" target="_blank" rel="noopener noreferrer">translations section</a>.</li><li>Reporting bugs – open an <a href="https://github.com/WordPress/wordpress-playground/issues/new" target="_blank" rel="noopener noreferrer">issue</a> in the repository.</li><li>Ideas, designs or anything else – open a <a href="https://github.com/WordPress/wordpress-playground/discussions" target="_blank" rel="noopener noreferrer">GitHub discussion</a> and let&#x27;s talk!</li></ul>
+<h2 id="wordcamp-contributor-day">WordCamp Contributor Day</h2>
+<p>If you&#x27;re participating in a WordCamp Contributor Day, you can use the following instructions to get started: <a href="https://wordpress.github.io/wordpress-playground/contributing/contributor-day/" target="_blank" rel="noopener noreferrer">WordCamp Contributor Day</a>.</p>
+<h2 id="backwards-compatibility">Backwards compatibility</h2>
+<p>This experimental software may break or change without a warning. Releasing a stable API is an important future milestone that will be reached once the codebase is mature enough.</p>
+<h2 id="prior-art">Prior art</h2>
+<p>WordPress Playground forked the original PHP to WebAssembly build published in <a href="https://github.com/oraoto/pib," target="_blank" rel="noopener noreferrer">https://github.com/oraoto/pib,</a> and modified later in <a href="https://github.com/seanmorris/php-wasm." target="_blank" rel="noopener noreferrer">https://github.com/seanmorris/php-wasm.</a></p>
+<p>Another strong inspiration was the <a href="https://seanmorris.github.io/php-wasm/?autorun=0&amp;persist=0&amp;single-expression=0&amp;code=%253C%253Fphp%250Aini_set%28%27session.save_path%27%252C%2520%27%252Fhome%252Fweb_user%27%29%253B%250A%250A%2524stdErr%2520%253D%2520fopen%28%27php%253A%252F%252Fstderr%27%252C%2520%27w%27%29%253B%250A%2524errors%2520%253D%2520%255B%255D%253B%250A%250Aregister_shutdown_function%28function%28%29%2520use%28%2524stdErr%252C%2520%2526%2524errors%29%257B%250A%2520%2520%2520%2520fwrite%28%2524stdErr%252C%2520json_encode%28%255B%27session_id%27%2520%253D%253E%2520session_id%28%29%255D%29%2520.%2520%2522%255Cn%2522%29%253B%250A%2520%2520%2520%2520fwrite%28%2524stdErr%252C%2520json_encode%28%255B%27headers%27%253D%253Eheaders_list%28%29%255D%29%2520.%2520%2522%255Cn%2522%29%253B%250A%2520%2520%2520%2520fwrite%28%2524stdErr%252C%2520json_encode%28%255B%27errors%27%2520%253D%253E%2520error_get_last%28%29%255D%29%2520.%2520%2522%255Cn%2522%29%253B%250A%257D%29%253B%250A%250Aset_error_handler%28function%28...%2524args%29%2520use%28%2524stdErr%252C%2520%2526%2524errors%29%257B%250A%2509fwrite%28%2524stdErr%252C%2520print_r%28%2524args%252C1%29%29%253B%250A%257D%29%253B%250A%250A%2524docroot%2520%253D%2520%27%252Fpreload%252Fdrupal-7.59%27%253B%250A%2524path%2520%2520%2520%2520%253D%2520%27%252F%27%253B%250A%2524script%2520%2520%253D%2520%27index.php%27%253B%250A%250A%2524_SERVER%255B%27REQUEST_URI%27%255D%2520%2520%2520%2520%2520%253D%2520%2524docroot%2520.%2520%2524path%253B%250A%2524_SERVER%255B%27REMOTE_ADDR%27%255D%2520%2520%2520%2520%2520%253D%2520%27127.0.0.1%27%253B%250A%2524_SERVER%255B%27SERVER_NAME%27%255D%2520%2520%2520%2520%2520%253D%2520%27localhost%27%253B%250A%2524_SERVER%255B%27SERVER_PORT%27%255D%2520%2520%2520%2520%2520%253D%25203333%253B%250A%2524_SERVER%255B%27REQUEST_METHOD%27%255D%2520%2520%253D%2520%27GET%27%253B%250A%2524_SERVER%255B%27SCRIPT_FILENAME%27%255D%2520%253D%2520%2524docroot%2520.%2520%27%252F%27%2520.%2520%2524script%253B%250A%2524_SERVER%255B%27SCRIPT_NAME%27%255D%2520%2520%2520%2520%2520%253D%2520%2524docroot%2520.%2520%27%252F%27%2520.%2520%2524script%253B%250A%2524_SERVER%255B%27PHP_SELF%27%255D%2520%2520%2520%2520%2520%2520%2520%2520%253D%2520%2524docroot%2520.%2520%27%252F%27%2520.%2520%2524script%253B%250A%250Achdir%28%2524docroot%29%253B%250A%250Aob_start%28%29%253B%250A%250Adefine%28%27DRUPAL_ROOT%27%252C%2520getcwd%28%29%29%253B%250A%250Arequire_once%2520DRUPAL_ROOT%2520.%2520%27%252Fincludes%252Fbootstrap.inc%27%253B%250Adrupal_bootstrap%28DRUPAL_BOOTSTRAP_FULL%29%253B%250A%250A%2524uid%2520%2520%2520%2520%2520%253D%25201%253B%250A%2524user%2520%2520%2520%2520%253D%2520user_load%28%2524uid%29%253B%250A%2524account%2520%253D%2520array%28%27uid%27%2520%253D%253E%2520%2524user-%253Euid%29%253B%250Auser_login_submit%28array%28%29%252C%2520%2524account%29%253B%250A%250A%2524itemPath%2520%253D%2520%2524path%253B%250A%2524itemPath%2520%253D%2520preg_replace%28%27%252F%255E%255C%255C%252Fpreload%252F%27%252C%2520%27%27%252C%2520%2524itemPath%29%253B%250A%2524itemPath%2520%253D%2520preg_replace%28%27%252F%255E%255C%255C%252Fdrupal-7.59%252F%27%252C%2520%27%27%252C%2520%2524itemPath%29%253B%250A%2524itemPath%2520%253D%2520preg_replace%28%27%252F%255E%255C%252F%252F%27%252C%2520%27%27%252C%2520%2524itemPath%29%253B%250A%250Aif%28%2524itemPath%29%250A%257B%250A%2520%2520%2520%2520%250A%2520%2520%2520%2520%2524router_item%2520%253D%2520menu_get_item%28%2524itemPath%29%253B%250A%2520%2520%2520%2520%2524router_item%255B%27access_callback%27%255D%2520%253D%2520true%253B%250A%2520%2520%2520%2520%2524router_item%255B%27access%27%255D%2520%253D%2520true%253B%250A%2520%2520%2520%2520%250A%2520%2520%2520%2520if%2520%28%2524router_item%255B%27include_file%27%255D%29%2520%257B%250A%2520%2520%2520%2520%2520%2520require_once%2520DRUPAL_ROOT%2520.%2520%27%252F%27%2520.%2520%2524router_item%255B%27include_file%27%255D%253B%250A%2520%2520%2520%2520%257D%250A%2520%2520%2520%2520%250A%2520%2520%2520%2520%2524page_callback_result%2520%253D%2520call_user_func_array%28%2524router_item%255B%27page_callback%27%255D%252C%2520unserialize%28%2524router_item%255B%27page_arguments%27%255D%29%29%253B%250A%2520%2520%2520%2520%250A%2520%2520%2520%2520drupal_deliver_page%28%2524page_callback_result%29%253B%250A%257D%250Aelse%250A%257B%250A%2520%2520%2520%2520menu_execute_active_handler%28%29%253B%250A%257D&amp;render-as=html" target="_blank" rel="noopener noreferrer">Drupal in the browser demo</a> which proved you can run non-trivial PHP software in the browser.</p>
+<p>A worthy mention is Wasm Labs’s closed-source <a href="https://wordpress.wasmlabs.dev/" target="_blank" rel="noopener noreferrer">WordPress in the browser</a> shared before this project was first published. There is no public repository available, but their <a href="https://wasmlabs.dev/articles/wordpress-in-the-browser/" target="_blank" rel="noopener noreferrer">technical overview</a> gives a breakdown of the technical decisions that project took. WordPress Playground draws inspiration from the same PHP in the browser projects and makes similar technical choices.</p>
+<h2 id="governance">Governance</h2>
+<p><a href="https://github.com/WordPress/wordpress-playground" target="_blank" rel="noopener noreferrer">WordPress Playground</a> is a WordPress.org project started and led by <a href="https://github.com/adamziel" target="_blank" rel="noopener noreferrer">Adam Zielinski</a>.</p>
+<p><a href="https://github.com/WordPress/playground-tools" target="_blank" rel="noopener noreferrer">Playground tools</a> like the interactive code block are maintained by their authors in the <a href="https://github.com/WordPress/playground-tools" target="_blank" rel="noopener noreferrer">playground-tools monorepo</a>.</p></article>
+        </section>
         <a href="../../index.html" class="back-link">&larr; Back to Portfolio</a>
     </div>
 </body>

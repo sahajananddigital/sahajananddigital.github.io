@@ -20,11 +20,11 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg);
             color: var(--text-main);
-            line-height: 1.6;
-            padding: 2rem 1rem;
+            line-height: 1.65;
+            padding: 2rem 1rem 4rem;
         }
         .container {
-            max-width: 820px;
+            max-width: 980px;
             margin: 0 auto;
             background: var(--card-bg);
             padding: 2.25rem;
@@ -36,19 +36,11 @@
             font-size: 0.875rem;
             color: var(--text-muted);
             margin-bottom: 1.25rem;
+            word-break: break-word;
         }
-        .breadcrumb a {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 500;
-        }
+        .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 500; }
         .breadcrumb a:hover { text-decoration: underline; }
-        .badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 0.85rem;
-        }
+        .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
         .badge {
             display: inline-flex;
             align-items: center;
@@ -56,29 +48,21 @@
             border-radius: 9999px;
             font-size: 0.75rem;
             font-weight: 600;
-            letter-spacing: 0.02em;
         }
         .badge-category { background: var(--primary-soft); color: var(--primary-dark); }
         .badge-original { background: #ecfdf5; color: #047857; }
         .badge-fork { background: #f1f5f9; color: #475569; }
         .badge-archived { background: #fef3c7; color: #b45309; }
+        .badge-monorepo { background: #f3e8ff; color: #6d28d9; }
+        .badge-docs { background: #e0f2fe; color: #0369a1; }
         h1 {
             color: var(--text-main);
             margin-bottom: 0.75rem;
             font-size: clamp(1.6rem, 3vw, 2.25rem);
             word-break: break-word;
         }
-        .description {
-            margin-bottom: 1.5rem;
-            color: var(--text-muted);
-            font-size: 1.075rem;
-        }
-        .topics {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            margin-bottom: 1.75rem;
-        }
+        .description { margin-bottom: 1.35rem; color: var(--text-muted); font-size: 1.075rem; }
+        .topics { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
         .topic-pill {
             background: #f1f5f9;
             color: #334155;
@@ -95,33 +79,148 @@
             background: var(--bg);
             border: 1px solid var(--border);
             border-radius: 0.5rem;
-            margin-bottom: 1.75rem;
+            margin-bottom: 1.5rem;
         }
         .meta-item { display: flex; flex-direction: column; }
         .meta-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; }
         .meta-value { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-top: 0.15rem; }
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
         .btn {
             display: inline-block;
-            padding: 0.65rem 1.25rem;
+            padding: 0.62rem 1.2rem;
             background-color: var(--primary);
             color: white;
             text-decoration: none;
             border-radius: 0.5rem;
             font-weight: 500;
+            font-size: 0.95rem;
             transition: background-color 0.2s;
         }
         .btn:hover { background-color: var(--primary-dark); }
-        .btn-outline {
-            background-color: transparent;
-            color: var(--primary);
-            border: 1px solid var(--primary);
-        }
+        .btn-outline { background-color: transparent; color: var(--primary); border: 1px solid var(--primary); }
         .btn-outline:hover { background-color: var(--primary); color: white; }
+        .btn-subtle { background-color: var(--bg); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-subtle:hover { border-color: var(--primary); color: var(--primary); }
+        .detail-section { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+        .detail-section h2.section-heading {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .sub-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.6rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .sub-card h3 { font-size: 1rem; color: var(--text-main); word-break: break-word; }
+        .sub-card h3 a { color: var(--text-main); text-decoration: none; }
+        .sub-card h3 a:hover { color: var(--primary); }
+        .sub-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--text-muted); }
+        .sub-desc { font-size: 0.88rem; color: var(--text-muted); flex-grow: 1; }
+        .sub-links { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.84rem; font-weight: 600; margin-top: 0.25rem; }
+        .sub-links a { color: var(--primary); text-decoration: none; }
+        .sub-links a:hover { text-decoration: underline; }
+        .sub-links a.link-demo { color: #047857; }
+        .links-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.65rem;
+        }
+        .resource-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0.95rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .resource-link:hover { border-color: var(--primary); color: var(--primary); }
+        .markdown-body { color: var(--text-main); font-size: 0.98rem; line-height: 1.7; overflow-wrap: anywhere; }
+        .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+            margin: 1.5rem 0 0.75rem;
+            line-height: 1.3;
+            color: var(--text-main);
+        }
+        .markdown-body h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+        .markdown-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+        .markdown-body h3 { font-size: 1.12rem; }
+        .markdown-body p { margin-bottom: 1rem; color: #334155; }
+        .markdown-body ul, .markdown-body ol { margin: 0 0 1rem 1.5rem; color: #334155; }
+        .markdown-body li { margin-bottom: 0.35rem; }
+        .markdown-body li.task-item { list-style: none; margin-left: -1.2rem; }
+        .markdown-body a { color: var(--primary); text-decoration: none; }
+        .markdown-body a:hover { text-decoration: underline; }
+        .markdown-body code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background: #f1f5f9;
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.3rem;
+            font-size: 0.88em;
+        }
+        .markdown-body pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin-bottom: 1.1rem;
+            font-size: 0.87rem;
+            line-height: 1.55;
+        }
+        .markdown-body pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
+        .markdown-body blockquote {
+            border-left: 4px solid var(--primary);
+            background: var(--primary-soft);
+            padding: 0.75rem 1rem;
+            border-radius: 0 0.4rem 0.4rem 0;
+            margin-bottom: 1rem;
+        }
+        .markdown-body blockquote p { margin-bottom: 0; color: #1e293b; }
+        .markdown-body img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 0.5rem 0; }
+        .markdown-body hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+        .table-wrap { overflow-x: auto; margin-bottom: 1.15rem; }
+        .markdown-body table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .markdown-body th, .markdown-body td {
+            border: 1px solid var(--border);
+            padding: 0.55rem 0.75rem;
+            text-align: left;
+        }
+        .markdown-body th { background: var(--bg); font-weight: 600; }
+        .doc-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding: 0.85rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+        }
+        .doc-nav-pill {
+            font-size: 0.82rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            color: var(--text-main);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+        }
+        .doc-nav-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
         .back-link {
             display: inline-block;
             margin-top: 2rem;
@@ -130,7 +229,10 @@
             font-weight: 500;
         }
         .back-link:hover { text-decoration: underline; }
-    </style>
+        @media (max-width: 640px) {
+            .container { padding: 1.35rem; }
+        }
+</style>
 </head>
 <body>
     <div class="container">
@@ -170,6 +272,82 @@
         <div class="actions">
             <a href="https://frappe.io/books" class="btn" target="_blank" rel="noopener noreferrer">Open Live Demo &nearr;</a><a href="https://github.com/sahajananddigital/books" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View Source on GitHub &nearr;</a>
         </div>
+        
+        
+        
+        <section id="links" class="detail-section">
+            <h2 class="section-heading">Project Links &amp; Resources</h2>
+            <div class="links-list"><a href="https://github.com/frappe/frappe-books" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Frappe Books</span><span>&nearr;</span></a><a href="https://github.com/nvm-sh/nvm#installing-and-updating" class="resource-link" target="_blank" rel="noopener noreferrer"><span>nvm</span><span>&nearr;</span></a><a href="https://classic.yarnpkg.com/lang/en/docs/install/#mac-stable" class="resource-link" target="_blank" rel="noopener noreferrer"><span>yarn</span><span>&nearr;</span></a><a href="https://www.electronjs.org/docs/latest/tutorial/debugging-main-process#external-debuggers" class="resource-link" target="_blank" rel="noopener noreferrer"><span>here</span><span>&nearr;</span></a><a href="https://www.electron.build/cli" class="resource-link" target="_blank" rel="noopener noreferrer"><span>electron.build/cli</span><span>&nearr;</span></a><a href="https://github.com/frappe/books/blob/master/.github/CONTRIBUTING.md" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Contribution Guidelines</span><span>&nearr;</span></a><a href="https://github.com/frappe/books/wiki/Contributing-Translations" class="resource-link" target="_blank" rel="noopener noreferrer"><span>contributing translations</span><span>&nearr;</span></a><a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork" class="resource-link" target="_blank" rel="noopener noreferrer"><span>see how to</span><span>&nearr;</span></a><a href="https://github.com/taha2002" class="resource-link" target="_blank" rel="noopener noreferrer"><span>taha2002</span><span>&nearr;</span></a><a href="https://github.com/xoniks" class="resource-link" target="_blank" rel="noopener noreferrer"><span>xoniks</span><span>&nearr;</span></a><a href="https://github.com/wcxu21" class="resource-link" target="_blank" rel="noopener noreferrer"><span>wcxu21</span><span>&nearr;</span></a><a href="https://github.com/ethandengs" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Ethan Deng</span><span>&nearr;</span></a><a href="https://github.com/slang123" class="resource-link" target="_blank" rel="noopener noreferrer"><span>Tummas Joensen</span><span>&nearr;</span></a><a href="https://github.com/RijckAlex" class="resource-link" target="_blank" rel="noopener noreferrer"><span>RijckAlex</span><span>&nearr;</span></a><a href="https://www.deepl.com/" class="resource-link" target="_blank" rel="noopener noreferrer"><span>DeepL</span><span>&nearr;</span></a><a href="https://github.com/dhruvilxcode" class="resource-link" target="_blank" rel="noopener noreferrer"><span>dhruvilxcode</span><span>&nearr;</span></a></div>
+        </section>
+        
+        <section id="readme" class="detail-section">
+            <h2 class="section-heading">README</h2>
+            <article class="markdown-body"><blockquote><p>[!IMPORTANT] <strong>This repo, Electron/Vue variant of Books has reached its end of life and is superseded by <a href="https://github.com/frappe/frappe-books" target="_blank" rel="noopener noreferrer">Frappe Books</a>.</strong> <a href="https://github.com/frappe/books/issues/1566" target="_blank" rel="noopener noreferrer">Read more</a></p></blockquote>
+<p>&lt;div align=&quot;center&quot; markdown=&quot;1&quot;&gt; &lt;br/&gt;</p>
+<p>&lt;img src=&quot;https://frappe.io/files/books.png&quot; alt=&quot;Frappe Books logo&quot; width=&quot;80&quot;/&gt;</p>
+<p>&lt;br/&gt;</p>
+<p>&lt;h1&gt;Frappe Books&lt;/h1&gt;</p>
+<p><strong>Modern Accounting Made Simple</strong></p>
+<p><a href="https://github.com/frappe/books/releases" target="_blank" rel="noopener noreferrer"> TOK0 </a> <img src="https://img.shields.io/badge/platform-mac%2C%20windows%2C%20linux-yellowgreen" alt="Platforms" loading="lazy"> <a href="https://github.com/frappe/books/actions/workflows/publish.yml" target="_blank" rel="noopener noreferrer"> TOK2 </a></p>
+<p>&lt;/div&gt;</p>
+<p>&lt;div align=&quot;center&quot;&gt; &lt;img src=&quot;https://user-images.githubusercontent.com/29507195/207267857-4ae48890-3fb2-4046-80cf-3256b46c72a0.png&quot; alt=&quot;Frappe Books Preview&quot;/&gt; &lt;/div&gt; &lt;br /&gt; &lt;div align=&quot;center&quot;&gt; &lt;a href=&quot;https://frappe.io/books&quot;&gt;Website&lt;/a&gt; - &lt;a href=&quot;https://docs.frappe.io/books&quot;&gt;Documentation&lt;/a&gt; &lt;/div&gt;</p>
+<h2 id="frappe-books">Frappe Books</h2>
+<p>Frappe Books is an open-source accounting software aimed at simplifying financial management for businesses. With its clean and user-friendly interface, it streamlines accounting tasks for small and medium-sized enterprises, offering a seamless solution for modern businesses to manage their finances with ease.</p>
+<p>&lt;details&gt; &lt;summary&gt;Screenshots&lt;/summary&gt; &lt;br/&gt; &lt;img  alt=&quot;Pos&quot; src=&quot;https://github.com/user-attachments/assets/f75116b4-cf5f-45ee-9927-ba380fa56a46&quot; /&gt; &lt;br/&gt;&lt;br/&gt; &lt;img  alt=&quot;General Ledger&quot; src=&quot;https://github.com/user-attachments/assets/58d8bcdf-1576-4008-b010-7054fb64a12d&quot; /&gt; &lt;br/&gt;&lt;br/&gt; &lt;img  alt=&quot;Profit and Loss&quot; src=&quot;https://github.com/user-attachments/assets/11bd67d1-d808-496b-ac4d-ef68c18b9419&quot; /&gt;</p>
+<p>&lt;/details&gt;</p>
+<h3 id="motivation">Motivation</h3>
+<p>Frappe Books addresses a market gap where small businesses face expensive, complex accounting tools. It offers an intuitive, open-source solution that combines simplicity with essential features, empowering businesses to manage finances effectively—even offline.</p>
+<h3 id="key-features">Key Features</h3>
+<ul><li><strong>Dashboard</strong>: Provides an overview of key financial data and performance metrics.</li><li><strong>Point of Sale</strong>: Simplifies retail transactions with an integrated POS system for easy sales processing.</li><li><strong>Works Offline</strong>: Enables users to continue working without an internet connection and sync later.</li><li><strong>Double-entry accounting</strong>: Ensures accurate financial tracking by recording each transaction in two accounts.</li><li><strong>Entries</strong></li><li><strong>Invoicing</strong>: Allows businesses to create and manage professional invoices effortlessly.</li><li><strong>Billing</strong>: Billing processes by generating bills and tracking payments.</li><li><strong>Payments</strong>: Records and tracks payments received and made.</li><li><strong>Journal Entries</strong>: Records financial transactions in the general ledger with detailed notes and adjustments.</li><li><strong>Financial Reports</strong></li><li><strong>General Ledger</strong>: Centralized record of all financial transactions, providing a comprehensive view of accounts.</li><li><strong>Profit and Loss Statement</strong>: Summarizes revenues, costs, and expenses to show business profitability.</li><li><strong>Balance Sheet</strong>: Displays a company’s assets, liabilities, and equity at a specific point in time.</li><li><strong>Trial Balance</strong>: Verifies the accuracy of accounting records by ensuring that debits and credits are balanced.</li></ul>
+<p>&lt;br/&gt;</p>
+<h3 id="under-the-hood">Under the Hood</h3>
+<ul><li><strong>Vue.js</strong>: In Frappe Books, Vue.js powers the front-end, enabling a reactive and component-based UI. It ensures seamless interactions and dynamic updates, giving users a modern, responsive experience.</li></ul>
+<ul><li><strong>Electron</strong>: Electron is used to package Frappe Books as a standalone desktop application, allowing it to run offline and provide a native-like experience across Windows, macOS, and Linux.</li></ul>
+<ul><li><strong>SQLite</strong>: Frappe Books uses SQLite as its local database. All financial data, transactions, and configurations are stored securely in an SQLite file on the user&#x27;s machine.</li></ul>
+<h2 id="production-setup">Production Setup</h2>
+<h3 id="manual">Manual</h3>
+<p>Download and install the latest release for your platform from the <a href="https://github.com/frappe/books/releases" target="_blank" rel="noopener noreferrer">releases page</a> .</p>
+<h3 id="using-homebrew-for-macos-and-linux">Using Homebrew (for MacOS and Linux)</h3>
+<pre><code class="language-zsh">brew install --cask frappe-books</code></pre>
+<h3 id="via-flatpak-linux">Via Flatpak (Linux)</h3>
+<p>&lt;a href=&#x27;https://flathub.org/apps/io.frappe.books&#x27;&gt; &lt;img width=&#x27;120&#x27; alt=&#x27;Get it on Flathub&#x27; src=&#x27;https://flathub.org/api/badge?locale=en&#x27;/&gt; &lt;/a&gt;</p>
+<h2 id="development-setup">Development Setup</h2>
+<h3 id="pre-requisites">Pre-requisites</h3>
+<p>To get the dev environment up and running you need to first set up Node.js <code>v20.18.1</code> and npm. For this, we suggest using <a href="https://github.com/nvm-sh/nvm#installing-and-updating" target="_blank" rel="noopener noreferrer">nvm</a>.</p>
+<p>Next, you will need to install <a href="https://classic.yarnpkg.com/lang/en/docs/install/#mac-stable" target="_blank" rel="noopener noreferrer">yarn</a>.</p>
+<h3 id="clone-and-run">Clone and Run</h3>
+<p>Once you are through the Pre-requisites, you can run the following commands to setup Frappe Books for development and building:</p>
+<pre><code class="language-bash"># clone the repository
+git clone https://github.com/frappe/books.git
+
+# change directory
+cd books
+
+# install dependencies
+yarn</code></pre>
+<p>To run Frappe Books in development mode (with hot reload, etc):</p>
+<pre><code class="language-bash"># start the electron app
+yarn dev</code></pre>
+<p><strong>Note: First Boot</strong></p>
+<p>When you run <code>yarn dev</code> electron will run immediately but the UI will take a couple of seconds to render this because of how dev mode works. Each file is individually served by the dev server. And there are many files that have to be sent.</p>
+<p><strong>Note: Debug Electron Main Process</strong></p>
+<p>When in dev mode electron runs with the <code>--inspect</code> flag which allows an external debugger to connect to port 5858. You can use chrome for this by visiting <code>chrome://inspect</code> while Frappe Books is running in dev mode.</p>
+<p>See more <a href="https://www.electronjs.org/docs/latest/tutorial/debugging-main-process#external-debuggers" target="_blank" rel="noopener noreferrer">here</a>.</p>
+<h4 id="build">Build</h4>
+<p>To build Frappe Books and create an installer:</p>
+<pre><code class="language-bash"># start the electron app
+yarn build</code></pre>
+<p><strong>Note: Build Target</strong> By default the above command will build for your computer&#x27;s operating system and architecture. To build for other environments (example: for linux from a windows computer) check the _Building_ section at <a href="https://www.electron.build/cli" target="_blank" rel="noopener noreferrer">electron.build/cli</a>.</p>
+<p>So to build for linux you could use the <code>--linux</code> flag like so: <code>yarn build --linux</code>.</p>
+<h2 id="want-to-just-try-out-or-contribute">Want to Just Try Out or Contribute?</h2>
+<p>If you want to contribute to Frappe Books, please check our <a href="https://github.com/frappe/books/blob/master/.github/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribution Guidelines</a>. There are many ways you can contribute even if you don&#x27;t code:</p>
+<ol><li>If you find any issues, no matter how small (even typos), you can <a href="https://github.com/frappe/books/issues/new" target="_blank" rel="noopener noreferrer">raise an issue</a> to inform us.</li><li>You can help us with language support by <a href="https://github.com/frappe/books/wiki/Contributing-Translations" target="_blank" rel="noopener noreferrer">contributing translations</a>.</li><li>If you&#x27;re an ardent user you can tell us what you would like to see.</li><li>If you have accounting requirements, you can become an ardent user. 🙂</li></ol>
+<p>If you want to contribute code then you can fork this repo, make changes and raise a PR. (<a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork" target="_blank" rel="noopener noreferrer">see how to</a>)</p>
+<h2 id="translation-contributors">Translation Contributors</h2>
+<div class="table-wrap"><table><thead><tr><th>Language</th><th>Contributors</th></tr></thead><tbody><tr><td>Arabic</td><td><a href="https://github.com/taha2002" target="_blank" rel="noopener noreferrer">taha2002</a>, <a href="https://github.com/faridget" target="_blank" rel="noopener noreferrer">Faridget</a>, <a href="https://github.com/osama1998H" target="_blank" rel="noopener noreferrer">Osama Muhammed</a></td></tr><tr><td>Albanian</td><td><a href="https://github.com/xoniks" target="_blank" rel="noopener noreferrer">xoniks</a></td></tr><tr><td>Catalan</td><td>Dídac E. Jiménez</td></tr><tr><td>Chinese - Simplified</td><td><a href="https://github.com/wcxu21" target="_blank" rel="noopener noreferrer">wcxu21</a>, <a href="https://github.com/wolone" target="_blank" rel="noopener noreferrer">wolone</a>, <a href="https://github.com/winkidney" target="_blank" rel="noopener noreferrer">Ji Qu</a></td></tr><tr><td>Chinese - Traditional</td><td><a href="https://github.com/ethandengs" target="_blank" rel="noopener noreferrer">Ethan Deng</a></td></tr><tr><td>Danish</td><td><a href="https://github.com/slang123" target="_blank" rel="noopener noreferrer">Tummas Joensen</a></td></tr><tr><td>Dutch</td><td><a href="https://github.com/RijckAlex" target="_blank" rel="noopener noreferrer">RijckAlex</a>, <a href="https://github.com/stxm" target="_blank" rel="noopener noreferrer">Stan M</a></td></tr><tr><td>French</td><td><a href="https://www.deepl.com/" target="_blank" rel="noopener noreferrer">DeepL</a>, <a href="https://github.com/mael-chouteau" target="_blank" rel="noopener noreferrer">mael-chouteau</a>, <a href="https://github.com/joandreux" target="_blank" rel="noopener noreferrer">joandreux</a></td></tr><tr><td>German</td><td><a href="https://www.deepl.com/" target="_blank" rel="noopener noreferrer">DeepL</a>, <a href="https://github.com/barredterra" target="_blank" rel="noopener noreferrer">barredterra</a>, <a href="https://github.com/promexio" target="_blank" rel="noopener noreferrer">promexio</a>, <a href="https://github.com/C2H6-383" target="_blank" rel="noopener noreferrer">C2H6-383</a>, <a href="https://github.com/0xflotus" target="_blank" rel="noopener noreferrer">0xflotus</a>, <a href="https://github.com/Rocket-Quack" target="_blank" rel="noopener noreferrer">Tim</a></td></tr><tr><td>Gujarati</td><td><a href="https://github.com/dhruvilxcode" target="_blank" rel="noopener noreferrer">dhruvilxcode</a>, <a href="https://github.com/4silvertooth" target="_blank" rel="noopener noreferrer">4silvertooth</a></td></tr><tr><td>Hindi</td><td><a href="https://github.com/bnsinghgit" target="_blank" rel="noopener noreferrer">bnsinghgit</a></td></tr><tr><td>Indonesian</td><td><a href="https://github.com/jipraks" target="_blank" rel="noopener noreferrer">Aji Prakoso</a></td></tr><tr><td>Korean</td><td><a href="https://github.com/Isaac-Kwon" target="_blank" rel="noopener noreferrer">Isaac-Kwon</a></td></tr><tr><td>Portuguese</td><td><a href="https://www.deepl.com/" target="_blank" rel="noopener noreferrer">DeepL</a>, <a href="https://github.com/valdir-amaral" target="_blank" rel="noopener noreferrer">Valdir Amaral</a></td></tr><tr><td>Spanish</td><td><a href="https://github.com/talmax1124" target="_blank" rel="noopener noreferrer">talmax1124</a>, <a href="https://github.com/delbertf" target="_blank" rel="noopener noreferrer">delbertf</a>, <a href="https://github.com/ignaciochemes" target="_blank" rel="noopener noreferrer">Ignacio Chemes</a></td></tr><tr><td>Swedish</td><td><a href="https://github.com/papplo" target="_blank" rel="noopener noreferrer">papplo</a>, <a href="https://github.com/Crims-on" target="_blank" rel="noopener noreferrer">Crims-on</a></td></tr><tr><td>Turkish</td><td>Eyuq, <a href="https://github.com/XTechnology-TR" target="_blank" rel="noopener noreferrer">XTechnology-TR</a></td></tr></tbody></table></div>
+<h2 id="learn-and-connect">Learn and connect</h2>
+<ul><li><a href="https://t.me/frappebooks" target="_blank" rel="noopener noreferrer">Telegram Group</a>: Used for discussions and decisions regarding everything Frappe Books.</li><li><a href="https://github.com/frappe/books/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>: Used for discussions around a specific topic.</li><li><a href="https://docs.frappe.io/books" target="_blank" rel="noopener noreferrer">Documentation</a>: Official documentation for more details.</li></ul></article>
+        </section>
         <a href="../../index.html" class="back-link">&larr; Back to Portfolio</a>
     </div>
 </body>

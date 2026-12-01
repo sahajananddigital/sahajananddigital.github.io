@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Concepts: Extensibility &amp; Interactivity | Gurukul-ERP-for-WordPress | Sahajanand Digital</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --bg: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 2rem 1rem 4rem;
+        }
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 2.25rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+        .breadcrumb {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            word-break: break-word;
+        }
+        .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 500; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.2rem 0.65rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-category { background: var(--primary-soft); color: var(--primary-dark); }
+        .badge-original { background: #ecfdf5; color: #047857; }
+        .badge-fork { background: #f1f5f9; color: #475569; }
+        .badge-archived { background: #fef3c7; color: #b45309; }
+        .badge-monorepo { background: #f3e8ff; color: #6d28d9; }
+        .badge-docs { background: #e0f2fe; color: #0369a1; }
+        h1 {
+            color: var(--text-main);
+            margin-bottom: 0.75rem;
+            font-size: clamp(1.6rem, 3vw, 2.25rem);
+            word-break: break-word;
+        }
+        .description { margin-bottom: 1.35rem; color: var(--text-muted); font-size: 1.075rem; }
+        .topics { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
+        .topic-pill {
+            background: #f1f5f9;
+            color: #334155;
+            padding: 0.2rem 0.6rem;
+            border-radius: 0.375rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.9rem;
+            padding: 1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .meta-item { display: flex; flex-direction: column; }
+        .meta-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; }
+        .meta-value { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-top: 0.15rem; }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+        .btn {
+            display: inline-block;
+            padding: 0.62rem 1.2rem;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background-color 0.2s;
+        }
+        .btn:hover { background-color: var(--primary-dark); }
+        .btn-outline { background-color: transparent; color: var(--primary); border: 1px solid var(--primary); }
+        .btn-outline:hover { background-color: var(--primary); color: white; }
+        .btn-subtle { background-color: var(--bg); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-subtle:hover { border-color: var(--primary); color: var(--primary); }
+        .detail-section { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+        .detail-section h2.section-heading {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .sub-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.6rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .sub-card h3 { font-size: 1rem; color: var(--text-main); word-break: break-word; }
+        .sub-card h3 a { color: var(--text-main); text-decoration: none; }
+        .sub-card h3 a:hover { color: var(--primary); }
+        .sub-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--text-muted); }
+        .sub-desc { font-size: 0.88rem; color: var(--text-muted); flex-grow: 1; }
+        .sub-links { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.84rem; font-weight: 600; margin-top: 0.25rem; }
+        .sub-links a { color: var(--primary); text-decoration: none; }
+        .sub-links a:hover { text-decoration: underline; }
+        .sub-links a.link-demo { color: #047857; }
+        .links-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.65rem;
+        }
+        .resource-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0.95rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .resource-link:hover { border-color: var(--primary); color: var(--primary); }
+        .markdown-body { color: var(--text-main); font-size: 0.98rem; line-height: 1.7; overflow-wrap: anywhere; }
+        .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+            margin: 1.5rem 0 0.75rem;
+            line-height: 1.3;
+            color: var(--text-main);
+        }
+        .markdown-body h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+        .markdown-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+        .markdown-body h3 { font-size: 1.12rem; }
+        .markdown-body p { margin-bottom: 1rem; color: #334155; }
+        .markdown-body ul, .markdown-body ol { margin: 0 0 1rem 1.5rem; color: #334155; }
+        .markdown-body li { margin-bottom: 0.35rem; }
+        .markdown-body li.task-item { list-style: none; margin-left: -1.2rem; }
+        .markdown-body a { color: var(--primary); text-decoration: none; }
+        .markdown-body a:hover { text-decoration: underline; }
+        .markdown-body code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background: #f1f5f9;
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.3rem;
+            font-size: 0.88em;
+        }
+        .markdown-body pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin-bottom: 1.1rem;
+            font-size: 0.87rem;
+            line-height: 1.55;
+        }
+        .markdown-body pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
+        .markdown-body blockquote {
+            border-left: 4px solid var(--primary);
+            background: var(--primary-soft);
+            padding: 0.75rem 1rem;
+            border-radius: 0 0.4rem 0.4rem 0;
+            margin-bottom: 1rem;
+        }
+        .markdown-body blockquote p { margin-bottom: 0; color: #1e293b; }
+        .markdown-body img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 0.5rem 0; }
+        .markdown-body hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+        .table-wrap { overflow-x: auto; margin-bottom: 1.15rem; }
+        .markdown-body table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .markdown-body th, .markdown-body td {
+            border: 1px solid var(--border);
+            padding: 0.55rem 0.75rem;
+            text-align: left;
+        }
+        .markdown-body th { background: var(--bg); font-weight: 600; }
+        .doc-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding: 0.85rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+        }
+        .doc-nav-pill {
+            font-size: 0.82rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            color: var(--text-main);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+        }
+        .doc-nav-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover { text-decoration: underline; }
+        @media (max-width: 640px) {
+            .container { padding: 1.35rem; }
+        }
+</style>
+</head>
+<body>
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="../../../index.html">Portfolio</a> /
+            <a href="../index.html">Gurukul-ERP-for-WordPress</a> /
+            <span>Docs</span> /
+            <span>Advanced Concepts: Extensibility &amp; Interactivity</span>
+        </nav>
+        <div class="badges">
+            <span class="badge badge-docs">Documentation</span>
+            <span class="badge badge-fork">plugin/EXTENSIBILITY_GUIDE.md</span>
+        </div>
+        <h1>Advanced Concepts: Extensibility &amp; Interactivity</h1>
+        <div class="actions">
+            <a href="../index.html" class="btn btn-subtle">&larr; Gurukul-ERP-for-WordPress Overview</a>
+            <a href="https://github.com/sahajananddigital/Gurukul-ERP-for-WordPress/blob/main/plugin/EXTENSIBILITY_GUIDE.md" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View Source Markdown &nearr;</a>
+        </div>
+        <div class="doc-nav"><a href="roadmap.html" class="doc-nav-pill">Sahajanand ERP - Future Roadmap</a><a href="plugin-components-guide.html" class="doc-nav-pill">Sahajanand ERP - Gutenberg Components Style Guide</a><a href="plugin-erp-roadmap.html" class="doc-nav-pill">🗺️ Product Roadmap &amp; Implementation Plan</a><a href="plugin-extensibility-guide.html" class="doc-nav-pill active">Advanced Concepts: Extensibility &amp; Interactivity</a><a href="plugin-packages-guide.html" class="doc-nav-pill">WordPress Packages Reference Guide</a></div>
+        <article class="markdown-body">
+            <h1 id="advanced-concepts-extensibility-interactivity">Advanced Concepts: Extensibility &amp; Interactivity</h1>
+<p>This guide covers advanced WordPress architecture concepts for the Sahajanand ERP plugin. As the ERP grows, it needs to be extensible for custom addons and performant on the frontend. We follow WordPress Core standards for extensibility (SlotFills and JS Filters) and frontend performance (Interactivity API).</p>
+<p><strong>References:</strong></p>
+<ul><li><a href="https://developer.wordpress.org/block-editor/reference-guides/filters/" target="_blank" rel="noopener noreferrer">JavaScript Filters</a></li><li><a href="https://developer.wordpress.org/block-editor/reference-guides/slotfills/" target="_blank" rel="noopener noreferrer">SlotFills</a></li><li><a href="https://developer.wordpress.org/block-editor/reference-guides/interactivity-api/" target="_blank" rel="noopener noreferrer">Interactivity API</a></li></ul>
+<hr>
+<h2 id="1-slotfills-react-extensibility">1. SlotFills (React Extensibility)</h2>
+<p>The <strong>SlotFill</strong> pattern is WordPress&#x27;s standard way of allowing plugins and addons to inject React UI components into predefined areas of an application without modifying the core application code.</p>
+<p>For the ERP, this is how we will allow custom addons (like an HR extension or custom CRM module) to inject widgets into the main Dashboard or add new tabs to settings pages.</p>
+<h3 id="how-it-works">How it works</h3>
+<ol><li><strong>The Slot:</strong> You define a <code>&lt;Slot&gt;</code> in the core ERP React app where you want third-party UI to appear.</li><li><strong>The Fill:</strong> Addon developers use a <code>&lt;Fill&gt;</code> to inject their UI into that Slot.</li></ol>
+<h3 id="code-example">Code Example</h3>
+<p>First, import the components from <code>@wordpress/components</code>:</p>
+<pre><code class="language-javascript">import { Slot, Fill, createSlotFill } from &#x27;@wordpress/components&#x27;;
+
+// 1. Create a custom SlotFill pair for the ERP Dashboard
+const { Slot: DashboardWidgetSlot, Fill: DashboardWidgetFill } = createSlotFill(
+    &#x27;SahajanandERPDashboardWidget&#x27;
+);
+
+// 2. In your core ERP Dashboard UI, output the Slot:
+export const Dashboard = () =&gt; (
+    &lt;div className=&quot;erp-dashboard&quot;&gt;
+        &lt;h1&gt;Dashboard&lt;/h1&gt;
+        {/* Core widgets go here */}
+        
+        {/* Addons will inject their widgets here */}
+        &lt;DashboardWidgetSlot /&gt; 
+    &lt;/div&gt;
+);
+
+// 3. In a separate Addon file, use the Fill to inject a widget:
+export const MyCustomAddonWidget = () =&gt; (
+    &lt;DashboardWidgetFill&gt;
+        &lt;div className=&quot;custom-addon-widget&quot;&gt;
+            &lt;h3&gt;HR Statistics&lt;/h3&gt;
+            &lt;p&gt;Active employees: 42&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/DashboardWidgetFill&gt;
+);</code></pre>
+<hr>
+<h2 id="2-javascript-filters">2. JavaScript Filters</h2>
+<p>Just like PHP hooks (<code>apply_filters</code> and <code>add_action</code>), WordPress provides a robust JavaScript hooks system via the <code>@wordpress/hooks</code> package. This allows you to modify settings, intercept data, or alter configurations dynamically.</p>
+<h3 id="use-cases-for-erp">Use Cases for ERP</h3>
+<ul><li>Filtering data payloads before they are sent via API.</li><li>Modifying default configurations for UI components.</li><li>Extending block settings if the ERP registers custom Gutenberg blocks.</li></ul>
+<h3 id="code-example">Code Example</h3>
+<pre><code class="language-javascript">import { addFilter, applyFilters } from &#x27;@wordpress/hooks&#x27;;
+
+// 1. Core ERP applies a filter to a configuration object
+let config = { theme: &#x27;light&#x27;, showSidebar: true };
+config = applyFilters( &#x27;sahajanand_erp.dashboard_config&#x27;, config );
+
+// 2. An Addon intercepts and modifies the configuration
+addFilter(
+    &#x27;sahajanand_erp.dashboard_config&#x27;, // Hook name
+    &#x27;sahajanand-erp/custom-addon&#x27;,     // Namespace (prevents collisions)
+    ( currentConfig ) =&gt; {
+        // Force the sidebar to be hidden
+        return {
+            ...currentConfig,
+            showSidebar: false
+        };
+    }
+);</code></pre>
+<hr>
+<h2 id="3-interactivity-api-frontend-performance">3. Interactivity API (Frontend Performance)</h2>
+<p>The <strong>Interactivity API</strong> is the modern WordPress standard for adding frontend interactions (like toggles, live search, tabs, or modals) without loading heavy React bundles on the frontend. It uses HTML directives (similar to Alpine.js or Vue) mapped to a lightweight JavaScript state.</p>
+<h3 id="use-cases-for-erp">Use Cases for ERP</h3>
+<p>While the ERP admin panel is built heavily in React, if the ERP exposes <strong>frontend portals</strong> (e.g., an employee login portal, a public job board, or front-end shortcodes/blocks), you should use the Interactivity API to ensure blazing-fast load times.</p>
+<h3 id="how-it-works">How it works</h3>
+<ol><li><strong>State:</strong> You define the interactive state in PHP (using <code>wp_interactivity_state()</code>) or JavaScript.</li><li><strong>Directives:</strong> You add <code>data-wp-*</code> attributes to your HTML markup to bind elements to the state.</li></ol>
+<h3 id="code-example-frontend-html-php">Code Example (Frontend HTML/PHP)</h3>
+<pre><code class="language-php">&lt;?php
+// Set initial state for the module
+wp_interactivity_state( &#x27;sahajanandErp&#x27;, array(
+    &#x27;isFormVisible&#x27; =&gt; false,
+) );
+?&gt;
+
+&lt;!-- data-wp-interactive defines the namespace --&gt;
+&lt;div data-wp-interactive=&quot;sahajanandErp&quot;&gt;
+    
+    &lt;!-- data-wp-on binds event listeners --&gt;
+    &lt;button data-wp-on--click=&quot;actions.toggleForm&quot;&gt;
+        Toggle Contact Form
+    &lt;/button&gt;
+    
+    &lt;!-- data-wp-bind binds HTML attributes to state --&gt;
+    &lt;div data-wp-bind--hidden=&quot;!state.isFormVisible&quot;&gt;
+        &lt;form&gt;
+            &lt;!-- Form fields --&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+    
+&lt;/div&gt;</code></pre>
+<h3 id="code-example-frontend-js">Code Example (Frontend JS)</h3>
+<pre><code class="language-javascript">import { store } from &#x27;@wordpress/interactivity&#x27;;
+
+// Define the logic that the HTML directives point to
+store( &#x27;sahajanandErp&#x27;, {
+    state: {
+        get isFormVisible() {
+            // Computed state logic (optional)
+        }
+    },
+    actions: {
+        toggleForm: ( { state } ) =&gt; {
+            // Mutate state
+            state.isFormVisible = ! state.isFormVisible;
+        }
+    }
+} );</code></pre>
+<hr>
+<h2 id="summary">Summary</h2>
+<ul><li><strong>Use SlotFills</strong> to allow addons to extend the React Admin UI visually.</li><li><strong>Use JS Filters</strong> to allow addons to alter data and configurations safely.</li><li><strong>Use Interactivity API</strong> for any frontend shortcodes or blocks to maximize performance and avoid heavy React DOM rendering.</li></ul>
+        </article>
+        <a href="../index.html" class="back-link">&larr; Back to Gurukul-ERP-for-WordPress</a>
+    </div>
+</body>
+</html>

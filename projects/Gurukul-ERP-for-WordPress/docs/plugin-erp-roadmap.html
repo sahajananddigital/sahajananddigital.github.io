@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🗺️ Product Roadmap &amp; Implementation Plan | Gurukul-ERP-for-WordPress | Sahajanand Digital</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --bg: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 2rem 1rem 4rem;
+        }
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 2.25rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+        .breadcrumb {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            word-break: break-word;
+        }
+        .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 500; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.2rem 0.65rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-category { background: var(--primary-soft); color: var(--primary-dark); }
+        .badge-original { background: #ecfdf5; color: #047857; }
+        .badge-fork { background: #f1f5f9; color: #475569; }
+        .badge-archived { background: #fef3c7; color: #b45309; }
+        .badge-monorepo { background: #f3e8ff; color: #6d28d9; }
+        .badge-docs { background: #e0f2fe; color: #0369a1; }
+        h1 {
+            color: var(--text-main);
+            margin-bottom: 0.75rem;
+            font-size: clamp(1.6rem, 3vw, 2.25rem);
+            word-break: break-word;
+        }
+        .description { margin-bottom: 1.35rem; color: var(--text-muted); font-size: 1.075rem; }
+        .topics { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
+        .topic-pill {
+            background: #f1f5f9;
+            color: #334155;
+            padding: 0.2rem 0.6rem;
+            border-radius: 0.375rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.9rem;
+            padding: 1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .meta-item { display: flex; flex-direction: column; }
+        .meta-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; }
+        .meta-value { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-top: 0.15rem; }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+        .btn {
+            display: inline-block;
+            padding: 0.62rem 1.2rem;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background-color 0.2s;
+        }
+        .btn:hover { background-color: var(--primary-dark); }
+        .btn-outline { background-color: transparent; color: var(--primary); border: 1px solid var(--primary); }
+        .btn-outline:hover { background-color: var(--primary); color: white; }
+        .btn-subtle { background-color: var(--bg); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-subtle:hover { border-color: var(--primary); color: var(--primary); }
+        .detail-section { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+        .detail-section h2.section-heading {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .sub-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.6rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .sub-card h3 { font-size: 1rem; color: var(--text-main); word-break: break-word; }
+        .sub-card h3 a { color: var(--text-main); text-decoration: none; }
+        .sub-card h3 a:hover { color: var(--primary); }
+        .sub-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--text-muted); }
+        .sub-desc { font-size: 0.88rem; color: var(--text-muted); flex-grow: 1; }
+        .sub-links { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.84rem; font-weight: 600; margin-top: 0.25rem; }
+        .sub-links a { color: var(--primary); text-decoration: none; }
+        .sub-links a:hover { text-decoration: underline; }
+        .sub-links a.link-demo { color: #047857; }
+        .links-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.65rem;
+        }
+        .resource-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0.95rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .resource-link:hover { border-color: var(--primary); color: var(--primary); }
+        .markdown-body { color: var(--text-main); font-size: 0.98rem; line-height: 1.7; overflow-wrap: anywhere; }
+        .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+            margin: 1.5rem 0 0.75rem;
+            line-height: 1.3;
+            color: var(--text-main);
+        }
+        .markdown-body h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+        .markdown-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+        .markdown-body h3 { font-size: 1.12rem; }
+        .markdown-body p { margin-bottom: 1rem; color: #334155; }
+        .markdown-body ul, .markdown-body ol { margin: 0 0 1rem 1.5rem; color: #334155; }
+        .markdown-body li { margin-bottom: 0.35rem; }
+        .markdown-body li.task-item { list-style: none; margin-left: -1.2rem; }
+        .markdown-body a { color: var(--primary); text-decoration: none; }
+        .markdown-body a:hover { text-decoration: underline; }
+        .markdown-body code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background: #f1f5f9;
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.3rem;
+            font-size: 0.88em;
+        }
+        .markdown-body pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin-bottom: 1.1rem;
+            font-size: 0.87rem;
+            line-height: 1.55;
+        }
+        .markdown-body pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
+        .markdown-body blockquote {
+            border-left: 4px solid var(--primary);
+            background: var(--primary-soft);
+            padding: 0.75rem 1rem;
+            border-radius: 0 0.4rem 0.4rem 0;
+            margin-bottom: 1rem;
+        }
+        .markdown-body blockquote p { margin-bottom: 0; color: #1e293b; }
+        .markdown-body img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 0.5rem 0; }
+        .markdown-body hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+        .table-wrap { overflow-x: auto; margin-bottom: 1.15rem; }
+        .markdown-body table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .markdown-body th, .markdown-body td {
+            border: 1px solid var(--border);
+            padding: 0.55rem 0.75rem;
+            text-align: left;
+        }
+        .markdown-body th { background: var(--bg); font-weight: 600; }
+        .doc-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding: 0.85rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+        }
+        .doc-nav-pill {
+            font-size: 0.82rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            color: var(--text-main);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+        }
+        .doc-nav-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover { text-decoration: underline; }
+        @media (max-width: 640px) {
+            .container { padding: 1.35rem; }
+        }
+</style>
+</head>
+<body>
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="../../../index.html">Portfolio</a> /
+            <a href="../index.html">Gurukul-ERP-for-WordPress</a> /
+            <span>Docs</span> /
+            <span>🗺️ Product Roadmap &amp; Implementation Plan</span>
+        </nav>
+        <div class="badges">
+            <span class="badge badge-docs">Documentation</span>
+            <span class="badge badge-fork">plugin/ERP_ROADMAP.md</span>
+        </div>
+        <h1>🗺️ Product Roadmap &amp; Implementation Plan</h1>
+        <div class="actions">
+            <a href="../index.html" class="btn btn-subtle">&larr; Gurukul-ERP-for-WordPress Overview</a>
+            <a href="https://github.com/sahajananddigital/Gurukul-ERP-for-WordPress/blob/main/plugin/ERP_ROADMAP.md" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View Source Markdown &nearr;</a>
+        </div>
+        <div class="doc-nav"><a href="roadmap.html" class="doc-nav-pill">Sahajanand ERP - Future Roadmap</a><a href="plugin-components-guide.html" class="doc-nav-pill">Sahajanand ERP - Gutenberg Components Style Guide</a><a href="plugin-erp-roadmap.html" class="doc-nav-pill active">🗺️ Product Roadmap &amp; Implementation Plan</a><a href="plugin-extensibility-guide.html" class="doc-nav-pill">Advanced Concepts: Extensibility &amp; Interactivity</a><a href="plugin-packages-guide.html" class="doc-nav-pill">WordPress Packages Reference Guide</a></div>
+        <article class="markdown-body">
+            <h1 id="product-roadmap-implementation-plan">🗺️ Product Roadmap &amp; Implementation Plan</h1>
+<h2 id="goal-description">Goal Description</h2>
+<p>You are entirely correct: the current state of the application is a <strong>CRUD boilerplate</strong>. We have polished the UI to be native and stable, but it lacks the actual business workflows and &quot;deep&quot; features that make tools like FreeScout, HubSpot, or BambooHR useful to actual teams.</p>
+<p>Fortunately, my research into your database (<code>class-sahajanand-erp-database.php</code>) shows that the foundational tables for these advanced features (e.g., <code>erp_helpdesk_ticket_replies</code> and <code>erp_crm_activities</code>) <strong>already exist</strong> in your schema! They just don&#x27;t have backend APIs or frontend UIs built for them yet.</p>
+<p>This plan establishes a high-level roadmap for every module, followed by a <strong>Detailed Technical Implementation Plan</strong> for our first target: transforming the <strong>Helpdesk</strong> module into a FreeScout-style system.</p>
+<hr>
+<h2 id="high-level-erp-feature-roadmap">📅 High-Level ERP Feature Roadmap</h2>
+<p>Here is the overarching product vision for each module moving forward. If this aligns with your goals, we will execute them module-by-module.</p>
+<h3 id="1-helpdesk-module-inspired-by-freescout-zendesk">1. Helpdesk Module (Inspired by FreeScout / Zendesk)</h3>
+<ul><li><strong>Threaded Conversations:</strong> Instead of a modal to &quot;Edit&quot; a ticket, clicking a ticket opens a full conversation view.</li><li><strong>Replies &amp; Internal Notes:</strong> Ability to add customer-facing replies vs. internal team notes.</li><li><strong>Status Workflows &amp; Assignees:</strong> Easily reassign tickets and transition statuses (Open -&gt; Pending -&gt; Resolved).</li><li><strong>Rich Text Editor:</strong> Support for rich text formatting in replies.</li></ul>
+<h3 id="2-crm-module-inspired-by-hubspot-pipedrive">2. CRM Module (Inspired by HubSpot / Pipedrive)</h3>
+<ul><li><strong>Activity Timeline:</strong> A right-hand sidebar on Contacts/Leads showing a timeline of Notes, Calls, and Emails.</li><li><strong>Deal Kanban Board:</strong> Visual drag-and-drop Kanban board for Deals across different stages (Prospecting -&gt; Qualified -&gt; Won/Lost).</li><li><strong>Lead Scoring &amp; Conversion:</strong> Workflow to graduate a &quot;Lead&quot; into a &quot;Contact&quot; and associate a &quot;Deal&quot;.</li></ul>
+<h3 id="3-hr-module-inspired-by-bamboohr">3. HR Module (Inspired by BambooHR)</h3>
+<ul><li><strong>Employee Profiles:</strong> Detailed views showing an employee&#x27;s department, manager, and history.</li><li><strong>Leave Management Workflow:</strong> A dedicated dashboard for Employees to request time off and HR to Approve/Reject them.</li><li><strong>Attendance Tracking:</strong> Basic clock-in / clock-out or daily logging capabilities.</li></ul>
+<h3 id="4-accounting-expenses-inspired-by-quickbooks-expensify">4. Accounting &amp; Expenses (Inspired by QuickBooks / Expensify)</h3>
+<ul><li><strong>Expense Approval Workflows:</strong> Expenses transition from Pending -&gt; Approved -&gt; Paid.</li><li><strong>Automated Ledger Entries:</strong> When an expense is marked &quot;Paid&quot;, it automatically generates an entry in the Accounting Transactions ledger.</li><li><strong>Invoice Generation:</strong> Generate PDF invoices from the UI and email them to CRM Contacts.</li></ul>
+<hr>
+<h2 id="phase-1-implementation-plan-helpdesk-overhaul">🛠️ Phase 1 Implementation Plan: Helpdesk Overhaul</h2>
+<p>To avoid overwhelming the system, we will start with the Helpdesk module to give it real utility.</p>
+<h3 id="user-review-required">User Review Required</h3>
+<blockquote><p>[!IMPORTANT] Since we are transitioning away from the basic CRUD grid, clicking a Ticket will now route to a <strong>Ticket Detail View</strong> instead of opening the generic <code>&lt;EditModal&gt;</code>. Do you approve of building a custom threaded view (like FreeScout)?</p></blockquote>
+<h3 id="proposed-changes">Proposed Changes</h3>
+<h4 id="1-backend-apis-php">1. Backend APIs (PHP)</h4>
+<ul><li><strong>[MODIFY]</strong> <code>class-sahajanand-erp-api-general.php</code></li><li>Add <code>GET /helpdesk/tickets/(?P&lt;id&gt;[\d]+)/replies</code> to fetch threaded messages.</li><li>Add <code>POST /helpdesk/tickets/(?P&lt;id&gt;[\d]+)/replies</code> to insert a new reply/note.</li></ul>
+<h4 id="2-frontend-application-react">2. Frontend Application (React)</h4>
+<ul><li><strong>[NEW]</strong> <code>plugin/src/modules/helpdesk/components/TicketDetail.js</code></li><li>A full-screen view containing the original ticket description at the top.</li><li>A threaded feed of replies/notes using the <code>@wordpress/components</code> Card system.</li><li>A rich text reply box (<code>RichText</code> or standard <code>TextareaControl</code>) with tabs for &quot;Reply&quot; vs &quot;Internal Note&quot;.</li><li>A right-hand sidebar to update Ticket Status, Priority, and Assignee.</li><li><strong>[MODIFY]</strong> <code>plugin/src/modules/helpdesk/App.js</code></li><li>Add state routing: If a <code>selectedTicketId</code> is set, render <code>&lt;TicketDetail&gt;</code> instead of the DataViews table.</li><li>Update the DataViews <code>actions</code> so that clicking &quot;View/Edit&quot; sets the <code>selectedTicketId</code> state instead of opening the basic Modal.</li></ul>
+<h2 id="verification-plan">Verification Plan</h2>
+<h3 id="automated-tests">Automated Tests</h3>
+<ul><li>Ensure the React build compiles (<code>npm run build</code>) without errors after adding the nested views.</li></ul>
+<h3 id="manual-verification">Manual Verification</h3>
+<ol><li>Navigate to <strong>Helpdesk</strong>.</li><li>Click on an existing Ticket. The UI should seamlessly transition to the new <code>TicketDetail</code> view.</li><li>Add an &quot;Internal Note&quot; to the ticket. Verify it appears in the timeline instantly via the new API.</li><li>Change the status from &quot;Open&quot; to &quot;Pending&quot; using the right-hand sidebar. Navigate back to the list and ensure the status reflects the change.</li></ol>
+<h1 id="implementation-plan-helpdesk-freescout-edition">🚑 Implementation Plan: Helpdesk (FreeScout Edition)</h1>
+<h2 id="goal-description">Goal Description</h2>
+<p>The objective is to transform the current rudimentary Helpdesk grid into a fully-fledged &quot;Shared Inbox&quot; system heavily inspired by <strong>FreeScout / Help Scout</strong>.</p>
+<p>This requires moving away from simple modal editing and building a rich, threaded conversation interface, supporting internal notes, multiple mailboxes, saved replies, agent assignment, and <strong>Live Email Integration (IMAP/SMTP)</strong>.</p>
+<hr>
+<h2 id="core-feature-scope-phase-1">🏗️ Core Feature Scope (Phase 1)</h2>
+<ol><li><strong>Email Fetching &amp; Parsing:</strong> Connect to IMAP servers to automatically fetch customer emails and pipe them into tickets/replies.</li><li><strong>Email Sending:</strong> Send agent replies directly to customers via SMTP.</li><li><strong>Mailboxes:</strong> Support for multiple shared inboxes (e.g., &quot;General Support&quot;, &quot;Billing&quot;, &quot;Sales&quot;) with individual IMAP/SMTP credentials.</li><li><strong>Threaded Conversations:</strong> Chronological view of customer replies and agent responses.</li><li><strong>Internal Notes:</strong> Private, yellow-tinted notes visible only to staff, kept inline with the conversation.</li><li><strong>Agent Assignment:</strong> Assigning tickets to specific WordPress users (Agents).</li><li><strong>Saved Replies (Canned Responses):</strong> Ability to quickly insert pre-written templates into the reply box.</li><li><strong>Customer Context:</strong> A sidebar on the ticket showing the customer&#x27;s CRM details.</li></ol>
+<hr>
+<h2 id="proposed-changes">🛠️ Proposed Changes</h2>
+<h3 id="1-external-dependencies-php">1. External Dependencies (PHP)</h3>
+<ul><li><strong>[MODIFY]</strong> <code>plugin/composer.json</code></li><li>Add <code>&quot;webklex/php-imap&quot;: &quot;^5.0&quot;</code> to require. This is the industry-standard PHP IMAP library (used by FreeScout itself) and doesn&#x27;t rely on the often-disabled PHP C-client IMAP extension.</li></ul>
+<h3 id="2-database-schema-layer-php">2. Database Schema Layer (PHP)</h3>
+<p>We must expand <code>class-sahajanand-erp-database.php</code> to handle the new FreeScout-style data structures.</p>
+<ul><li><strong>Create Mailboxes Table:</strong> <code>erp_helpdesk_mailboxes</code> (id, name, email_address, imap_host, imap_port, imap_user, imap_pass, smtp_host, smtp_port, smtp_user, smtp_pass, signature).</li><li><strong>Create Saved Replies Table:</strong> <code>erp_helpdesk_saved_replies</code> (id, title, content).</li><li><strong>Alter Tickets Table:</strong> Add <code>mailbox_id</code> (bigint), <code>assignee_id</code> (bigint), and <code>message_id</code> (varchar) for email threading.</li><li><strong>Alter Replies Table:</strong> Add <code>is_note</code> (boolean), <code>attachment_ids</code> (varchar), and <code>message_id</code> (varchar).</li></ul>
+<h3 id="3-email-engine-cron-php">3. Email Engine &amp; Cron (PHP)</h3>
+<ul><li><strong>[NEW]</strong> <code>plugin/includes/helpdesk/class-sahajanand-erp-mail-fetcher.php</code></li><li>A class hooked into a 5-minute WordPress cron (<code>erp_helpdesk_fetch_emails</code>).</li><li>Iterates through all configured Mailboxes, connects via <code>Webklex\IMAP\ClientManager</code>, and parses UNSEEN emails.</li><li>Matches emails to existing tickets using the <code>In-Reply-To</code> and <code>References</code> headers, or <code>[Ticket #ID]</code> in the subject. Creates new tickets if no match is found.</li><li><strong>[NEW]</strong> <code>plugin/includes/helpdesk/class-sahajanand-erp-mail-sender.php</code></li><li>A class to dispatch emails to customers using the mailbox&#x27;s specific SMTP credentials when an Agent clicks &quot;Reply&quot;.</li></ul>
+<h3 id="4-backend-rest-api-layer-php">4. Backend REST API Layer (PHP)</h3>
+<ul><li><strong>[MODIFY]</strong> <code>plugin/includes/api/class-sahajanand-erp-api-general.php</code></li><li><code>GET &amp; POST /helpdesk/mailboxes</code></li><li><code>GET &amp; POST /helpdesk/saved-replies</code></li><li><code>GET /helpdesk/tickets/(?P&lt;id&gt;[\d]+)/replies</code> (Fetches full thread chronological history)</li><li><code>POST /helpdesk/tickets/(?P&lt;id&gt;[\d]+)/replies</code> (Saves reply to DB <em>and</em> triggers <code>MailSender</code> if <code>is_note</code> is false)</li><li><code>PUT /helpdesk/tickets/(?P&lt;id&gt;[\d]+)/assign</code> (Quick-assign endpoint)</li></ul>
+<h3 id="5-frontend-application-layer-react">5. Frontend Application Layer (React)</h3>
+<p>This is a massive UI overhaul. We will move from a basic <code>DataViews</code> table to a highly structured SPA layout.</p>
+<h4 id="new-plugin-src-modules-helpdesk-components-ticketdetail-js">[NEW] <code>plugin/src/modules/helpdesk/components/TicketDetail.js</code></h4>
+<p>This will be the core FreeScout view. It will be split into two columns:</p>
+<ul><li><strong>Main Column (Left):</strong></li><li><strong>Ticket Subject &amp; Original Message:</strong> Displayed at the top.</li><li><strong>Conversation Timeline:</strong> Mapping through the <code>replies</code> API. Customer replies are white, agent replies are light blue, and <code>is_note: true</code> replies are highlighted in yellow.</li><li><strong>Reply Box:</strong> A rich text editor with two tabs: &quot;Reply to Customer&quot; and &quot;Add Note&quot;. Includes a button to trigger the Saved Replies modal.</li><li><strong>Context Sidebar (Right):</strong></li><li>Dropdown to change <strong>Status</strong> (Active, Pending, Closed).</li><li>Dropdown to change <strong>Assignee</strong> (fetches WP Users).</li><li><strong>Customer Profile Block:</strong> Shows the connected <code>contact_id</code> details (Name, Email, Phone) fetched from the CRM module.</li></ul>
+<h4 id="modify-plugin-src-modules-helpdesk-app-js">[MODIFY] <code>plugin/src/modules/helpdesk/App.js</code></h4>
+<ul><li>Implement state-based routing.</li><li>If <code>selectedTicketId === null</code>, render the main Ticket Grid (with a new filter for <code>Mailbox</code>).</li><li>If <code>selectedTicketId !== null</code>, render <code>&lt;TicketDetail ticketId={selectedTicketId} onBack={() =&gt; setSelectedTicketId(null)} /&gt;</code>.</li></ul>
+<hr>
+<h2 id="verification-plan">🧪 Verification Plan</h2>
+<h3 id="automated-tests">Automated Tests</h3>
+<ul><li>Ensure the React build compiles (<code>npm run build</code>).</li><li>Run Composer update to verify <code>webklex/php-imap</code> installs cleanly.</li></ul>
+<h3 id="manual-verification">Manual Verification</h3>
+<ol><li><strong>Mailbox Creation:</strong> Add a Mailbox in the UI with mock IMAP credentials. Verify it saves to the database.</li><li><strong>UI Navigation:</strong> Clicking a ticket from the DataViews grid seamlessly opens the <code>TicketDetail</code> view.</li><li><strong>Conversations:</strong> Submitting an &quot;Internal Note&quot; renders instantly in yellow without a page reload. Submitting a standard &quot;Reply&quot; renders in blue and attempts to trigger the Mail Sender.</li><li><strong>Email Fetching Stub:</strong> Trigger the <code>erp_helpdesk_fetch_emails</code> cron manually to ensure it processes gracefully (even if credentials fail, it should log the failure safely).</li></ol>
+        </article>
+        <a href="../index.html" class="back-link">&larr; Back to Gurukul-ERP-for-WordPress</a>
+    </div>
+</body>
+</html>

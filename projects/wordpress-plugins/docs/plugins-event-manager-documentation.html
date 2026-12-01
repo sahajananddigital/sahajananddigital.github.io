@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WordPress Event Manager Documentation | wordpress-plugins | Sahajanand Digital</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --bg: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 2rem 1rem 4rem;
+        }
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 2.25rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+        .breadcrumb {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            word-break: break-word;
+        }
+        .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 500; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.2rem 0.65rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-category { background: var(--primary-soft); color: var(--primary-dark); }
+        .badge-original { background: #ecfdf5; color: #047857; }
+        .badge-fork { background: #f1f5f9; color: #475569; }
+        .badge-archived { background: #fef3c7; color: #b45309; }
+        .badge-monorepo { background: #f3e8ff; color: #6d28d9; }
+        .badge-docs { background: #e0f2fe; color: #0369a1; }
+        h1 {
+            color: var(--text-main);
+            margin-bottom: 0.75rem;
+            font-size: clamp(1.6rem, 3vw, 2.25rem);
+            word-break: break-word;
+        }
+        .description { margin-bottom: 1.35rem; color: var(--text-muted); font-size: 1.075rem; }
+        .topics { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
+        .topic-pill {
+            background: #f1f5f9;
+            color: #334155;
+            padding: 0.2rem 0.6rem;
+            border-radius: 0.375rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.9rem;
+            padding: 1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .meta-item { display: flex; flex-direction: column; }
+        .meta-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; }
+        .meta-value { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-top: 0.15rem; }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+        .btn {
+            display: inline-block;
+            padding: 0.62rem 1.2rem;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background-color 0.2s;
+        }
+        .btn:hover { background-color: var(--primary-dark); }
+        .btn-outline { background-color: transparent; color: var(--primary); border: 1px solid var(--primary); }
+        .btn-outline:hover { background-color: var(--primary); color: white; }
+        .btn-subtle { background-color: var(--bg); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-subtle:hover { border-color: var(--primary); color: var(--primary); }
+        .detail-section { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+        .detail-section h2.section-heading {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .sub-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.6rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .sub-card h3 { font-size: 1rem; color: var(--text-main); word-break: break-word; }
+        .sub-card h3 a { color: var(--text-main); text-decoration: none; }
+        .sub-card h3 a:hover { color: var(--primary); }
+        .sub-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--text-muted); }
+        .sub-desc { font-size: 0.88rem; color: var(--text-muted); flex-grow: 1; }
+        .sub-links { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.84rem; font-weight: 600; margin-top: 0.25rem; }
+        .sub-links a { color: var(--primary); text-decoration: none; }
+        .sub-links a:hover { text-decoration: underline; }
+        .sub-links a.link-demo { color: #047857; }
+        .links-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.65rem;
+        }
+        .resource-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0.95rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .resource-link:hover { border-color: var(--primary); color: var(--primary); }
+        .markdown-body { color: var(--text-main); font-size: 0.98rem; line-height: 1.7; overflow-wrap: anywhere; }
+        .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+            margin: 1.5rem 0 0.75rem;
+            line-height: 1.3;
+            color: var(--text-main);
+        }
+        .markdown-body h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+        .markdown-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+        .markdown-body h3 { font-size: 1.12rem; }
+        .markdown-body p { margin-bottom: 1rem; color: #334155; }
+        .markdown-body ul, .markdown-body ol { margin: 0 0 1rem 1.5rem; color: #334155; }
+        .markdown-body li { margin-bottom: 0.35rem; }
+        .markdown-body li.task-item { list-style: none; margin-left: -1.2rem; }
+        .markdown-body a { color: var(--primary); text-decoration: none; }
+        .markdown-body a:hover { text-decoration: underline; }
+        .markdown-body code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background: #f1f5f9;
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.3rem;
+            font-size: 0.88em;
+        }
+        .markdown-body pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin-bottom: 1.1rem;
+            font-size: 0.87rem;
+            line-height: 1.55;
+        }
+        .markdown-body pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
+        .markdown-body blockquote {
+            border-left: 4px solid var(--primary);
+            background: var(--primary-soft);
+            padding: 0.75rem 1rem;
+            border-radius: 0 0.4rem 0.4rem 0;
+            margin-bottom: 1rem;
+        }
+        .markdown-body blockquote p { margin-bottom: 0; color: #1e293b; }
+        .markdown-body img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 0.5rem 0; }
+        .markdown-body hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+        .table-wrap { overflow-x: auto; margin-bottom: 1.15rem; }
+        .markdown-body table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .markdown-body th, .markdown-body td {
+            border: 1px solid var(--border);
+            padding: 0.55rem 0.75rem;
+            text-align: left;
+        }
+        .markdown-body th { background: var(--bg); font-weight: 600; }
+        .doc-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding: 0.85rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+        }
+        .doc-nav-pill {
+            font-size: 0.82rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            color: var(--text-main);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+        }
+        .doc-nav-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover { text-decoration: underline; }
+        @media (max-width: 640px) {
+            .container { padding: 1.35rem; }
+        }
+</style>
+</head>
+<body>
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="../../../index.html">Portfolio</a> /
+            <a href="../index.html">wordpress-plugins</a> /
+            <span>Docs</span> /
+            <span>WordPress Event Manager Documentation</span>
+        </nav>
+        <div class="badges">
+            <span class="badge badge-docs">Documentation</span>
+            <span class="badge badge-fork">plugins/event-manager/DOCUMENTATION.md</span>
+        </div>
+        <h1>WordPress Event Manager Documentation</h1>
+        <div class="actions">
+            <a href="../index.html" class="btn btn-subtle">&larr; wordpress-plugins Overview</a>
+            <a href="https://github.com/sahajananddigital/wordpress-plugins/blob/main/plugins/event-manager/DOCUMENTATION.md" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View Source Markdown &nearr;</a>
+        </div>
+        <div class="doc-nav"><a href="plugins-event-manager-documentation.html" class="doc-nav-pill active">WordPress Event Manager Documentation</a></div>
+        <article class="markdown-body">
+            <h1 id="wordpress-event-manager-documentation">WordPress Event Manager Documentation</h1>
+<h2 id="overview">Overview</h2>
+<p><strong>WordPress Event Manager</strong> is a lightweight, React-powered plugin designed to streamline event attendee management, financial tracking, and check-ins within the WordPress admin dashboard. It bypasses standard WordPress posts for a custom table approach, ensuring speed and efficiency for events with thousands of attendees.</p>
+<h2 id="key-features">Key Features</h2>
+<ul><li><strong>Fast Dashboard</strong>: React-based UI for instant search and filtering.</li><li><strong>Attendee Management</strong>: Add, edit, check-in, and delete attendees.</li><li><strong>Import/Export</strong>: Bulk import via CSV (optimized for Razorpay reports) and export to CSV/PDF.</li><li><strong>Financial Tracking</strong>: Separate tracking for <strong>Ticket Sales</strong> (Attendees) vs <strong>Donations/Support</strong> (Non-attendees).</li><li><strong>Expense Manager</strong>: Log event expenses to calculate real-time <strong>Net Profit/Loss</strong>.</li><li><strong>Real-time Stats</strong>: Instant visualization of <code>Total Attendees</code>, <code>Cash vs Online</code>, <code>Check-ins</code>, and <code>Funds Raised</code>.</li></ul>
+<hr>
+<h2 id="installation">Installation</h2>
+<ol><li><strong>Prerequisites</strong>: Ensure you have <code>Node.js</code> and <code>npm</code> installed.</li><li><strong>Clone &amp; Install</strong>:</li></ol>
+<pre><code class="language-bash">   git clone &lt;repo-url&gt;
+   cd wordpress-event-manager
+   npm install</code></pre>
+<ol><li><strong>Build</strong>:</li></ol>
+<pre><code class="language-bash">   npm run build</code></pre>
+<ol><li><strong>Activate</strong>:</li></ol>
+<ul><li>copy the folder to your <code>wp-content/plugins/</code> directory.</li><li>Go to <strong>WP Admin &gt; Plugins</strong> and activate <strong>WordPress Event Manager</strong>.</li></ul>
+<hr>
+<h2 id="user-guide">User Guide</h2>
+<h3 id="1-the-dashboard">1. The Dashboard</h3>
+<p>The dashboard is the central hub. It displays key metrics at the top:</p>
+<ul><li><strong>Total Attendees</strong>: Count of people with valid passes (Quantity &gt; 0).</li><li><strong>Total Passes</strong>: Sum of all passes (e.g., if one person bought 5 tickets).</li><li><strong>Checked In</strong>: Real-time count of guests who have arrived.</li><li><strong>Financial Breakdown</strong>:</li><li><code>Cash Collected</code>: Payments marked as &#x27;cash&#x27;.</li><li><code>Online (Razorpay)</code>: Payments via gateway.</li><li><code>QR Code</code>: Payments via QR scan.</li><li><code>Support / Donations</code>: Contributions from people <strong>not</strong> attending (0 passes).</li><li><strong>Net Amount</strong>: Total Income (Tickets + Support) minus Total Expenses.</li></ul>
+<h3 id="2-managing-attendees">2. Managing Attendees</h3>
+<ul><li><strong>Add Attendee</strong>: Click <strong>&quot;Add Attendee&quot;</strong>. Enter Name, Mobile (required), Amount, and Payment Mode.</li><li><strong>Search</strong>: Use the search bar to find attendees by <strong>Name</strong> or <strong>Mobile</strong>. The search is &quot;debounced&quot; (waits 500ms after typing) for performance.</li><li><strong>Check-In</strong>: Click the <strong>&quot;Check In&quot;</strong> button next to an attendee. The button disables after check-in to prevent duplicates.</li><li><strong>Edit/Delete</strong>: Use the action buttons (Edit Icon / Trash Icon) in the table row.</li></ul>
+<h3 id="3-support-donations">3. Support &amp; Donations</h3>
+<p>Donors who are contributing money but <strong>not attending</strong> are handled separately to keep your attendee list clean.</p>
+<ul><li><strong>Add Support</strong>: Click <strong>&quot;Add Support&quot;</strong> (Heart Icon) on the top bar or next to an attendee (to convert/log them as a supporter).</li><li><em>Note</em>: Support entries automatically have <strong>Quantity = 0</strong>.</li><li><strong>View Supporters</strong>: In the <strong>Support / Donations</strong> card at the top, click <strong>&quot;View Details&quot;</strong>. This opens a simplified list of all donors.</li></ul>
+<h3 id="4-expense-management">4. Expense Management</h3>
+<p>Track where your money is going.</p>
+<ul><li><strong>View Expenses</strong>: Click <strong>&quot;View Expenses&quot;</strong> to toggle the expense table.</li><li><strong>Add Expense</strong>: Click <strong>&quot;Add Expense&quot;</strong>.</li><li>Categories: <code>General</code>, <code>Food</code>, <code>Marketing</code>, <code>Venue</code>, <code>Logistics</code>.</li><li><strong>Impact</strong>: Expenses are automatically subtracted from your <strong>Net Amount</strong> calculation.</li></ul>
+<h3 id="5-import-export">5. Import &amp; Export</h3>
+<ul><li><strong>Import CSV</strong>:</li><li>Click <strong>&quot;Import CSV&quot;</strong>.</li><li>Supported Format: Standard CSVs or Razorpay Payment Exports.</li><li><em>Smart Logic</em>: The importer automatically maps fields like <code>Name</code>, <code>Phone</code>, <code>Email</code>, <code>Amount</code>. It detects duplicate Payment IDs and skips them.</li><li><strong>Export Data</strong>:</li><li><strong>Export CSV</strong>: Downloads the full attendee database.</li><li><strong>Export PDF</strong>: Generates a printable table for offline check-ins or reporting.</li></ul>
+<hr>
+<h2 id="technical-details-for-developers">Technical Details (For Developers)</h2>
+<ul><li><strong>Database</strong>: Creates two custom tables:</li><li><code>wp_event_attendees</code>: Stores attendee data (indexed by UUID).</li><li><code>wp_event_expenses</code>: Stores expense logs.</li><li><strong>API</strong>: Custom REST API endpoints under <code>/event-manager/v1/</code>.</li><li><strong>Frontend</strong>: Built with <strong>React</strong> (<code>@wordpress/element</code>) and <strong>WordPress Components</strong>.</li><li><strong>Security</strong>: All API requests use <code>current_user_can(&#x27;manage_options&#x27;)</code> and standard nonce verification.</li></ul>
+        </article>
+        <a href="../index.html" class="back-link">&larr; Back to wordpress-plugins</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>multisite-subsite-admin-user-editor | wordpress-plugins | Sahajanand Digital</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --bg: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 2rem 1rem 4rem;
+        }
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 2.25rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+        .breadcrumb {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            word-break: break-word;
+        }
+        .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 500; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.2rem 0.65rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-category { background: var(--primary-soft); color: var(--primary-dark); }
+        .badge-original { background: #ecfdf5; color: #047857; }
+        .badge-fork { background: #f1f5f9; color: #475569; }
+        .badge-archived { background: #fef3c7; color: #b45309; }
+        .badge-monorepo { background: #f3e8ff; color: #6d28d9; }
+        .badge-docs { background: #e0f2fe; color: #0369a1; }
+        h1 {
+            color: var(--text-main);
+            margin-bottom: 0.75rem;
+            font-size: clamp(1.6rem, 3vw, 2.25rem);
+            word-break: break-word;
+        }
+        .description { margin-bottom: 1.35rem; color: var(--text-muted); font-size: 1.075rem; }
+        .topics { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
+        .topic-pill {
+            background: #f1f5f9;
+            color: #334155;
+            padding: 0.2rem 0.6rem;
+            border-radius: 0.375rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.9rem;
+            padding: 1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .meta-item { display: flex; flex-direction: column; }
+        .meta-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; }
+        .meta-value { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-top: 0.15rem; }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+        .btn {
+            display: inline-block;
+            padding: 0.62rem 1.2rem;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background-color 0.2s;
+        }
+        .btn:hover { background-color: var(--primary-dark); }
+        .btn-outline { background-color: transparent; color: var(--primary); border: 1px solid var(--primary); }
+        .btn-outline:hover { background-color: var(--primary); color: white; }
+        .btn-subtle { background-color: var(--bg); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-subtle:hover { border-color: var(--primary); color: var(--primary); }
+        .detail-section { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+        .detail-section h2.section-heading {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .sub-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.6rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .sub-card h3 { font-size: 1rem; color: var(--text-main); word-break: break-word; }
+        .sub-card h3 a { color: var(--text-main); text-decoration: none; }
+        .sub-card h3 a:hover { color: var(--primary); }
+        .sub-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--text-muted); }
+        .sub-desc { font-size: 0.88rem; color: var(--text-muted); flex-grow: 1; }
+        .sub-links { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.84rem; font-weight: 600; margin-top: 0.25rem; }
+        .sub-links a { color: var(--primary); text-decoration: none; }
+        .sub-links a:hover { text-decoration: underline; }
+        .sub-links a.link-demo { color: #047857; }
+        .links-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.65rem;
+        }
+        .resource-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0.95rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .resource-link:hover { border-color: var(--primary); color: var(--primary); }
+        .markdown-body { color: var(--text-main); font-size: 0.98rem; line-height: 1.7; overflow-wrap: anywhere; }
+        .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+            margin: 1.5rem 0 0.75rem;
+            line-height: 1.3;
+            color: var(--text-main);
+        }
+        .markdown-body h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+        .markdown-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+        .markdown-body h3 { font-size: 1.12rem; }
+        .markdown-body p { margin-bottom: 1rem; color: #334155; }
+        .markdown-body ul, .markdown-body ol { margin: 0 0 1rem 1.5rem; color: #334155; }
+        .markdown-body li { margin-bottom: 0.35rem; }
+        .markdown-body li.task-item { list-style: none; margin-left: -1.2rem; }
+        .markdown-body a { color: var(--primary); text-decoration: none; }
+        .markdown-body a:hover { text-decoration: underline; }
+        .markdown-body code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background: #f1f5f9;
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.3rem;
+            font-size: 0.88em;
+        }
+        .markdown-body pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin-bottom: 1.1rem;
+            font-size: 0.87rem;
+            line-height: 1.55;
+        }
+        .markdown-body pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
+        .markdown-body blockquote {
+            border-left: 4px solid var(--primary);
+            background: var(--primary-soft);
+            padding: 0.75rem 1rem;
+            border-radius: 0 0.4rem 0.4rem 0;
+            margin-bottom: 1rem;
+        }
+        .markdown-body blockquote p { margin-bottom: 0; color: #1e293b; }
+        .markdown-body img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 0.5rem 0; }
+        .markdown-body hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+        .table-wrap { overflow-x: auto; margin-bottom: 1.15rem; }
+        .markdown-body table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .markdown-body th, .markdown-body td {
+            border: 1px solid var(--border);
+            padding: 0.55rem 0.75rem;
+            text-align: left;
+        }
+        .markdown-body th { background: var(--bg); font-weight: 600; }
+        .doc-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding: 0.85rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+        }
+        .doc-nav-pill {
+            font-size: 0.82rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            color: var(--text-main);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+        }
+        .doc-nav-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover { text-decoration: underline; }
+        @media (max-width: 640px) {
+            .container { padding: 1.35rem; }
+        }
+</style>
+</head>
+<body>
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="../../../index.html">Portfolio</a> /
+            <a href="../index.html">wordpress-plugins</a> /
+            <span>Modules</span> /
+            <span>multisite-subsite-admin-user-editor</span>
+        </nav>
+        <div class="badges">
+            <span class="badge badge-monorepo">Monorepo Module</span>
+            <span class="badge badge-fork">plugins/multisite-subsite-admin-user-editor</span>
+        </div>
+        <h1>multisite-subsite-admin-user-editor</h1>
+        <p class="description">A premium, highly secure, and extensible WordPress Multisite plugin that allows subsite administrators to edit only users belonging to their…</p>
+        <div class="actions"><a href="https://github.com/sahajananddigital/wordpress-plugins/tree/main/plugins/multisite-subsite-admin-user-editor" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Browse Folder on GitHub &nearr;</a><a href="../index.html" class="btn btn-subtle">&larr; wordpress-plugins Overview</a></div>
+        <div class="doc-nav"><a href="chatbot-for-woocommerce-sites.html" class="doc-nav-pill">chatbot-for-woocommerce-sites</a><a href="event-manager.html" class="doc-nav-pill">event-manager</a><a href="multisite-subsite-admin-user-editor.html" class="doc-nav-pill active">multisite-subsite-admin-user-editor</a><a href="sensie-google-login-with-rtcamp-plugin.html" class="doc-nav-pill">sensie-google-login-with-rtcamp-plugin</a><a href="static-search-index.html" class="doc-nav-pill">static-search-index</a><a href="woocommerce-conditional-shipping-and-payments.html" class="doc-nav-pill">woocommerce-conditional-shipping-and-payments</a><a href="woocommerce-simple-customizations.html" class="doc-nav-pill">woocommerce-simple-customizations</a><a href="wordpress-simple-customise-helper.html" class="doc-nav-pill">wordpress-simple-customise-helper</a><a href="wordpress-site-generator.html" class="doc-nav-pill">wordpress-site-generator</a></div>
+        <div class="detail-section"><article class="markdown-body"><h1 id="multisite-subsite-admin-user-editor-edit-only">Multisite Subsite Admin User Editor (Edit Only)</h1>
+<p>A premium, highly secure, and extensible WordPress Multisite plugin that allows subsite administrators to <strong>edit only</strong> users belonging to their respective subsites. They are strictly prohibited from creating, deleting, or adding users, and Super Admin accounts are fully protected.</p>
+<hr>
+<h2 id="key-features">🌟 Key Features</h2>
+<ul><li><strong>Edit-Only restriction:</strong> Subsite admins can edit existing subsite users but cannot create, add, or delete users.</li><li><strong>Super Admin Protection:</strong> Restricts any subsite admin from viewing, editing, or modifying network Super Admin profiles.</li><li><strong>Subsite Isolation:</strong> Limits subsite admins to editing users who belong to the same subsite (blog).</li><li><strong>Core-Level Capability Mapping:</strong> Uses the low-level <code>map_meta_cap</code> hook to intercept permissions at the core, protecting all interfaces (including POST requests, REST API, AJAX, and CLI).</li><li><strong>Early Security Termination:</strong> Patches security bypass vulnerabilities in similar plugins by intercepting admin screen loads early (<code>load-user-edit.php</code>) before form updates can process.</li></ul>
+<hr>
+<h2 id="technical-architecture">🏗️ Technical Architecture</h2>
+<p>This plugin uses a clean, object-oriented design patterns compliant with modern PSR-4 conventions.</p>
+<pre><code class="language-mermaid">classDiagram
+    class Plugin {
+        +get_instance() Plugin$
+        +boot() void
+        +get_capability_manager() CapabilityManager
+        +get_security_gatekeeper() SecurityGatekeeper
+    }
+    class CapabilityManager {
+        +register_hooks() void
+        +map_meta_cap(caps, cap, user_id, args) array
+        +enable_edit_any_user_configuration(allow, user_id) bool
+    }
+    class SecurityGatekeeper {
+        +register_hooks() void
+        +check_edit_permission() void
+    }
+
+    Plugin --&gt; CapabilityManager : Instantiates &amp; boots
+    Plugin --&gt; SecurityGatekeeper : Instantiates &amp; boots</code></pre>
+<h3 id="components">Components</h3>
+<ol><li><strong><a href="https://github.com/sahajananddigital/wordpress-plugins/blob/main/plugins/multisite-subsite-admin-user-editor/file%3A/C%3A/Users/vanpa/OneDrive/Documents/github/wordpress-plugins/plugins/multisite-subsite-admin-user-editor/multisite-subsite-admin-user-editor.php" target="_blank" rel="noopener noreferrer">multisite-subsite-admin-user-editor.php</a>:</strong> Bootstrapper. Declares standard WP headers and registers a fallback PSR-4 autoloader that maps PascalCase namespaces to standard WordPress <code>class-{slug}.php</code> structures.</li><li><strong><a href="https://github.com/sahajananddigital/wordpress-plugins/blob/main/plugins/multisite-subsite-admin-user-editor/file%3A/C%3A/Users/vanpa/OneDrive/Documents/github/wordpress-plugins/plugins/multisite-subsite-admin-user-editor/includes/class-plugin.php" target="_blank" rel="noopener noreferrer">includes/class-plugin.php</a>:</strong> Main class (Singleton) that orchestrates services, checking if the environment is a WordPress Multisite instance.</li><li><strong><a href="https://github.com/sahajananddigital/wordpress-plugins/blob/main/plugins/multisite-subsite-admin-user-editor/file%3A/C%3A/Users/vanpa/OneDrive/Documents/github/wordpress-plugins/plugins/multisite-subsite-admin-user-editor/includes/class-capability-manager.php" target="_blank" rel="noopener noreferrer">includes/class-capability-manager.php</a>:</strong> Intercepts low-level WordPress capabilities. It overrides <code>edit_user</code> checks, performs security evaluations, and blocks <code>delete_*</code> and <code>create_*</code> capability requests.</li><li><strong><a href="https://github.com/sahajananddigital/wordpress-plugins/blob/main/plugins/multisite-subsite-admin-user-editor/file%3A/C%3A/Users/vanpa/OneDrive/Documents/github/wordpress-plugins/plugins/multisite-subsite-admin-user-editor/includes/class-security-gatekeeper.php" target="_blank" rel="noopener noreferrer">includes/class-security-gatekeeper.php</a>:</strong> High-level security shield on admin dashboard controllers. Intercepts screen loading before POST requests or render cycles execute.</li></ol>
+<hr>
+<h2 id="security-fixes-over-standard-implementation">🔒 Security Fixes Over Standard Implementation</h2>
+<p>In typical snippets found online (such as the one this was adapted from), security validation is done during the <code>admin_head</code> hook. This has a major vulnerability:</p>
+<blockquote><p>[!WARNING] <strong>The <code>admin_head</code> Vulnerability:</strong> In WordPress, user update POST requests are processed in <code>wp-admin/user-edit.php</code> <strong>before</strong> the page header or <code>admin_head</code> hook runs. If a subsite admin posts malicious modifications to a user they shouldn&#x27;t edit, the update completes, database rows change, and only <em>afterward</em> does <code>admin_head</code> trigger a <code>wp_die()</code>. The attacker successfully mutates the user despite the warning.</p></blockquote>
+<h3 id="our-solution">Our Solution</h3>
+<ol><li><strong>Lower-Level Filtering:</strong> We handle permissions in <code>map_meta_cap</code>, which filters <code>$current_user_can(&#x27;edit_user&#x27;)</code> queries universally.</li><li><strong>Pre-Processing Interception:</strong> We hook screen access checks into <code>load-user-edit.php</code>. This executes early in the controller bootstrap lifecycle, shutting down unauthorized POST requests before the database is touched.</li></ol>
+<hr>
+<h2 id="extensibility-custom-hooks-filters">🔌 Extensibility: Custom Hooks &amp; Filters</h2>
+<p>Developers can customize the plugin&#x27;s behavior using the following WordPress hooks:</p>
+<h3 id="filters">Filters</h3>
+<h4 id="1-ms-user-editor-allowed-caps">1. <code>ms_user_editor_allowed_caps</code></h4>
+<p>Customize which meta-capabilities are mapped to permit subsite admin editing.</p>
+<ul><li><strong>Default:</strong> <code>[&#x27;edit_user&#x27;, &#x27;edit_users&#x27;]</code></li><li><strong>Example Usage:</strong></li></ul>
+<pre><code class="language-php">add_filter( &#x27;ms_user_editor_allowed_caps&#x27;, function( $caps ) {
+    $caps[] = &#x27;edit_custom_user_meta&#x27;;
+    return $caps;
+} );</code></pre>
+<h4 id="2-ms-user-editor-blocked-caps">2. <code>ms_user_editor_blocked_caps</code></h4>
+<p>Explicitly define capabilities that are strictly forbidden for subsite administrators (resulting in <code>[&#x27;do_not_allow&#x27;]</code>).</p>
+<ul><li><strong>Default:</strong> <code>[&#x27;delete_user&#x27;, &#x27;delete_users&#x27;, &#x27;create_users&#x27;, &#x27;add_users&#x27;]</code></li></ul>
+<h4 id="3-ms-user-editor-is-editable">3. <code>ms_user_editor_is_editable</code></h4>
+<p>Perform fine-grained authorization checks when checking if a user is editable.</p>
+<ul><li><strong>Arguments:</strong> <code>$is_editable</code> (bool), <code>$target_user_id</code> (int), <code>$editor_user_id</code> (int), <code>$blog_id</code> (int)</li><li><strong>Example Usage:</strong></li></ul>
+<pre><code class="language-php">add_filter( &#x27;ms_user_editor_is_editable&#x27;, function( $is_editable, $target_user_id, $editor_user_id ) {
+    // Example: Do not allow subsite admins to edit users with the &#x27;administrator&#x27; role
+    if ( user_can( $target_user_id, &#x27;administrator&#x27; ) ) {
+        return false;
+    }
+    return $is_editable;
+}, 10, 3 );</code></pre>
+<h3 id="actions">Actions</h3>
+<h4 id="1-ms-user-editor-before-edit-permission-check">1. <code>ms_user_editor_before_edit_permission_check</code></h4>
+<p>Fires right before security validation occurs. Useful for audit trails or logging.</p>
+<ul><li><strong>Arguments:</strong> <code>$editor_id</code> (int), <code>$target_user_id</code> (int), <code>$blog_id</code> (int)</li></ul>
+<hr>
+<h2 id="testing-and-quality-assurance">🧪 Testing and Quality Assurance</h2>
+<p>The plugin includes PHPUnit unit tests that verify all authorization pathways without requiring a database connection, utilizing <code>WP_Mock</code>.</p>
+<h3 id="1-install-testing-dependencies">1. Install Testing Dependencies</h3>
+<p>Ensure you have Composer installed, open a terminal in the plugin folder, and run:</p>
+<pre><code class="language-bash">composer install</code></pre>
+<h3 id="2-run-the-test-suite">2. Run the Test Suite</h3>
+<p>Run the tests using vendor PHPUnit:</p>
+<pre><code class="language-bash">vendor/bin/phpunit</code></pre>
+<p>The tests cover:</p>
+<ul><li><strong>Capability Mapping:</strong> Ensures Super Admin access is bypassed, forbidden actions (deletes/adds) fail, cross-subsite edits fail, and valid subsite edits succeed.</li><li><strong>Security Gates:</strong> Confirms that screen-loading controllers throw permission failures and stop request flow when boundaries are crossed.</li></ul></article></div>
+        <a href="../index.html" class="back-link">&larr; Back to wordpress-plugins</a>
+    </div>
+</body>
+</html>

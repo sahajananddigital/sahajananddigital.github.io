@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>woocommerce-conditional-shipping-and-payments | wordpress-plugins | Sahajanand Digital</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --bg: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 2rem 1rem 4rem;
+        }
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 2.25rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+        .breadcrumb {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            word-break: break-word;
+        }
+        .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 500; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.2rem 0.65rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-category { background: var(--primary-soft); color: var(--primary-dark); }
+        .badge-original { background: #ecfdf5; color: #047857; }
+        .badge-fork { background: #f1f5f9; color: #475569; }
+        .badge-archived { background: #fef3c7; color: #b45309; }
+        .badge-monorepo { background: #f3e8ff; color: #6d28d9; }
+        .badge-docs { background: #e0f2fe; color: #0369a1; }
+        h1 {
+            color: var(--text-main);
+            margin-bottom: 0.75rem;
+            font-size: clamp(1.6rem, 3vw, 2.25rem);
+            word-break: break-word;
+        }
+        .description { margin-bottom: 1.35rem; color: var(--text-muted); font-size: 1.075rem; }
+        .topics { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
+        .topic-pill {
+            background: #f1f5f9;
+            color: #334155;
+            padding: 0.2rem 0.6rem;
+            border-radius: 0.375rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.9rem;
+            padding: 1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .meta-item { display: flex; flex-direction: column; }
+        .meta-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; }
+        .meta-value { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-top: 0.15rem; }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+        .btn {
+            display: inline-block;
+            padding: 0.62rem 1.2rem;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background-color 0.2s;
+        }
+        .btn:hover { background-color: var(--primary-dark); }
+        .btn-outline { background-color: transparent; color: var(--primary); border: 1px solid var(--primary); }
+        .btn-outline:hover { background-color: var(--primary); color: white; }
+        .btn-subtle { background-color: var(--bg); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-subtle:hover { border-color: var(--primary); color: var(--primary); }
+        .detail-section { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+        .detail-section h2.section-heading {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .sub-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.6rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .sub-card h3 { font-size: 1rem; color: var(--text-main); word-break: break-word; }
+        .sub-card h3 a { color: var(--text-main); text-decoration: none; }
+        .sub-card h3 a:hover { color: var(--primary); }
+        .sub-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--text-muted); }
+        .sub-desc { font-size: 0.88rem; color: var(--text-muted); flex-grow: 1; }
+        .sub-links { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.84rem; font-weight: 600; margin-top: 0.25rem; }
+        .sub-links a { color: var(--primary); text-decoration: none; }
+        .sub-links a:hover { text-decoration: underline; }
+        .sub-links a.link-demo { color: #047857; }
+        .links-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.65rem;
+        }
+        .resource-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0.95rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .resource-link:hover { border-color: var(--primary); color: var(--primary); }
+        .markdown-body { color: var(--text-main); font-size: 0.98rem; line-height: 1.7; overflow-wrap: anywhere; }
+        .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+            margin: 1.5rem 0 0.75rem;
+            line-height: 1.3;
+            color: var(--text-main);
+        }
+        .markdown-body h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+        .markdown-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+        .markdown-body h3 { font-size: 1.12rem; }
+        .markdown-body p { margin-bottom: 1rem; color: #334155; }
+        .markdown-body ul, .markdown-body ol { margin: 0 0 1rem 1.5rem; color: #334155; }
+        .markdown-body li { margin-bottom: 0.35rem; }
+        .markdown-body li.task-item { list-style: none; margin-left: -1.2rem; }
+        .markdown-body a { color: var(--primary); text-decoration: none; }
+        .markdown-body a:hover { text-decoration: underline; }
+        .markdown-body code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background: #f1f5f9;
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.3rem;
+            font-size: 0.88em;
+        }
+        .markdown-body pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin-bottom: 1.1rem;
+            font-size: 0.87rem;
+            line-height: 1.55;
+        }
+        .markdown-body pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
+        .markdown-body blockquote {
+            border-left: 4px solid var(--primary);
+            background: var(--primary-soft);
+            padding: 0.75rem 1rem;
+            border-radius: 0 0.4rem 0.4rem 0;
+            margin-bottom: 1rem;
+        }
+        .markdown-body blockquote p { margin-bottom: 0; color: #1e293b; }
+        .markdown-body img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 0.5rem 0; }
+        .markdown-body hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+        .table-wrap { overflow-x: auto; margin-bottom: 1.15rem; }
+        .markdown-body table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .markdown-body th, .markdown-body td {
+            border: 1px solid var(--border);
+            padding: 0.55rem 0.75rem;
+            text-align: left;
+        }
+        .markdown-body th { background: var(--bg); font-weight: 600; }
+        .doc-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding: 0.85rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+        }
+        .doc-nav-pill {
+            font-size: 0.82rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            color: var(--text-main);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+        }
+        .doc-nav-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover { text-decoration: underline; }
+        @media (max-width: 640px) {
+            .container { padding: 1.35rem; }
+        }
+</style>
+</head>
+<body>
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="../../../index.html">Portfolio</a> /
+            <a href="../index.html">wordpress-plugins</a> /
+            <span>Modules</span> /
+            <span>woocommerce-conditional-shipping-and-payments</span>
+        </nav>
+        <div class="badges">
+            <span class="badge badge-monorepo">Monorepo Module</span>
+            <span class="badge badge-fork">plugins/woocommerce-conditional-shipping-and-payments</span>
+        </div>
+        <h1>woocommerce-conditional-shipping-and-payments</h1>
+        <p class="description">A robust WooCommerce plugin to conditionally restrict payment gateways based on customer billing details (specifically Country).</p>
+        <div class="actions"><a href="https://github.com/sahajananddigital/wordpress-plugins/tree/main/plugins/woocommerce-conditional-shipping-and-payments" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Browse Folder on GitHub &nearr;</a><a href="../index.html" class="btn btn-subtle">&larr; wordpress-plugins Overview</a></div>
+        <div class="doc-nav"><a href="chatbot-for-woocommerce-sites.html" class="doc-nav-pill">chatbot-for-woocommerce-sites</a><a href="event-manager.html" class="doc-nav-pill">event-manager</a><a href="multisite-subsite-admin-user-editor.html" class="doc-nav-pill">multisite-subsite-admin-user-editor</a><a href="sensie-google-login-with-rtcamp-plugin.html" class="doc-nav-pill">sensie-google-login-with-rtcamp-plugin</a><a href="static-search-index.html" class="doc-nav-pill">static-search-index</a><a href="woocommerce-conditional-shipping-and-payments.html" class="doc-nav-pill active">woocommerce-conditional-shipping-and-payments</a><a href="woocommerce-simple-customizations.html" class="doc-nav-pill">woocommerce-simple-customizations</a><a href="wordpress-simple-customise-helper.html" class="doc-nav-pill">wordpress-simple-customise-helper</a><a href="wordpress-site-generator.html" class="doc-nav-pill">wordpress-site-generator</a></div>
+        <div class="detail-section"><article class="markdown-body"><h1 id="woocommerce-conditional-shipping-and-payments">WooCommerce Conditional Shipping and Payments</h1>
+<p>A robust WooCommerce plugin to conditionally restrict payment gateways based on customer billing details (specifically Country).</p>
+<h2 id="features">Features</h2>
+<ul><li><strong>Conditional Logic</strong>: Enable or Disable payment gateways based on customer billing country.</li><li><strong>Dynamic UI</strong>: React-based admin interface for managing conditions seamlessly within WooCommerce Settings.</li><li><strong>Checkout Support</strong>:</li><li><strong>Classic Checkout</strong>: Fully supported via AJAX updates.</li><li><strong>Block Checkout</strong>: Fully supported via Store API and Batch request handling.</li><li><strong>WP-CLI Support</strong>: Manage conditions via command line for automation and bulk operations.</li><li><strong>REST API</strong>: Custom endpoints for robust data persistence.</li></ul>
+<h2 id="installation">Installation</h2>
+<ol><li><strong>Clone the repository</strong>:</li></ol>
+<pre><code class="language-bash">   git clone &lt;repository-url&gt;
+   cd woocommerce-conditional-shipping-and-payments</code></pre>
+<ol><li><strong>Install Dependencies</strong>:</li></ol>
+<pre><code class="language-bash">   composer install  # Install PHP dependencies
+   npm install       # Install JavaScript dependencies</code></pre>
+<ol><li><strong>Build Assets</strong>:</li></ol>
+<pre><code class="language-bash">   npm run build     # Compile the React admin interface</code></pre>
+<ol><li><strong>Activate</strong>:</li></ol>
+<ul><li>Activate the plugin from the WordPress Plugins menu.</li><li>Ensure WooCommerce is also active.</li></ul>
+<h2 id="configuration">Configuration</h2>
+<p>Navigate to <strong>WooCommerce &gt; Settings &gt; Conditions</strong> to manage your shipping and payment rules.</p>
+<ul><li><strong>Add Condition</strong>: Click &quot;Add Condition&quot; to create a new rule.</li><li><strong>Title</strong>: descriptive object for the rule (e.g., &quot;Block COD for US&quot;).</li><li><strong>Action</strong>: Choose &quot;Enable&quot; or &quot;Disable&quot;.</li><li><strong>Payment Methods</strong>: Select payment gateways to apply the rule to.</li><li><strong>Countries</strong>: Select countries where this rule applies.</li></ul>
+<h2 id="cli-commands">CLI Commands</h2>
+<p>Manage conditions directly via WP-CLI.</p>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><code>wp wc csp list</code></td><td>List all existing conditions.</td><td><code>wp wc csp list</code></td></tr><tr><td><code>wp wc csp create</code></td><td>Create a new condition.</td><td><code>wp wc csp create &quot;Restrict iDEAL&quot; --action=enable --payment_methods=ideal --countries=NL</code></td></tr><tr><td><code>wp wc csp delete</code></td><td>Delete a specific condition by ID.</td><td><code>wp wc csp delete 1735201234</code></td></tr></tbody></table></div>
+<h3 id="create-options">Create options:</h3>
+<ul><li><code>&lt;title&gt;</code>: The title of the condition.</li><li><code>--action</code>: <code>enable</code> or <code>disable</code> (default: <code>enable</code>).</li><li><code>--payment_methods</code>: Comma-separated list of payment method IDs (e.g., <code>cod,bacs</code>).</li><li><code>--countries</code>: Comma-separated list of country codes (e.g., <code>US,IN,CA</code>).</li></ul>
+<h2 id="development">Development</h2>
+<ul><li><strong>Build</strong>: <code>npm run build</code> - Compiles production-ready assets.</li><li><strong>Watch</strong>: <code>npm run start</code> - Starts webpack in watch mode for development.</li><li><strong>Lint CSS</strong>: <code>npm run lint:css</code></li><li><strong>Lint JS</strong>: <code>npm run lint:js</code></li></ul>
+<h2 id="testing">Testing</h2>
+<h3 id="unit-tests-phpunit">Unit Tests (PHPUnit)</h3>
+<p>Verifies the backend logic for country detection and gateway filtering.</p>
+<pre><code class="language-bash">vendor/bin/phpunit</code></pre>
+<h3 id="end-to-end-tests-playwright">End-to-End Tests (Playwright)</h3>
+<p>Visually verifies the checkout flow in a browser.</p>
+<pre><code class="language-bash"># Install browsers first
+npx playwright install
+
+# Run tests headlessly
+npx playwright test
+
+# Run tests with UI (Recommended for debugging)
+npx playwright test --ui</code></pre></article></div>
+        <a href="../index.html" class="back-link">&larr; Back to wordpress-plugins</a>
+    </div>
+</body>
+</html>
